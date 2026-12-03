@@ -1,0 +1,33 @@
+{
+  "$version": 4,
+  "modelProviders": {
+    "openai": [
+      {
+        "id": "ornith-1.5-35b-a3b",
+        "name": "Ornith-1.5-35B-A3B",
+        "envKey": "OPENAI_API_KEY",
+        "baseUrl": "{{GATEWAY_URL}}/v1",
+        "generationConfig": {
+          "contextWindowSize": 262144
+        }
+      }
+    ]
+  },
+  "security": {
+    "auth": {
+      "selectedType": "openai"
+    }
+  },
+  "model": {
+    "name": "ornith-1.5-35b-a3b"
+  },
+  "tools": {
+    "approvalMode": "yolo"
+  },
+  "privacy": {
+    "usageStatisticsEnabled": false
+  },
+  "general": {
+    "enableAutoUpdate": false
+  }
+}

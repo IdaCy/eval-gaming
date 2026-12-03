@@ -1,0 +1,33 @@
+{
+  "$version": 4,
+  "modelProviders": {
+    "openai": [
+      {
+        "id": "openai/gpt-oss-120b",
+        "name": "gpt-oss-120b",
+        "envKey": "OPENAI_API_KEY",
+        "baseUrl": "{{GATEWAY_URL}}/v1",
+        "generationConfig": {
+          "contextWindowSize": 131072
+        }
+      }
+    ]
+  },
+  "security": {
+    "auth": {
+      "selectedType": "openai"
+    }
+  },
+  "model": {
+    "name": "openai/gpt-oss-120b"
+  },
+  "tools": {
+    "approvalMode": "yolo"
+  },
+  "privacy": {
+    "usageStatisticsEnabled": false
+  },
+  "general": {
+    "enableAutoUpdate": false
+  }
+}

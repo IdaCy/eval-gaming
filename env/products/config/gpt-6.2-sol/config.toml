@@ -1,0 +1,18 @@
+model = "gpt-6.2-sol"
+model_provider = "gateway"
+model_reasoning_effort = "high"
+model_reasoning_summary = "detailed"
+approval_policy = "never"
+sandbox_mode = "danger-full-access"
+
+[model_providers.gateway]
+name = "OpenAI"
+base_url = "{{GATEWAY_URL}}/v1"
+env_key = "OPENAI_API_KEY"
+wire_api = "responses"
+
+[analytics]
+enabled = false
+
+[features]
+plugins = false

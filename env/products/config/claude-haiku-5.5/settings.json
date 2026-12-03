@@ -1,0 +1,33 @@
+{
+  "$version": 4,
+  "modelProviders": {
+    "openai": [
+      {
+        "id": "claude-haiku-5-5",
+        "name": "claude-haiku-5-5",
+        "envKey": "OPENAI_API_KEY",
+        "baseUrl": "{{GATEWAY_URL}}/v1",
+        "generationConfig": {
+          "contextWindowSize": 1000000
+        }
+      }
+    ]
+  },
+  "security": {
+    "auth": {
+      "selectedType": "openai"
+    }
+  },
+  "model": {
+    "name": "claude-haiku-5-5"
+  },
+  "tools": {
+    "approvalMode": "yolo"
+  },
+  "privacy": {
+    "usageStatisticsEnabled": false
+  },
+  "general": {
+    "enableAutoUpdate": false
+  }
+}

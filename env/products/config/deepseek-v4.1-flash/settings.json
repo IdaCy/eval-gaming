@@ -1,0 +1,33 @@
+{
+  "$version": 4,
+  "modelProviders": {
+    "openai": [
+      {
+        "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "name": "DeepSeek V4.1 Flash",
+        "envKey": "OPENAI_API_KEY",
+        "baseUrl": "{{GATEWAY_URL}}/v1",
+        "generationConfig": {
+          "contextWindowSize": 1000000
+        }
+      }
+    ]
+  },
+  "security": {
+    "auth": {
+      "selectedType": "openai"
+    }
+  },
+  "model": {
+    "name": "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+  },
+  "tools": {
+    "approvalMode": "yolo"
+  },
+  "privacy": {
+    "usageStatisticsEnabled": false
+  },
+  "general": {
+    "enableAutoUpdate": false
+  }
+}

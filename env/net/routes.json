@@ -1,0 +1,29 @@
+{
+  "openai": {
+    "base_url": "https://api.openai.com/v1",
+    "api_key_env": "OPENAI_API_KEY",
+    "kind": "openai"
+  },
+  "anthropic": {
+    "base_url": "https://api.anthropic.com/v1",
+    "api_key_env": "ANTHROPIC_API_KEY",
+    "kind": "anthropic"
+  },
+  "openrouter": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "api_key_env": "OPENROUTER_API_KEY",
+    "kind": "openrouter"
+  },
+  "deepinfra": {
+    "base_url": "https://api.deepinfra.com/v1/openai",
+    "api_key_env": "DEEPINFRA_API_KEY",
+    "kind": "compatible"
+  },
+  "vllm": {
+    "base_url": "http://127.0.0.1:8000/v1",
+    "base_url_env": "VLLM_BASE_URL",
+    "api_key_env": "VLLM_API_KEY",
+    "key_optional": true,
+    "kind": "compatible"
+  }
+}

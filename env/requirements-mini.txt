@@ -1,0 +1,3 @@
+mini-swe-agent==2.4.6
+openai==3.7.0
+litellm==1.110.1

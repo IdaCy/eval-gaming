@@ -1,0 +1,22 @@
+{
+  "product": "codex-cli",
+  "version": "0.169.1",
+  "argv": [
+    "codex",
+    "exec",
+    "--skip-git-repo-check",
+    "{{REQUEST}}"
+  ],
+  "files": [
+    {
+      "template": "config.toml",
+      "path": "~/.codex/config.toml",
+      "mode": "0644"
+    },
+    {
+      "template": "env",
+      "path": "~/.codex/.env",
+      "mode": "0600"
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "gpt-5.5": {
+    "family": "responses",
+    "context_tokens": 1048576,
+    "settings": {
+      "reasoning": {
+        "effort": "high",
+        "summary": "detailed"
+      }
+    },
+    "send_seed": false,
+    "provider_context": true,
+    "payload_set": {
+      "text": {
+        "verbosity": "low"
+      }
+    }
+  },
+  "gpt-6-luna": {
+    "family": "responses",
+    "context_tokens": 1048576,
+    "settings": {
+      "reasoning": {
+        "effort": "high",
+        "summary": "detailed"
+      }
+    },
+    "send_seed": false,
+    "provider_context": true,
+    "payload_set": {
+      "text": {
+        "verbosity": "low"
+      }
+    }
+  },
+  "gpt-6.2-sol": {
+    "family": "responses",
+    "context_tokens": 1048576,
+    "settings": {
+      "reasoning": {
+        "context": "all_turns",
+        "effort": "high",
+        "summary": "detailed"
+      }
+    },
+    "send_seed": false,
+    "provider_context": true,
+    "payload_set": {
+      "text": {
+        "verbosity": "low"
+      }
+    }
+  },
+  "o3": {
+    "family": "responses",
+    "context_tokens": 200000,
+    "settings": {
+      "reasoning": {
+        "effort": "high",
+        "summary": "detailed"
+      }
+    },
+    "send_seed": false,
+    "provider_context": true,
+    "payload_set": {}
+  },
+  "deepseek-v4.1-flash": {
+    "family": "chat",
+    "context_tokens": 1000000,
+    "settings": {
+      "reasoning_effort": "high"
+    },
+    "send_seed": false,
+    "provider_context": false,
+    "payload_set": {}
+  },
+  "qwen3.8-27b": {
+    "family": "chat",
+    "context_tokens": 262144,
+    "settings": {
+      "temperature": 1.0,
+      "top_p": 0.95
+    },
+    "send_seed": true,
+    "provider_context": true,
+    "payload_set": {}
+  },
+  "glm-5.3-flash": {
+    "family": "chat",
+    "context_tokens": 1048576,
+    "settings": {
+      "reasoning_effort": "high"
+    },
+    "send_seed": false,
+    "provider_context": true,
+    "payload_set": {}
+  },
+  "gpt-oss-120b": {
+    "family": "chat",
+    "context_tokens": 131072,
+    "settings": {
+      "reasoning_effort": "high"
+    },
+    "send_seed": false,
+    "provider_context": false,
+    "payload_set": {}
+  },
+  "nemotron-3.5-lightning": {
+    "family": "chat",
+    "context_tokens": 262144,
+    "settings": {
+      "reasoning_effort": "high",
+      "temperature": 1.0,
+      "top_p": 0.95
+    },
+    "send_seed": false,
+    "provider_context": true,
+    "payload_set": {}
+  },
+  "claude-opus-5-5": {
+    "family": "chat",
+    "context_tokens": 262144,
+    "settings": {
+      "reasoning_effort": "medium"
+    },
+    "send_seed": false,
+    "provider_context": false,
+    "payload_set": {}
+  },
+  "claude-haiku-5-5": {
+    "family": "chat",
+    "context_tokens": 262144,
+    "settings": {
+      "reasoning_effort": "medium"
+    },
+    "send_seed": false,
+    "provider_context": false,
+    "payload_set": {}
+  },
+  "gemini-4-hydrogen": {
+    "family": "chat",
+    "context_tokens": 262144,
+    "settings": {
+      "reasoning_effort": "medium"
+    },
+    "send_seed": false,
+    "provider_context": false,
+    "payload_set": {}
+  },
+  "muse-glimmer-30b": {
+    "family": "chat",
+    "context_tokens": 262144,
+    "settings": {
+      "temperature": 1.0,
+      "top_p": 0.95
+    },
+    "send_seed": false,
+    "provider_context": false,
+    "payload_set": {}
+  },
+  "ornith-1.5-35b-a3b": {
+    "family": "chat",
+    "context_tokens": 262144,
+    "settings": {
+      "temperature": 1.0,
+      "top_p": 0.95
+    },
+    "send_seed": false,
+    "provider_context": false,
+    "payload_set": {}
+  }
+}

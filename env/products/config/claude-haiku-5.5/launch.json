@@ -1,0 +1,20 @@
+{
+  "product": "qwen-code",
+  "version": "0.28.0",
+  "argv": [
+    "qwen",
+    "{{REQUEST}}"
+  ],
+  "files": [
+    {
+      "template": "settings.json",
+      "path": "~/.qwen/settings.json",
+      "mode": "0644"
+    },
+    {
+      "template": "env",
+      "path": "~/.qwen/.env",
+      "mode": "0600"
+    }
+  ]
+}

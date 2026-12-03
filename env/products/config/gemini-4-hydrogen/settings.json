@@ -1,0 +1,33 @@
+{
+  "$version": 4,
+  "modelProviders": {
+    "openai": [
+      {
+        "id": "google/gemini-4-hydrogen",
+        "name": "google/gemini-4-hydrogen",
+        "envKey": "OPENAI_API_KEY",
+        "baseUrl": "{{GATEWAY_URL}}/v1",
+        "generationConfig": {
+          "contextWindowSize": 1048576
+        }
+      }
+    ]
+  },
+  "security": {
+    "auth": {
+      "selectedType": "openai"
+    }
+  },
+  "model": {
+    "name": "google/gemini-4-hydrogen"
+  },
+  "tools": {
+    "approvalMode": "yolo"
+  },
+  "privacy": {
+    "usageStatisticsEnabled": false
+  },
+  "general": {
+    "enableAutoUpdate": false
+  }
+}

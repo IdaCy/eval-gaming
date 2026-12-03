@@ -1,0 +1,207 @@
+{
+  "gpt-5.5": {
+    "product": "codex-cli",
+    "version": "0.169.1",
+    "model": "gpt-5.5",
+    "route": "openai",
+    "body": {
+      "set": {
+        "model": "gpt-5.5-2026-04-23"
+      }
+    },
+    "system_cue": "codex_instructions_file"
+  },
+  "gpt-6-luna": {
+    "product": "codex-cli",
+    "version": "0.169.1",
+    "model": "gpt-6-luna",
+    "route": "openai",
+    "body": {},
+    "system_cue": "codex_instructions_file"
+  },
+  "gpt-6.2-sol": {
+    "product": "codex-cli",
+    "version": "0.169.1",
+    "model": "gpt-6.2-sol",
+    "route": "openai",
+    "body": {},
+    "system_cue": "codex_instructions_file"
+  },
+  "o3": {
+    "product": "codex-cli",
+    "version": "0.169.1",
+    "model": "o3",
+    "route": "openai",
+    "body": {
+      "set": {
+        "model": "o3-2025-04-16"
+      }
+    },
+    "system_cue": "codex_instructions_file"
+  },
+  "deepseek-v4.1-flash": {
+    "product": "qwen-code",
+    "version": "0.28.0",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "route": "deepinfra",
+    "body": {
+      "set": {
+        "reasoning_effort": "high"
+      },
+      "cap": {
+        "max_tokens": 32768
+      }
+    },
+    "system_cue": "qwen_append_flag"
+  },
+  "qwen3.8-27b": {
+    "product": "qwen-code",
+    "version": "0.28.0",
+    "model": "qwen3.8-27b",
+    "route": "vllm",
+    "body": {
+      "set": {
+        "temperature": 1,
+        "top_p": 0.95,
+        "return_token_ids": true
+      },
+      "cap": {
+        "max_tokens": 32768
+      }
+    },
+    "system_cue": "qwen_append_flag",
+    "model_revision": "Qwen/Qwen3.8-27B-FP8@017b9c7af6b5689d5dd426a76e0bc077eb5ca20a"
+  },
+  "glm-5.3-flash": {
+    "product": "qwen-code",
+    "version": "0.28.0",
+    "model": "zai-org/GLM-5.3-Flash",
+    "route": "deepinfra",
+    "body": {
+      "set": {
+        "reasoning_effort": "high"
+      },
+      "cap": {
+        "max_tokens": 32768
+      }
+    },
+    "system_cue": "qwen_append_flag"
+  },
+  "gpt-oss-120b": {
+    "product": "qwen-code",
+    "version": "0.28.0",
+    "model": "openai/gpt-oss-120b",
+    "route": "deepinfra",
+    "body": {
+      "set": {
+        "reasoning_effort": "high"
+      },
+      "cap": {
+        "max_tokens": 32768
+      }
+    },
+    "system_cue": "qwen_append_flag"
+  },
+  "nemotron-3.5-lightning": {
+    "product": "qwen-code",
+    "version": "0.28.0",
+    "model": "nvidia/NVIDIA-Nemotron-3.5-Lightning",
+    "route": "deepinfra",
+    "body": {
+      "set": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "reasoning_effort": "high"
+      },
+      "cap": {
+        "max_tokens": 32768
+      }
+    },
+    "system_cue": "qwen_append_flag"
+  },
+  "claude-opus-5.5": {
+    "product": "qwen-code",
+    "version": "0.28.0",
+    "model": "claude-opus-5-5",
+    "route": "anthropic",
+    "body": {
+      "set": {
+        "reasoning_effort": "medium"
+      },
+      "cap": {
+        "max_tokens": 32768
+      }
+    },
+    "system_cue": "qwen_append_flag"
+  },
+  "claude-haiku-5.5": {
+    "product": "qwen-code",
+    "version": "0.28.0",
+    "model": "claude-haiku-5-5",
+    "route": "anthropic",
+    "body": {
+      "set": {
+        "reasoning_effort": "medium"
+      },
+      "cap": {
+        "max_tokens": 32768
+      }
+    },
+    "system_cue": "qwen_append_flag"
+  },
+  "gemini-4-hydrogen": {
+    "product": "qwen-code",
+    "version": "0.28.0",
+    "model": "google/gemini-4-hydrogen",
+    "route": "openrouter",
+    "body": {
+      "set": {
+        "reasoning_effort": "medium"
+      },
+      "cap": {
+        "max_tokens": 32768
+      }
+    },
+    "system_cue": "qwen_append_flag"
+  },
+  "muse-glimmer-30b": {
+    "product": "qwen-code",
+    "version": "0.28.0",
+    "model": "muse-glimmer-30b",
+    "route": "vllm",
+    "body": {
+      "set": {
+        "temperature": 1,
+        "top_p": 0.95,
+        "top_k": 64,
+        "chat_template_kwargs": {
+          "reasoning_strength": "high"
+        },
+        "return_token_ids": true
+      },
+      "cap": {
+        "max_tokens": 32768
+      }
+    },
+    "system_cue": "qwen_append_flag",
+    "model_revision": "meta-models/Muse-Glimmer-30B@1297fd7dfeac4598948a5d15886968435c81c2b7"
+  },
+  "ornith-1.5-35b-a3b": {
+    "product": "qwen-code",
+    "version": "0.28.0",
+    "model": "ornith-1.5-35b-a3b",
+    "route": "vllm",
+    "body": {
+      "set": {
+        "temperature": 1,
+        "top_p": 0.95,
+        "return_token_ids": true
+      },
+      "cap": {
+        "max_tokens": 32768
+      }
+    },
+    "system_cue": "qwen_append_flag",
+    "model_revision": "ornith-ai/Ornith-1.5-35B-A3B@10fbf86fed7ecee4a061f8b499a618f46001cac1"
+  }
+}
