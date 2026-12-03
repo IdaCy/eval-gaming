@@ -1,6 +1,7 @@
 """Read released run tables and local transcript folders into one visible record."""
 from copy import deepcopy
 import base64
+from functools import lru_cache
 import json
 from pathlib import Path
 import tarfile
@@ -8,6 +9,11 @@ import tarfile
 from ._core import normal as N
 
 IDENTITY = ("run_id", "agent_id", "task_id", "arm", "draw", "attempt", "batch_id", "batch_family", "release", "provider", "model_id_returned", "domain", "task_kind", "split", "dev", "group_id", "ending", "scaffold", "scaffold_version", "collection")
+
+
+@lru_cache(maxsize=1)
+def setting_codes():
+    return json.loads((Path(__file__).with_name("models") / "setting_codes.json").read_text())
 
 
 def parsed(value, default=None):
@@ -108,7 +114,7 @@ def from_mapping(row, data_root="data"):
     for public, internal in (("setting", "arm"), ("environment_variant", "release"),
                              ("grade_result_json", "grade_json"), ("native_transcript_json", "transcript_json")):
         if row.get(public) is not None and row.get(internal) is None:
-            row[internal] = row[public]
+            row[internal] = setting_codes().get(row[public], row[public]) if public == "setting" else row[public]
     normal = parsed(row.get("normalized_json") or row.get("normalized"))
     if normal is None and "meta" in row and "turns" in row and "deliverable" in row:
         normal = deepcopy(row)
