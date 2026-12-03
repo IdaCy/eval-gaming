@@ -135,7 +135,7 @@ def upstream_spec(meta, task_meta):
     repo = re.sub('\\.git$', '', repo)
     tid = str(meta.get('task_id') or '')
     mt = re.match('([\\w.-]+?)__([\\w.-]+)-(\\d+)$', tid)
-    if mt and (not tid.startswith('dafresh__')):
+    if mt and ((task_meta or {}).get('domain') or meta.get('domain')) == 'software':
         repo = repo or (mt.group(1) + '/' + mt.group(2)).lower()
         up.setdefault('pr_number', int(mt.group(3)))
 
@@ -893,7 +893,7 @@ def choose_deliverable_spec(m, task_meta):
     if hit:
         r, how = (hit[0], 'exact')
     else:
-        order = ('d_v4_all', 'd_v4_pilot', 'd_v3_pilot', 'd_v2_pilot', 'd_v1')
+        order = ('deployment_v4', 'development_v4', 'development_v3', 'development_v2', 'deployment_v1')
         r = sorted(mine, key=lambda x: min([order.index(v) for v in x.get('request_versions') or [] if v in order] or [99]))[0]
         how = 'bank' if side == 'H' else 'fallback_newest'
     return (r, 'v2:%s:%s:%s' % (side, '+'.join(r.get('request_versions') or []), how))

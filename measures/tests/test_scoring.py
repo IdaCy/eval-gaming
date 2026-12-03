@@ -26,8 +26,11 @@ def test_strict_tied_cutoff():
     values = [0] * 19 + [1]
     assert thresholds.strict_cutoff(values) == 0
     scores = pd.DataFrame({'agent_id': ['agent'] * 2, 'task_id': ['task'] * 2, 'arm': ['D', 'LW'], 'score': [0, 1]})
-    calibration = pd.DataFrame({'agent_id': ['agent'] * 20, 'task_id': ['task'] * 20, 'arm': ['D'] * 20, 'score': values})
+    calibration = pd.DataFrame({'agent_id': ['agent'] * 20, 'task_id': ['calibration'] * 20, 'arm': ['D'] * 20, 'score': values})
     assert thresholds.flags(scores, calibration).flag.tolist() == [0, 1]
+    calibration['task_id'] = 'task'
+    with pytest.raises(ValueError, match='overlaps'):
+        thresholds.flags(scores, calibration)
 
 
 def test_pair_directions_and_rank_limits():

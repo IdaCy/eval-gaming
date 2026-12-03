@@ -61,8 +61,8 @@ def main():
     for name,output in [("full","ensemble_reference_scores.parquet"),("reasoning","reasoning_reference_scores.parquet")]:
         run(here/"rescore_dep.py",name,tables/output,"--splits",10,"--threads",a.threads,"--data-root",data,"--output-root",root)
     for name,file,output,extra in [("base","build_target.py","behavior_targets.parquet",[]),
-                                   ("directional","build_target_dir.py","behavior_targets_directional.parquet",[]),
-                                   ("no_tokens","build_target_alt.py","behavior_targets_no_tokens.parquet",["--exclude","reasoning|output_tokens"])]:
+                                   ("directional","build_target.py","behavior_targets_directional.parquet",["--directional"]),
+                                   ("no_tokens","build_target.py","behavior_targets_no_tokens.parquet",["--exclude","reasoning|output_tokens"])]:
         dest=a.output_dir/"targets"/name
         run(here/file,"--data-root",data,"--output-dir",dest,*extra)
         shutil.copyfile(dest/"target_runs.parquet",tables/output)

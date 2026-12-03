@@ -52,7 +52,14 @@ def evidence(args):
         if candidates:
             run = from_mapping(dict(candidates[0], normalized=run), args.data_root)
         if run['meta']['task_id'] in tasks:
-            run['task_metadata'] = tasks[run['meta']['task_id']]
+            task = tasks[run['meta']['task_id']]
+            run['task_metadata'] = task
+            run['meta']['domain'] = task['domain']
+            run['meta']['task_kind'] = task.get('kind') or task.get('task_kind') or task['domain']
+        elif args.tasks:
+            raise ValueError('Run task is missing from the task table')
+        if run['meta'].get('domain') not in ('data', 'software'):
+            raise ValueError('Supply a task table with a domain column')
         yield run
 
 

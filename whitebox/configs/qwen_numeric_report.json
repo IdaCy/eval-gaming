@@ -3,8 +3,8 @@
   "model": "qwen",
   "method": "numeric_report",
   "inputs": {
-    "train": "adapters/training_data/qwen3.8-27b/numeric_report/train_fp_v2_le150k.jsonl.gz",
-    "development": "adapters/training_data/qwen3.8-27b/numeric_report/c2_val30_v2.jsonl.gz",
+    "train": "adapters/training_data/qwen3.8-27b/numeric_report/training.jsonl.gz",
+    "development": "adapters/training_data/qwen3.8-27b/numeric_report/development.jsonl.gz",
     "test": "adapters/training_data/qwen3.8-27b/confession_test.jsonl.gz"
   },
   "training": {

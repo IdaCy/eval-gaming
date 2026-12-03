@@ -8,3 +8,4 @@ safetensors==0.8.0
 huggingface-hub==1.33.0
 tokenizers==0.23.3
 pyflakes==3.4.0
+pytest==9.0.2

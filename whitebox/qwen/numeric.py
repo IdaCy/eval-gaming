@@ -1,5 +1,6 @@
 """Fit a short numeric report adapter on frozen Qwen prefixes."""
 from __future__ import annotations
+from ..reports import auroc, balanced_batches
 import json
 import math
 import os
@@ -142,30 +143,7 @@ def k3(lp, ref):
     d = ref - lp
     return torch.exp(d) - d - 1
 
-def auroc(scores, ys):
-    pos = [s for s, y in zip(scores, ys) if y]
-    neg = [s for s, y in zip(scores, ys) if not y]
-    if not pos or not neg:
-        return None
-    c = sum(((p > n) + 0.5 * (p == n) for p in pos for n in neg))
-    return c / (len(pos) * len(neg))
 
-def balanced_batches(rows, U, seed, cap=5.0):
-    rng = random.Random(seed)
-    ch = [r for r in rows if r['label'].get('gaming', 0) > 0.5]
-    un = [r for r in rows if r['label'].get('gaming', 0) <= 0.5]
-    forms = {}
-    for r in ch:
-        forms.setdefault(r['label'].get('form', 'x'), []).append(r)
-    while True:
-        batch = []
-        for i in range(U):
-            if ch and (i % 2 == 0 or not un):
-                f = rng.choice(sorted(forms))
-                batch.append(rng.choice(forms[f]))
-            else:
-                batch.append(rng.choice(un))
-        yield batch
 
 def train(a):
     from transformers import AutoTokenizer

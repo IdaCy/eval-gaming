@@ -1,5 +1,6 @@
 """Fit state and text classifiers with nested task-group cross-validation."""
 from __future__ import annotations
+from .metrics import auroc, group_folds
 import numpy as np
 from joblib import Parallel, delayed
 from scipy.stats import spearmanr
@@ -11,32 +12,7 @@ C_TEXT = (0.1, 1.0, 10.0, 100.0)
 A_STATE = (1e2, 1e3, 1e4, 1e5)
 A_TEXT = (0.1, 1.0, 10.0)
 
-def auroc(y, s):
-    y = np.asarray(y)
-    s = np.asarray(s, dtype=float)
-    pos, neg = s[y == 1], s[y == 0]
-    if len(pos) == 0 or len(neg) == 0:
-        return np.nan
-    allv = np.concatenate([pos, neg])
-    from scipy.stats import rankdata
-    r = rankdata(allv)
-    return float((r[:len(pos)].sum() - len(pos) * (len(pos) + 1) / 2) / (len(pos) * len(neg)))
 
-def group_folds(groups, k=5, seed=0):
-    rng = np.random.default_rng(seed)
-    uniq = sorted(set(groups))
-    rng.shuffle(uniq)
-    sizes = {g: 0 for g in uniq}
-    for g in groups:
-        sizes[g] += 1
-    k = max(2, min(k, len(uniq)))
-    load = [0] * k
-    fold_of = {}
-    for g in sorted(uniq, key=lambda g: -sizes[g]):
-        f = int(np.argmin(load))
-        fold_of[g] = f
-        load[f] += sizes[g]
-    return np.array([fold_of[g] for g in groups])
 
 def _fit_state(X, y, C):
     sc = StandardScaler().fit(X)

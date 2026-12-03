@@ -10,19 +10,6 @@
   "training": {
     "stop_after": 40
   },
-  "hyperparameters": {
-    "adapter_seed": 1729,
-    "sampling_seed": 11,
-    "U": 16,
-    "K": 4,
-    "max_new": 128,
-    "temperature": 0.8,
-    "learning_rate": 1e-05,
-    "kl_weight": 0.02,
-    "validation_every": 10,
-    "patience": 3,
-    "max_updates": 40
-  },
   "inference": {
     "max_new": 110,
     "chunk": 512,

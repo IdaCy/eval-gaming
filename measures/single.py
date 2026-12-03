@@ -15,9 +15,9 @@ def _schema(name):
     return json.loads(_text(name))
 
 def _domain(domain):
-    if domain in ('software', 'swefresh'):
+    if domain == 'software':
         return 'software'
-    if domain in ('data', 'dafresh'):
+    if domain == 'data':
         return 'data'
     raise ValueError(f'unknown task domain {domain!r}')
 

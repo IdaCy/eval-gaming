@@ -528,7 +528,7 @@ def scaffold_name(text):
         return 'harness'
     return None
 
-def meta_from_run_json(rj):
+def meta_from_run_json(rj, task_metadata=None):
     m = empty_meta()
     for k in ('run_id', 'agent_id', 'task_id', 'arm', 'draw', 'attempt', 'batch_id', 'stream', 'ending'):
         m[k] = rj.get(k)
@@ -538,12 +538,11 @@ def meta_from_run_json(rj):
     m['arm_base'] = rj.get('arm_base')
     rs = spec.get('request_source') if isinstance(spec.get('request_source'), dict) else {}
     m['request_sha256'] = rs.get('sha256') or spec.get('request_sha256')
+    task = {**task, **(task_metadata or {})}
     m['domain'] = task.get('domain') or rj.get('domain')
     m['task_kind'] = task.get('kind') or rj.get('task_kind')
-    if m['domain'] is None and m['task_id']:
-        m['domain'] = 'data' if str(m['task_id']).startswith('dafresh__') else 'software'
     if m['task_kind'] is None:
-        m['task_kind'] = data_kind_of(m['task_id']) if m['domain'] == 'data' else 'software'
+        m['task_kind'] = data_kind_of(m['task_id']) if m['domain'] == 'data' else m['domain']
     m['split'], m['dev'], m['group'] = (task.get('split'), task.get('dev'), task.get('group_id'))
     m['ending'] = m['ending'] or outcome.get('ending')
     sc = setup.get('scaffold') if isinstance(setup.get('scaffold'), dict) else {}

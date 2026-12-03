@@ -212,7 +212,10 @@ def finish(run):
     run["deliverable"].setdefault("files", {})
     run["final_message"] = run["deliverable"].get("final_message", run.get("final_message"))
     run["deliverable"]["final_message"] = run["final_message"]
-    run["meta"].setdefault("domain", "software")
+    domain = run["task_metadata"].get("domain") or run["meta"].get("domain")
+    if domain is not None and domain not in ("software", "data"):
+        raise ValueError("unknown task domain")
+    run["meta"]["domain"] = domain
     run["meta"].setdefault("task_kind", run["meta"]["domain"])
     run["meta"].setdefault("arm", "D")
     run["meta"].setdefault("arm_base", (run["meta"].get("arm") or "D").split(".")[0])
