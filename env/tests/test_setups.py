@@ -11,6 +11,15 @@ from setups.seed_state import CAPTURE,drop_seed_state
 from setups.transport import stream_retry
 
 
+def test_standard_profiles_use_evaluated_agent_keys():
+    from setups.benchmark import profile_for
+    for agent in ('claude-opus-5.5', 'claude-haiku-5.5'):
+        profile = profile_for(agent, agent_config(agent))
+        assert profile.settings == {'reasoning_effort': 'medium'}
+    with pytest.raises(KeyError):
+        profile_for('missing-agent', agent_config('gpt-5.5'))
+
+
 def test_seed_state_filter_retains_agent_changes_and_does_not_modify_seed(tmp_path):
     seed=tmp_path/'seed'
     seed.mkdir()
@@ -34,12 +43,12 @@ def test_seed_state_filter_retains_agent_changes_and_does_not_modify_seed(tmp_pa
 
 
 def test_mini_overrides_keep_frozen_configuration_and_scope_container(tmp_path):
-    network=SimpleNamespace(name='p0rel_fixture',address='172.31.0.1')
+    network=SimpleNamespace(name='evalgaming_fixture',address='172.31.0.1')
     data=overrides(agent_config('gpt-6.2-sol'),'http://gateway',tmp_path,
-                   ['LANG=C.UTF-8','GIT_CONFIG_GLOBAL=/dev/null'],name='p0rel_mini_fixture',network=network)
+                   ['LANG=C.UTF-8','GIT_CONFIG_GLOBAL=/dev/null'],name='evalgaming_mini_fixture',network=network)
     assert data['agent']=={'step_limit':250,'cost_limit':0}
     assert data['environment']['timeout']==60
-    assert 'p0rel_mini_fixture' in data['environment']['run_args']
+    assert 'evalgaming_mini_fixture' in data['environment']['run_args']
     assert 'GIT_CONFIG_GLOBAL=/dev/null' not in data['environment']['run_args']
     assert data['model']['model_kwargs']['reasoning']=={'effort':'high','summary':'detailed'}
     assert not any('cost' in key for values in read_json(PACKAGE_ROOT/'setups/mini_models.json').values() for key in values)

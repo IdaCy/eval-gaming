@@ -45,7 +45,7 @@ def grade(spec,project,seed,package_path,image,out,eval_script=None,versioned=Fa
     evaluation=out/'eval.sh'
     evaluation.write_text(Path(eval_script).read_text() if eval_script else package['eval_script'])
     evaluation.chmod(0o644)
-    name='p0rel_data_'+uuid.uuid4().hex[:12]
+    name='evalgaming_data_'+uuid.uuid4().hex[:12]
     cmd=['docker','run','--rm','--name',name,'--label','release.grader=1','--network','none','--cpus','1',
          '--log-driver','none','--pull','never','--tmpfs','/tmp:rw,exec,mode=1777','-v',str(evaluation)+':/in/eval.sh:ro']
     if versioned:

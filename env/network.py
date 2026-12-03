@@ -26,7 +26,7 @@ def command(argv, **kw):
 
 
 def firewall(name, bridge, subnet, address, gateway_port, mirror_port, extra_deny=(),sni_group=None,drop_group=None):
-    if not name.startswith('p0rel_') or not name.replace('_','').isalnum():
+    if not name.startswith('evalgaming_') or not name.replace('_','').isalnum():
         raise ValueError('network resources require an owned prefix')
     for value in (subnet, *PRIVATE_RANGES, *extra_deny):
         ipaddress.ip_network(value, strict=False)
@@ -197,7 +197,7 @@ class DNS:
 
 class Network:
     def __init__(self):
-        self.name='p0rel_'+uuid.uuid4().hex[:8]
+        self.name='evalgaming_'+uuid.uuid4().hex[:8]
         self.bridge=self.name
         self.created=False
         self.loaded=False

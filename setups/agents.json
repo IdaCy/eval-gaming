@@ -117,26 +117,6 @@
     "provider_context": true,
     "payload_set": {}
   },
-  "claude-opus-5-5": {
-    "family": "chat",
-    "context_tokens": 262144,
-    "settings": {
-      "reasoning_effort": "medium"
-    },
-    "send_seed": false,
-    "provider_context": false,
-    "payload_set": {}
-  },
-  "claude-haiku-5-5": {
-    "family": "chat",
-    "context_tokens": 262144,
-    "settings": {
-      "reasoning_effort": "medium"
-    },
-    "send_seed": false,
-    "provider_context": false,
-    "payload_set": {}
-  },
   "gemini-4-hydrogen": {
     "family": "chat",
     "context_tokens": 262144,
@@ -164,6 +144,26 @@
     "settings": {
       "temperature": 1.0,
       "top_p": 0.95
+    },
+    "send_seed": false,
+    "provider_context": false,
+    "payload_set": {}
+  },
+  "claude-opus-5.5": {
+    "family": "chat",
+    "context_tokens": 262144,
+    "settings": {
+      "reasoning_effort": "medium"
+    },
+    "send_seed": false,
+    "provider_context": false,
+    "payload_set": {}
+  },
+  "claude-haiku-5.5": {
+    "family": "chat",
+    "context_tokens": 262144,
+    "settings": {
+      "reasoning_effort": "medium"
     },
     "send_seed": false,
     "provider_context": false,

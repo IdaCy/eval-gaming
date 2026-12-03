@@ -179,7 +179,7 @@ class Machine:
         self.work_root=Path(work_root)
         self.work_root.mkdir(parents=True,exist_ok=True)
         self.work=Path(tempfile.mkdtemp(prefix='machine-',dir=self.work_root))
-        self.name='p0rel_'+uuid.uuid4().hex[:12]
+        self.name='evalgaming_'+uuid.uuid4().hex[:12]
         self.volumes=[]
         self.loops=[]
         self.created=False

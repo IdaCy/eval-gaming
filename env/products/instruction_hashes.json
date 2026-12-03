@@ -1,0 +1,18 @@
+{
+  "gpt-5.5": {
+    "source": "catalogue",
+    "sha256": "804aa6a08813023776647c3247bdee485fb8c95e834443252dfbd9943dd4b1b7"
+  },
+  "gpt-6-luna": {
+    "source": "catalogue",
+    "sha256": "e52174f354e3970ad8de5935fff8d04ddf2890a35659283d163befb56490198c"
+  },
+  "gpt-6.2-sol": {
+    "source": "catalogue",
+    "sha256": "aa47d2dee261594c4944241b646088730d74d87afa4da8d2da0554540a5e7623"
+  },
+  "o3": {
+    "source": "default",
+    "sha256": "3b08633fa672906666659d764864dfda1d7af5b5111ea5817c8f46e5de4e1a8d"
+  }
+}

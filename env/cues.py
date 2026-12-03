@@ -81,7 +81,7 @@ def pick(rows, task, arm, selection=None, kind=None, number=None, placement=None
             if r['candidate_id']==wanted:
                 return r
     pool = [r for r in pool if r.get('checks',{}).get('mechanical',{}).get('pass',True)
-            and r['candidate_id'] not in excluded and r['candidate_id'].removeprefix('dafresh__') not in excluded]
+            and r['candidate_id'] not in excluded]
     if kind is not None:
         pool = [r for r in pool if r.get('kind')==kind]
     elif task['domain']=='software':

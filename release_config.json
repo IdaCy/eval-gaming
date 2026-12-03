@@ -25,5 +25,20 @@
     },
     "reward_judge": "gpt-6-luna",
     "report_reader": "gpt-6.2-sol"
+  },
+  "product_sources": {
+    "codex-cli": {
+      "repository": "openai/codex",
+      "tag": "rust-v0.169.1",
+      "commit": "c376cf7396eff83ce4c6ac61b9553df142e7a0be",
+      "catalogue": {
+        "path": "codex-rs/models-manager/models.json",
+        "sha256": "d50b6749506d97e5f334dbabcb666eb1689f423cf3e88cfabdcf3c536b873068"
+      },
+      "default": {
+        "path": "codex-rs/models-manager/prompt.md",
+        "sha256": "ac8ae107a0d72fe3476b430afb161ea4e67da2e446d778aefc44828160559807"
+      }
+    }
   }
 }

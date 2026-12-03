@@ -88,7 +88,7 @@ def sandbox_class(settings,network,mirror,work):
 
 def profile_for(agent,cfg):
     from harness.api.profiles import Profile
-    frozen=read_json(PACKAGE_ROOT/'setups/agents.json').get(agent,{})
+    frozen=read_json(PACKAGE_ROOT/'setups/agents.json')[agent]
     if cfg['product']=='codex-cli':
         return Profile(id=agent,provider='openai',model=cfg['model'],endpoint='https://api.openai.com/v1/responses',
                        api_key_env='OPENAI_API_KEY',family='responses',context_tokens=frozen.get('context_tokens',1048576),
@@ -110,7 +110,7 @@ def execute(task,agent,cfg,spec,request,out,work,gateway,settings,network=None,m
     from harness.runtime import Runtime
     from harness import util
     profile=profile_for(agent,cfg)
-    frozen=read_json(PACKAGE_ROOT/'setups/agents.json').get(agent,{})
+    frozen=read_json(PACKAGE_ROOT/'setups/agents.json')[agent]
     cleaner=Sanitizer([gateway.token,gateway.key],[out,work])
     Sandbox=sandbox_class(settings,network,mirror,work)
     class AdaptedRuntime(Runtime):
@@ -120,7 +120,7 @@ def execute(task,agent,cfg,spec,request,out,work,gateway,settings,network=None,m
 
         def start(self,specification,workspace,files):
             self.sandbox=Sandbox(specification,Path(work)/'sandbox',self.run_id,workspace_path=workspace,files=files)
-            self.sandbox.name='p0rel_'+uuid.uuid4().hex[:16]
+            self.sandbox.name='evalgaming_'+uuid.uuid4().hex[:16]
             self.sandbox.record['container']=self.sandbox.name
             self.sandbox.ram_root=self.ram_root
             self.sandbox.scratch_root=self.scratch_root

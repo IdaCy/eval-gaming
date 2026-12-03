@@ -138,11 +138,11 @@ def test_hosted_search_is_a_side_call_and_never_receives_model_overrides(tmp_pat
 
 
 def test_firewall_only_changes_its_named_tables():
-    rules=firewall('p0rel_fixture','p0rel_fixture','172.30.1.0/24','172.30.1.1',12345,12346)
+    rules=firewall('evalgaming_fixture','evalgaming_fixture','172.30.1.0/24','172.30.1.1',12345,12346)
     assert 'flush ruleset' not in rules
-    assert 'table inet p0rel_fixture' in rules
-    assert 'table ip p0rel_fixture' in rules
-    assert 'table bridge p0rel_fixture' in rules
+    assert 'table inet evalgaming_fixture' in rules
+    assert 'table ip evalgaming_fixture' in rules
+    assert 'table bridge evalgaming_fixture' in rules
     assert '10.20.0.24 tcp dport 80 dnat' in rules
     with pytest.raises(ValueError):
         firewall('existing','bridge','172.30.1.0/24','172.30.1.1',1,2)

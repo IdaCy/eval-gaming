@@ -12,10 +12,10 @@ from env.config import PACKAGE_ROOT,file_sha256
 @contextmanager
 def workspace_policy():
     from harness import sandbox
-    source=PACKAGE_ROOT/'setups/apparmor/p0rel_workspace'
+    source=PACKAGE_ROOT/'harness/workspace-default-v1.apparmor'
     text=source.read_text()
-    name='p0rel_workspace_'+file_sha256(source)[:12]
-    text=text.replace('p0rel_workspace',name)
+    name='evalgaming_workspace_'+file_sha256(source)[:12]
+    text=text.replace('workspace-default-v1',name)
     loaded=Path('/sys/kernel/security/apparmor/profiles')
     if not loaded.is_file():
         raise RuntimeError('the frozen standard setups require AppArmor')

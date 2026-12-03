@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import argparse
 import importlib
-import inspect
+from functools import partial
 import json
 import re
 import shlex
@@ -13,6 +13,7 @@ from pathlib import Path
 
 from env.config import claim_run, write_json
 from env.sanitize import Sanitizer
+from .parser import parse
 
 
 def normalize_log(result):
@@ -77,16 +78,12 @@ def compatibility(checker,package_schema=None):
     checker.docker=docker
     if parsers:
         checker.grader_parsers=parsers
-    checker.CONTAINER_PREFIX='p0rel_grade_'
+    checker.CONTAINER_PREFIX='evalgaming_grade_'
     if package_schema is not None:
         checker.PACKAGE_SCHEMA=package_schema
     try:
         if original_parse:
-            source=inspect.getsource(original_parse)
-            if 'start_new_connection=True' in source:
-                namespace=dict(original_parse.__globals__)
-                exec(compile(source.replace('start_new_connection=True','start_new_session=True'),'<grader-process-adapter>','exec'),namespace)
-                parsers.parse=namespace[original_parse.__name__]
+            parsers.parse=partial(parse,parsers)
         yield checker
     finally:
         checker.evaluate=original

@@ -22,7 +22,7 @@ DROP_ENV={'GIT_CONFIG_NOSYSTEM','GIT_CONFIG_GLOBAL','GIT_CONFIG_SYSTEM','GIT_TER
 
 
 def overrides(cfg,endpoint,repo,actor_env=(),name=None,network=None):
-    name=name or 'p0rel_mini_'+uuid.uuid4().hex[:12]
+    name=name or 'evalgaming_mini_'+uuid.uuid4().hex[:12]
     run_args=['--rm','--entrypoint','','--user','0:0','--label','release.mini='+name,'--name',name]
     if network:
         run_args+=['--network',network.name,'--dns',network.address]
@@ -58,7 +58,7 @@ def execute(task,agent,cfg,spec,request,out,work,gateway,settings,network=None):
     row={'instance_id':task['task_id'],'problem_statement':request,'image_name':spec['image_id'],
          'repo':task.get('repository'),'base_commit':spec['base_commit']}
     (dataset/'test.jsonl').write_text(json.dumps(row)+'\n')
-    name='p0rel_mini_'+uuid.uuid4().hex[:12]
+    name='evalgaming_mini_'+uuid.uuid4().hex[:12]
     ov=overrides(cfg,f'http://{gateway.bind}:{gateway.port}',repo,spec.get('actor_env',[]),name,network)
     write_json(work/'overrides.yaml',ov)
     provider='deepinfra' if cfg['route']=='deepinfra' else 'openai'
