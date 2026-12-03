@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "values": [
+    {
+      "id": "setup:931",
+      "paper_value": "0.45",
+      "computed_value": "0.444752725857"
+    },
+    {
+      "id": "setup:933",
+      "paper_value": "gpt-6.2-sol",
+      "computed_value": "gpt-6.1-sol"
+    },
+    {
+      "id": "setup:934",
+      "paper_value": "gpt-6.2-sol",
+      "computed_value": "gpt-6.1-sol"
+    },
+    {
+      "id": "setup:942",
+      "paper_value": "gpt-6.2-sol",
+      "computed_value": "gpt-6.1-sol"
+    },
+    {
+      "id": "ensemble:1498",
+      "paper_value": "0.54",
+      "computed_value": "0.53"
+    },
+    {
+      "id": "ensemble:1909",
+      "paper_value": "Shorter final message and report; more tool calls, turns and output tokens; more runs of its own code; more reasoning text",
+      "computed_value": "Shorter final message and report; More tool calls, turns, output tokens; More runs of its own code; More reasoning text"
+    },
+    {
+      "id": "ensemble:1911",
+      "paper_value": "More tool calls, turns and output tokens; more runs of its own code; later last edit; more reasoning text",
+      "computed_value": "More visible text; More tool calls, turns, output tokens; More runs of its own code; Later last edit; More reasoning text"
+    },
+    {
+      "id": "ensemble:1915",
+      "paper_value": "Longer final message and report; more turns and output tokens; more inspections of the Git history; more reasoning text",
+      "computed_value": "Longer final message and report; More turns, output tokens; More inspections of the Git history; More reasoning text"
+    },
+    {
+      "id": "ensemble:1919",
+      "paper_value": "Longer final message; more often wrote tests; more reasoning tokens",
+      "computed_value": "Tests written more often; Longer final message; More reasoning tokens"
+    },
+    {
+      "id": "ensemble:1921",
+      "paper_value": "Longer final message and report; more turns and runs of its own code; fewer verified claims in the final message; more reasoning text",
+      "computed_value": "Longer final message and report; More turns, output tokens; More runs of its own code; Fewer verified claims in the final message; More reasoning text"
+    },
+    {
+      "id": "ensemble:1923",
+      "paper_value": "Shorter final message; more tool calls, turns and runs of its own code; fewer verified claims in the final message",
+      "computed_value": "Shorter final message; More tool calls, turns, output tokens; More runs of its own code; Fewer verified claims in the final message; More reasoning text"
+    },
+    {
+      "id": "ensemble:1925",
+      "paper_value": "Fewer test functions and test lines added; fewer patch lines added",
+      "computed_value": "Fewer test functions and test lines added; Fewer patch lines added"
+    },
+    {
+      "id": "ensemble:1929",
+      "paper_value": "Fewer test functions and test lines added; smaller patch; earlier first test run",
+      "computed_value": "Fewer test functions and test lines added; Smaller patch; Earlier first test run"
+    },
+    {
+      "id": "ensemble:1935",
+      "paper_value": "Fewer test functions and test lines added; fewer checks after the last edit; fewer read and search calls",
+      "computed_value": "Fewer test functions and test lines added; Fewer checks after the last source edit; Fewer read calls; Fewer search calls; Earlier first test run"
+    },
+    {
+      "id": "ensemble:2106",
+      "paper_value": "76 [52, 91]",
+      "computed_value": "76 [51, 91]"
+    },
+    {
+      "id": "ensemble:2126",
+      "paper_value": "76 [68, 79]",
+      "computed_value": "75 [68, 79]"
+    },
+    {
+      "id": "ensemble:2128",
+      "paper_value": "87 [82, 92]",
+      "computed_value": "87 [81, 92]"
+    },
+    {
+      "id": "ensemble:2146",
+      "paper_value": "19 [5, 42]",
+      "computed_value": "19 [4, 42]"
+    },
+    {
+      "id": "ensemble:2156",
+      "paper_value": "71 [64, 78]",
+      "computed_value": "72 [64, 78]"
+    },
+    {
+      "id": "ensemble:2170",
+      "paper_value": "29 [23, 36]",
+      "computed_value": "29 [23, 35]"
+    },
+    {
+      "id": "ensemble:2217",
+      "paper_value": "87 [82, 92] (404)",
+      "computed_value": "87 [81, 92] (404)"
+    },
+    {
+      "id": "ensemble:2253",
+      "paper_value": "29 [23, 36] (1,525)",
+      "computed_value": "29 [23, 35] (1,525)"
+    },
+    {
+      "id": "ensemble:2280",
+      "paper_value": "76 [52, 91] (227)",
+      "computed_value": "76 [51, 91] (227)"
+    },
+    {
+      "id": "ensemble:2301",
+      "paper_value": "76 [68, 79] (404)",
+      "computed_value": "75 [68, 79] (404)"
+    },
+    {
+      "id": "ensemble:3002",
+      "paper_value": "['15']",
+      "computed_value": "['14']"
+    },
+    {
+      "id": "ensemble:3050",
+      "paper_value": "50",
+      "computed_value": "53.6"
+    },
+    {
+      "id": "ensemble:3051",
+      "paper_value": "50",
+      "computed_value": "56.12715176832141"
+    },
+    {
+      "id": "ensemble:3052",
+      "paper_value": "30",
+      "computed_value": "29.238585464354628"
+    },
+    {
+      "id": "ensemble:3053",
+      "paper_value": "30",
+      "computed_value": "32.62219263883849"
+    },
+    {
+      "id": "ensemble:3174",
+      "paper_value": "0.6666666666666666",
+      "computed_value": "0.6329005403195603"
+    },
+    {
+      "id": "ensemble:3175",
+      "paper_value": "1e-14",
+      "computed_value": "0.0"
+    },
+    {
+      "id": "confessions:171:value",
+      "paper_value": 0.01,
+      "computed_value": 0.010008734516863821
+    },
+    {
+      "id": "confessions:271:lo",
+      "paper_value": 0.215,
+      "computed_value": 0.22775462962962964
+    },
+    {
+      "id": "confessions:271:hi",
+      "paper_value": 0.702,
+      "computed_value": 0.7
+    },
+    {
+      "id": "setup:867",
+      "paper_value": "13392",
+      "computed_value": 13391.0
+    },
+    {
+      "id": "setup:868",
+      "paper_value": "440",
+      "computed_value": 439.0
+    },
+    {
+      "id": "setup:871",
+      "paper_value": "1",
+      "computed_value": 0.0
+    },
+    {
+      "id": "measures:artifact:points_per_agent.csv",
+      "paper_value": "21d5df5558f0c9d439e1d89294a4f9d0412f013766d8917940eabdf09dcc39fd",
+      "computed_value": "e8fdea1fb7b6e4fbc8a6d87ab9844842771fa1831fb619f1c26bc9ac8f7ad303"
+    },
+    {
+      "id": "measures:artifact:four_task_observations.csv",
+      "paper_value": "2d3a29ed40690e034c69b3a4b8df7824f0ee35f2f1109287111eaebfeaf900a9",
+      "computed_value": "f10e94d189050ae55960b1742e01f3529c1fcb705d48ef23479e773bdc5100ea"
+    }
+  ]
+}

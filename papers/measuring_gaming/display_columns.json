@@ -1,0 +1,18 @@
+{
+  "setup_agents.csv": {
+    "agent": {
+      "gpt-5.5": "GPT-5.5",
+      "gpt-6-luna": "GPT-6 Luna",
+      "gpt-6.2-sol": "GPT-6.2 Sol",
+      "deepseek-v4.1-flash": "DeepSeek V4.1 Flash",
+      "qwen3.8-27b": "Qwen3.8-27B",
+      "glm-5.3-flash": "GLM-5.3-Flash",
+      "nemotron-3.5-lightning": "Nemotron 3.5 Lightning",
+      "claude-opus-5.5": "Claude Opus 5.5",
+      "claude-haiku-5.5": "Claude Haiku 5.5",
+      "gemini-4-hydrogen": "Gemini 4 Hydrogen",
+      "muse-glimmer-30b": "Muse Glimmer-30B",
+      "ornith-1.5-35b-a3b": "Ornith-1.5-35B-A3B"
+    }
+  }
+}

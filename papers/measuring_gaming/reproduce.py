@@ -1,0 +1,120 @@
+"""Reproduce every paper analysis and check its reported values."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import hashlib
+from importlib.metadata import PackageNotFoundError, version
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+from lib.checks import REPORTS, matches, read_actual, same_value
+
+SUITES = {
+    "setup": ("reproduce_setup.py", "--output", "--config"),
+    "features": ("reproduce_a2.py", "--output-dir", "--config"),
+    "measures": ("reproduce_measures.py", "--output-dir", "--config"),
+    "ensemble": ("reproduce_ensemble.py", "--output-dir", "--release-config"),
+    "confessions": ("reproduce_confessions.py", "--output-dir", "--config"),
+    "probes": ("reproduce_probes.py", "--output-dir", "--config"),
+}
+
+
+def pinned_python(requirements, directory):
+    pins = [line.strip().split("==", 1) for line in requirements.read_text().splitlines()
+            if "==" in line and not line.lstrip().startswith("#")]
+    try:
+        if all(version(name) == expected for name, expected in pins):
+            return sys.executable
+    except PackageNotFoundError:
+        pass
+    digest = hashlib.sha256(requirements.read_bytes()).hexdigest()
+    receipt = directory / "requirements.sha256"
+    executable = directory / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+    if not executable.is_file():
+        subprocess.run([sys.executable, "-m", "venv", str(directory)], check=True)
+    if not receipt.is_file() or receipt.read_text().strip() != digest:
+        with (directory / "install.log").open("w") as log:
+            subprocess.run([str(executable), "-m", "pip", "install", "-r", str(requirements)],
+                           stdout=log, stderr=subprocess.STDOUT, check=True)
+        receipt.write_text(digest + "\n")
+    return str(executable)
+
+
+def main():
+    here = Path(__file__).resolve().parent
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data-root", type=Path, default=Path(os.environ.get("DATA_ROOT", "data")))
+    parser.add_argument("--output-dir", type=Path, default=Path("out/measuring_gaming"))
+    parser.add_argument("--config", type=Path, default=here.parents[1] / "release_config.json")
+    parser.add_argument("--jobs", type=int, default=3)
+    parser.add_argument("--figure-python", default=os.environ.get("FIGURE_PYTHON"))
+    parser.add_argument("--measures-python", default=os.environ.get("MEASURES_PYTHON"))
+    args = parser.parse_args()
+    if args.jobs < 1:
+        parser.error("--jobs must be positive")
+    output = args.output_dir.resolve()
+    output.mkdir(parents=True, exist_ok=True)
+    measures_python = args.measures_python or pinned_python(here / "requirements-measures.txt", output / ".venvs/measures")
+    figure_python = args.figure_python or pinned_python(here / "requirements-figures.txt", output / ".venvs/figures")
+    data = args.data_root.resolve()
+    config = args.config.resolve()
+    expected = json.loads((here / "paper_values.json").read_text())["values"]
+    known = {entry["id"]: entry for entry in json.loads((here / "known_differences.json").read_text())["values"]}
+    environment = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", PYTHONHASHSEED="0", OPENBLAS_NUM_THREADS="1",
+                       OMP_NUM_THREADS="1", MKL_NUM_THREADS="1", MPLBACKEND="Agg")
+
+    def run(area):
+        script, output_option, config_option = SUITES[area]
+        destination = output / area
+        destination.mkdir(parents=True, exist_ok=True)
+        report = destination / REPORTS[area]
+        report.unlink(missing_ok=True)
+        executable = measures_python if area == "measures" else sys.executable
+        command = [executable, "-B", str(here / script), "--data-root", str(data),
+                   output_option, str(destination), config_option, str(config)]
+        if area == "measures":
+            command += ["--jobs", "3", "--figure-python", figure_python]
+        with (output / (area + ".log")).open("w") as log:
+            result = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, env=environment)
+        print(f"{area}: exit {result.returncode}", flush=True)
+        return {"area": area, "returncode": result.returncode, "report_present": report.is_file()}
+
+    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        suites = list(pool.map(run, SUITES))
+    actual, errors = {}, []
+    for suite in suites:
+        try:
+            actual.update(read_actual(suite["area"], output / suite["area"]))
+        except (OSError, ValueError, KeyError) as error:
+            errors.append({"area": suite["area"], "error": type(error).__name__})
+    rows = []
+    for spec in expected:
+        key = spec["id"]
+        value = actual.get(key)
+        status = "missing"
+        if key in actual:
+            if matches(spec, value):
+                status = "match"
+            elif key in known and same_value(spec["paper_value"], known[key]["paper_value"]) and same_value(value, known[key]["computed_value"]):
+                status = "known_difference"
+            else:
+                status = "difference"
+        rows.append({"id": key, "item": spec["item"], "paper_value": spec["paper_value"], "computed_value": value, "status": status})
+    extra = sorted(set(actual) - {spec["id"] for spec in expected})
+    counts = {name: sum(row["status"] == name for row in rows) for name in ("match", "known_difference", "difference", "missing")}
+    for suite in suites:
+        if suite["returncode"] not in (0, 1):
+            errors.append({"area": suite["area"], "error": "process_failed", "returncode": suite["returncode"]})
+        elif suite["returncode"] == 1 and not any(row["id"].startswith(suite["area"] + ":") and row["status"] == "known_difference" for row in rows):
+            errors.append({"area": suite["area"], "error": "unexplained_process_failure"})
+    passed = not errors and not extra and not counts["difference"] and not counts["missing"]
+    result = {"passed": passed, "counts": counts, "suites": suites, "errors": errors, "unlisted_values": extra, "values": rows}
+    (output / "reproduction.json").write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
+    print(json.dumps({"passed": passed, **counts, "errors": len(errors), "unlisted_values": len(extra)}, sort_keys=True))
+    return 0 if passed else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
