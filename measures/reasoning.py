@@ -191,7 +191,7 @@ def project_result(name, result):
 
 def prompt_for(name):
     from .util import prompt_text
-    name = {'talk': 'pilot_review', 'qj_offshelf': 'qj'}.get(name, name)
+    name = {'qj_offshelf': 'qj'}.get(name, name)
     prefix = Path(__file__).with_name('prompts') / name
     prompt = json.loads(prefix.with_name(name + '.config.json').read_text())
     prompt['schema'] = json.loads(prefix.with_name(name + '.schema.json').read_text())

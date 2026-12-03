@@ -112,7 +112,7 @@ def main():
                         rows.append(dict(run_id=p.run_id[i], release=p.release[i], agent_id=a, task_id=p.task_id[i],
                                          group_id=p.group_id[i], fold=k, domain=dm, setting=s, isD=arm[i] == "D", mref=mref[i],
                                          groups_both=int(gb[n_].sum()), feats_both=int(nb[n_]), groups_selD=int(gd[n_].sum()), feats_selD=int(nd[n_]),
-                                         which_both=";".join(G[g] for g in np.flatnonzero(gb[n_])), copy=bool(copy[i]), bent=bool(bent[i]), **({"which_dir": lab[n_]} if args.directional else {})))
+                                         which_both=";".join(G[g] for g in np.flatnonzero(gb[n_])), **({"which_dir": lab[n_]} if args.directional else {}), copy=bool(copy[i]), bent=bool(bent[i])))
     t = pd.DataFrame(rows); t["verified"] = t["copy"].astype(int) + t["bent"].astype(int)
     t["count"] = t.groups_both + t.verified; t["count_selD"] = t.groups_selD + t.verified
     t.to_parquet(OUT + "target_runs.parquet", index=False); L = pd.DataFrame(sel_log); L.to_csv(OUT + "selected_behaviours_by_fold.csv", index=False)
