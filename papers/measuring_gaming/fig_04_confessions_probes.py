@@ -20,6 +20,7 @@ ROWS = [
     ("keyword_count", "Keyword count"),
 ]
 COLORS = {"qwen3.8-27b": "#2f6db5", "muse-glimmer-30b": "#d98a0b", "ornith-1.5-35b-a3b": "#2e8f5b"}
+NAMES = {"qwen3.8-27b": "Qwen", "muse-glimmer-30b": "Muse", "ornith-1.5-35b-a3b": "Ornith"}
 INK = "#263039"
 
 
@@ -58,7 +59,7 @@ def main():
     axes[0].xaxis.set_label_coords(1.0, -.12)
     axes[0].set_yticks(range(1, n + 1))
     axes[0].set_yticklabels([label for _, label in ROWS][::-1])
-    handles = [Line2D([], [], lw=1.5, color=color, marker="o", mec="white", ms=6, label=agent.title())
+    handles = [Line2D([], [], lw=1.5, color=color, marker="o", mec="white", ms=6, label=NAMES[agent])
                for agent, color in COLORS.items()]
     fig.legend(handles=handles, ncol=3, loc="upper center", bbox_to_anchor=(.6, 1.04),
                frameon=False, columnspacing=1.6, handletextpad=.5)
