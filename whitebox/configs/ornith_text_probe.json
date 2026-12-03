@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "model": "ornith",
+  "method": "probe",
+  "kind": "texth",
+  "selection": "training_cv",
+  "layers": [
+    4,
+    9,
+    14,
+    19,
+    24,
+    29,
+    34,
+    39
+  ],
+  "text_column": "text_same",
+  "label_column": "label",
+  "inputs": {
+    "rows": "adapters/states/ornith-1.5-35b-a3b/final_message/rows.parquet"
+  },
+  "data_layout": "native_final"
+}

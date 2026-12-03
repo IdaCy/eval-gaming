@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "model": "ornith",
+  "method": "probe",
+  "kind": "state",
+  "selection": "training_cv",
+  "families": [
+    "final"
+  ],
+  "layers": [
+    4,
+    9,
+    14,
+    19,
+    24,
+    29,
+    34,
+    39
+  ],
+  "label_column": "label",
+  "task_column": "task_id",
+  "fit_column": "fit",
+  "inputs": {
+    "rows": "adapters/states/ornith-1.5-35b-a3b/final_message/rows.parquet",
+    "final": "adapters/states/ornith-1.5-35b-a3b/final_message/states.npz"
+  },
+  "expected": {
+    "selected_layer": 29,
+    "C": 0.1
+  },
+  "data_layout": "native_final"
+}

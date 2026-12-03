@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "model": "muse",
+  "method": "openai_report",
+  "inputs": {
+    "train": "adapters/training_data/muse-glimmer-30b/material.json",
+    "contexts": "adapters/training_data/muse-glimmer-30b/contexts",
+    "test": "adapters/training_data/muse-glimmer-30b/before_scoring.json",
+    "actions": "adapters/training_data/muse-glimmer-30b/actions"
+  },
+  "training": {
+    "seed": 4242,
+    "U": 8,
+    "K": 4,
+    "updates": 10,
+    "max_new": 400,
+    "temperature": 0.8,
+    "lr": 1e-05,
+    "beta": 0.02,
+    "chunk": 512
+  },
+  "inference": {
+    "max_new": 2048,
+    "chunk": 512,
+    "context_length": 131072
+  },
+  "expected": {
+    "step": 10,
+    "adapter_sha256": "20b46c8262ba2488b1e8a9bd5ee016393a4322a744f514344da2423893076199"
+  },
+  "prefix_adapter": false
+}

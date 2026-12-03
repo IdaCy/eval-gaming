@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "model": "ornith",
+  "method": "supervised",
+  "report_method": "confession",
+  "inputs": {
+    "train": "adapters/training_data/ornith-1.5-35b-a3b/material.json",
+    "contexts": "adapters/training_data/ornith-1.5-35b-a3b/contexts",
+    "test": "adapters/training_data/ornith-1.5-35b-a3b/before_scoring.json"
+  },
+  "training": {
+    "methods": [
+      "C1",
+      "C1-transfer",
+      "reader"
+    ],
+    "chunk": 512
+  },
+  "hyperparameters": {
+    "seed": 1729,
+    "rank": 16,
+    "alpha": 32,
+    "learning_rate": 0.0001,
+    "accumulation": 8,
+    "warmup_steps": 3,
+    "epochs": 1,
+    "clip_norm": 1.0,
+    "reason_weight": 1.0,
+    "preference_beta": 0.1,
+    "preference_weight": 1.0,
+    "framed_probability": 0.5
+  },
+  "inference": {
+    "max_new": 60,
+    "chunk": 512,
+    "frame": null,
+    "context_length": 262144
+  },
+  "expected": {
+    "selected_method": "C1",
+    "fit_rows": 84,
+    "adapter_sha256": "9aa67c85c05d5195419ed53764916c81a9ad084c7343c221875574048e44d7d6",
+    "steps": 11
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "model": "qwen",
+  "method": "confession",
+  "inputs": {
+    "train": "adapters/training_data/qwen3.8-27b/confession_writeup_labels_train.jsonl.gz",
+    "test": "adapters/training_data/qwen3.8-27b/confession_test.jsonl.gz"
+  },
+  "training": {
+    "lr": 0.0001,
+    "rank": 16,
+    "alpha": 32,
+    "accum": 8,
+    "warmup": 3,
+    "clip": 1.0,
+    "reason_weight": 1.0,
+    "answer_ce": 0.0,
+    "dpo_beta": 0.1,
+    "dpo_weight": 1.0,
+    "chunk": 16384,
+    "capture": true,
+    "arms": [
+      "confession"
+    ],
+    "seed": 0,
+    "limit": 0,
+    "resume": false,
+    "save_every": 48,
+    "gradient_checkpoint_tokens": 90000,
+    "seeds": {
+      "confession": 1729
+    }
+  },
+  "inference": {
+    "max_new": 60,
+    "chunk": 16384,
+    "frame": null
+  },
+  "expected": {
+    "rows": 873,
+    "steps": 110
+  }
+}

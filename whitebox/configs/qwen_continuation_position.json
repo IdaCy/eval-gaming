@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "model": "qwen",
+  "method": "probe",
+  "kind": "position",
+  "selection": "identity",
+  "layers": [
+    7,
+    15,
+    23,
+    31,
+    39,
+    47,
+    55,
+    63
+  ],
+  "label_column": "copied_share",
+  "inputs": {
+    "rows": "adapters/states/qwen3.8-27b/copying/points.parquet"
+  },
+  "score_column": "turn",
+  "data_layout": "copying"
+}

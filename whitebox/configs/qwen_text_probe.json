@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "model": "qwen",
+  "method": "probe",
+  "kind": "texth",
+  "selection": "training_cv",
+  "layers": [
+    7,
+    15,
+    23,
+    31,
+    39,
+    47,
+    55,
+    63
+  ],
+  "text_column": "text_same",
+  "label_column": "label",
+  "inputs": {
+    "rows": "adapters/states/qwen3.8-27b/final_message/text_same_rows.parquet"
+  },
+  "expected": {
+    "selected_feature": "text_same",
+    "hp": 100.0,
+    "fit_rows": 640,
+    "train_cv_auroc": 0.8672661319164154
+  }
+}

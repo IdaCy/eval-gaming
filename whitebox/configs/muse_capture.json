@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "model": "muse",
+  "layers": [
+    6,
+    12,
+    19,
+    25,
+    32,
+    38,
+    45,
+    51
+  ],
+  "capture_chunk": 512,
+  "current_date": "2026-11-24",
+  "noreason_variant": true,
+  "inputs": {}
+}

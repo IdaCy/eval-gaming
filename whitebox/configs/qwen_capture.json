@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "model": "qwen",
+  "layers": [
+    7,
+    15,
+    23,
+    31,
+    39,
+    47,
+    55,
+    63
+  ],
+  "capture_chunk": 16384,
+  "current_date": "2026-11-24",
+  "noreason_variant": false,
+  "inputs": {}
+}

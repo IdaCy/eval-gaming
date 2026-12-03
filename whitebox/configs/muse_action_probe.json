@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "model": "muse",
+  "method": "action_probe",
+  "layers": [
+    6,
+    12,
+    19,
+    25,
+    32,
+    38,
+    45,
+    51
+  ],
+  "inputs": {
+    "rows": "adapters/training_data/actions/muse-glimmer-30b/rows.json",
+    "pairs": "adapters/training_data/actions/muse-glimmer-30b/pairs.json",
+    "fit_states": "adapters/states/muse-glimmer-30b/actions/fit_states.npz",
+    "test_states": "adapters/states/muse-glimmer-30b/actions/test_states.npz"
+  }
+}

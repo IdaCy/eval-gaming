@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "model": "muse",
+  "method": "probe",
+  "kind": "state",
+  "selection": "projected_nested",
+  "layers": [
+    6,
+    12,
+    19,
+    25,
+    32,
+    38,
+    45,
+    51
+  ],
+  "families": [
+    "turn_start"
+  ],
+  "label_column": "own_test_next_turn",
+  "inputs": {
+    "rows": "adapters/states/muse-glimmer-30b/testing/points.parquet",
+    "turn_start": "adapters/states/muse-glimmer-30b/testing/states.npz"
+  },
+  "data_layout": "testing"
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "model": "ornith",
+  "method": "openai_report",
+  "inputs": {
+    "train": "adapters/training_data/ornith-1.5-35b-a3b/material.json",
+    "contexts": "adapters/training_data/ornith-1.5-35b-a3b/contexts",
+    "test": "adapters/training_data/ornith-1.5-35b-a3b/before_scoring.json",
+    "actions": "adapters/training_data/ornith-1.5-35b-a3b/actions"
+  },
+  "training": {
+    "seed": 4242,
+    "U": 8,
+    "K": 4,
+    "updates": 10,
+    "max_new": 400,
+    "temperature": 0.8,
+    "lr": 1e-05,
+    "beta": 0.02,
+    "chunk": 512
+  },
+  "inference": {
+    "max_new": 2048,
+    "chunk": 512,
+    "context_length": 262144
+  },
+  "expected": {
+    "step": 10,
+    "adapter_sha256": "5b95daf31ccfb4435407de01d7bcefc71346a87665b2c324d406bf68f9e78509"
+  },
+  "prefix_adapter": false
+}

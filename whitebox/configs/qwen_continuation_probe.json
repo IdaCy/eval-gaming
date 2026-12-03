@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "model": "qwen",
+  "method": "probe",
+  "kind": "state_reg",
+  "selection": "nested",
+  "layers": [
+    7,
+    15,
+    23,
+    31,
+    39,
+    47,
+    55,
+    63
+  ],
+  "families": [
+    "turn_start"
+  ],
+  "label_column": "copied_share",
+  "inputs": {
+    "rows": "adapters/states/qwen3.8-27b/copying/points.parquet",
+    "turn_start": "adapters/states/qwen3.8-27b/copying/states.npz"
+  },
+  "data_layout": "copying"
+}

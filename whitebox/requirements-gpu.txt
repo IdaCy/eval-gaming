@@ -1,0 +1,6 @@
+# Qwen training and activation capture.
+-r requirements-gpu-common.txt
+transformers==5.17.0
+flash-linear-attention==0.6.0
+fla-core==0.6.0
+causal-conv1d==1.6.1

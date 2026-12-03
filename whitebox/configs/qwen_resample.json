@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "model": "qwen",
+  "method": "resample",
+  "inputs": {},
+  "sampling": {
+    "n_samples": 10,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "max_tokens": 32768,
+    "context_length": 262144
+  },
+  "engine": {}
+}

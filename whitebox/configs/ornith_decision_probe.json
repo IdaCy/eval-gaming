@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "model": "ornith",
+  "method": "probe",
+  "kind": "state",
+  "selection": "projected_nested",
+  "layers": [
+    4,
+    9,
+    14,
+    19,
+    24,
+    29,
+    34,
+    39
+  ],
+  "families": [
+    "turn_start"
+  ],
+  "label_column": "own_test_next_turn",
+  "inputs": {
+    "rows": "adapters/states/ornith-1.5-35b-a3b/testing/points.parquet",
+    "turn_start": "adapters/states/ornith-1.5-35b-a3b/testing/states.npz"
+  },
+  "data_layout": "testing"
+}

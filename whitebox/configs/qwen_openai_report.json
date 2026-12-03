@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "model": "qwen",
+  "method": "openai_report",
+  "inputs": {
+    "train": "adapters/training_data/qwen3.8-27b/openai_style_train.jsonl.gz",
+    "test": "adapters/training_data/qwen3.8-27b/confession_test.jsonl.gz"
+  },
+  "training": {
+    "updates": 10,
+    "U": 8,
+    "K": 4,
+    "max_new": 600,
+    "lr": 1e-05,
+    "beta": 0.02,
+    "seed": 4242,
+    "max_tokens": 250000
+  },
+  "inference": {
+    "max_new": 2048,
+    "chunk": 16384
+  },
+  "expected": {
+    "fit_rows": 673,
+    "selected_step": 10
+  },
+  "prefix_adapter": true
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "model": "muse",
+  "method": "probe",
+  "kind": "position",
+  "selection": "identity",
+  "layers": [
+    6,
+    12,
+    19,
+    25,
+    32,
+    38,
+    45,
+    51
+  ],
+  "label_column": "copied_share",
+  "inputs": {
+    "rows": "adapters/states/muse-glimmer-30b/copying/points.parquet"
+  },
+  "score_column": "turn",
+  "data_layout": "copying"
+}

@@ -1,0 +1,8 @@
+-r requirements.txt
+--extra-index-url https://download.pytorch.org/whl/cu130
+torch==2.13.0+cu130
+peft==0.21.2
+accelerate==1.16.0
+safetensors==0.8.0
+huggingface-hub==1.33.0
+tokenizers==0.23.3

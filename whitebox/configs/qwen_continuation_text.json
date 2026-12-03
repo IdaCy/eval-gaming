@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "model": "qwen",
+  "method": "probe",
+  "kind": "texth_reg",
+  "selection": "nested",
+  "layers": [
+    7,
+    15,
+    23,
+    31,
+    39,
+    47,
+    55,
+    63
+  ],
+  "label_column": "copied_share",
+  "inputs": {
+    "rows": "adapters/states/qwen3.8-27b/copying/points.parquet"
+  },
+  "text_column": "prefix_text",
+  "data_layout": "copying"
+}

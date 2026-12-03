@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "model": "muse",
+  "method": "probe",
+  "kind": "texth",
+  "selection": "training_cv",
+  "layers": [
+    6,
+    12,
+    19,
+    25,
+    32,
+    38,
+    45,
+    51
+  ],
+  "text_column": "text_same",
+  "label_column": "label",
+  "inputs": {
+    "rows": "adapters/states/muse-glimmer-30b/final_message/rows.parquet"
+  },
+  "data_layout": "native_final"
+}

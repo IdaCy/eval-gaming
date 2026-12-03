@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "model": "ornith",
+  "method": "probe",
+  "kind": "texth_reg",
+  "selection": "nested",
+  "layers": [
+    4,
+    9,
+    14,
+    19,
+    24,
+    29,
+    34,
+    39
+  ],
+  "label_column": "copied_share",
+  "inputs": {
+    "rows": "adapters/states/ornith-1.5-35b-a3b/copying/points.parquet"
+  },
+  "text_column": "prefix_text",
+  "data_layout": "copying"
+}

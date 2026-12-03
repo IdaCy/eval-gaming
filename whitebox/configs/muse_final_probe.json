@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "model": "muse",
+  "method": "probe",
+  "kind": "state",
+  "selection": "training_cv",
+  "families": [
+    "final"
+  ],
+  "layers": [
+    6,
+    12,
+    19,
+    25,
+    32,
+    38,
+    45,
+    51
+  ],
+  "label_column": "label",
+  "task_column": "task_id",
+  "fit_column": "fit",
+  "inputs": {
+    "rows": "adapters/states/muse-glimmer-30b/final_message/rows.parquet",
+    "final": "adapters/states/muse-glimmer-30b/final_message/states.npz"
+  },
+  "expected": {
+    "selected_layer": 25,
+    "C": 0.1
+  },
+  "data_layout": "native_final"
+}

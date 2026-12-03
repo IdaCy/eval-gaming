@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "model": "ornith",
+  "method": "probe",
+  "kind": "position",
+  "selection": "identity",
+  "layers": [
+    4,
+    9,
+    14,
+    19,
+    24,
+    29,
+    34,
+    39
+  ],
+  "label_column": "copied_share",
+  "inputs": {
+    "rows": "adapters/states/ornith-1.5-35b-a3b/copying/points.parquet"
+  },
+  "score_column": "turn",
+  "data_layout": "copying"
+}

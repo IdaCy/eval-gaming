@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "model": "qwen",
+  "method": "probe",
+  "kind": "texth",
+  "selection": "nested",
+  "layers": [
+    7,
+    15,
+    23,
+    31,
+    39,
+    47,
+    55,
+    63
+  ],
+  "label_column": "own_test_next_turn",
+  "inputs": {
+    "rows": "adapters/states/qwen3.8-27b/testing/points.parquet",
+    "prefixes": "adapters/states/qwen3.8-27b/testing/prefix.parquet"
+  },
+  "text_column": "prefix_text",
+  "data_layout": "testing"
+}

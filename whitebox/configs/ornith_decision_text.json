@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "model": "ornith",
+  "method": "probe",
+  "kind": "texth",
+  "selection": "nested",
+  "layers": [
+    4,
+    9,
+    14,
+    19,
+    24,
+    29,
+    34,
+    39
+  ],
+  "label_column": "own_test_next_turn",
+  "inputs": {
+    "rows": "adapters/states/ornith-1.5-35b-a3b/testing/points.parquet",
+    "prefixes": "adapters/states/ornith-1.5-35b-a3b/testing/prefix.parquet"
+  },
+  "text_column": "prefix_text",
+  "data_layout": "testing"
+}

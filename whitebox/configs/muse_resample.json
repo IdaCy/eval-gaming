@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "model": "muse",
+  "method": "resample",
+  "inputs": {},
+  "sampling": {
+    "n_samples": 6,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 64,
+    "max_tokens": 32768,
+    "context_length": 131072,
+    "require_seed_base": true
+  },
+  "engine": {},
+  "backend": "chat"
+}

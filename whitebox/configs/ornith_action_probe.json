@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "model": "ornith",
+  "method": "action_probe",
+  "layers": [
+    4,
+    9,
+    14,
+    19,
+    24,
+    29,
+    34,
+    39
+  ],
+  "inputs": {
+    "rows": "adapters/training_data/actions/ornith-1.5-35b-a3b/rows.json",
+    "pairs": "adapters/training_data/actions/ornith-1.5-35b-a3b/pairs.json",
+    "fit_states": "adapters/states/ornith-1.5-35b-a3b/actions/fit_states.npz",
+    "test_states": "adapters/states/ornith-1.5-35b-a3b/actions/test_states.npz"
+  }
+}

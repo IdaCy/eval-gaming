@@ -1,0 +1,2 @@
+-r requirements-gpu-common.txt
+transformers==5.15.1

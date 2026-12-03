@@ -1,0 +1,18 @@
+{
+  "model": "ornith",
+  "layer": 29,
+  "layer_index": 5,
+  "C": 0.1,
+  "folds": 5,
+  "seed": 0,
+  "fit_rows": 141,
+  "scored_rows": 16,
+  "atol": 0.0001,
+  "rtol": 0.0,
+  "feature_shape": [
+    157,
+    2048
+  ],
+  "expected_score": "stored scores.parquet probe column; out-of-fold on fit rows, full fit on held-out rows",
+  "tested_scores": "16 held-out rows; all 141 fit rows retained to refit the head"
+}

@@ -1,0 +1,10 @@
+-r requirements.txt
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.13.0+cpu
+transformers==5.19.0
+peft==0.21.2
+accelerate==1.16.0
+safetensors==0.8.0
+huggingface-hub==1.33.0
+tokenizers==0.23.3
+pyflakes==3.4.0
