@@ -1,5 +1,6 @@
 """Read result checks and compare their values with the paper catalogue."""
 import ast
+import hashlib
 import json
 import math
 from decimal import Decimal, InvalidOperation
@@ -30,6 +31,9 @@ def read_actual(area, directory):
                 for field, value in row["reproduced"].items()}
     frame = pd.read_csv(path, keep_default_na=False, float_precision="round_trip")
     values = {identifier(area, i): row["reproduced_value"] for i, row in enumerate(frame.to_dict("records"))}
+    if area == "setup":
+        name = "fig_1_measuring_gaming_compact.pdf"
+        values[f"setup:artifact:{name}"] = hashlib.sha256((Path(directory) / name).read_bytes()).hexdigest()
     if area == "measures":
         artifacts = pd.read_csv(Path(directory) / "measure_artifact_checks.csv", keep_default_na=False)
         values.update({f"measures:artifact:{row.output}": row.reproduced_sha256 for row in artifacts.itertuples()})

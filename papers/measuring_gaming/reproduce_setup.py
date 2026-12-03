@@ -7,7 +7,7 @@ from pathlib import Path
 from lib.setup_io import arguments
 
 SCRIPTS = [
-    'fig_02_verification', 'tab_interventions', 'tab_seen', 'tab_talk_agent',
+    'fig_01_schematic', 'fig_02_verification', 'tab_interventions', 'tab_seen', 'tab_talk_agent',
     'tab_talk_standard', 'tab_agents', 'tab_run_counts', 'tab_witnesses',
     'num_tasks', 'num_runs', 'num_verification', 'num_request_realism', 'num_building',
     'num_validation', 'num_open_issues', 'num_standard', 'num_products',

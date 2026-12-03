@@ -145184,6 +145184,12 @@
       "item": "attachment:combined_detection.csv",
       "paper_value": "653c64c88b70d02b7a240f2331321af2611d880f860a37a63902efc1f294e7ee",
       "comparison": "text"
+    },
+    {
+      "id": "setup:artifact:fig_1_measuring_gaming_compact.pdf",
+      "item": "fig:schematic",
+      "paper_value": "efc8e79ca78868ff3f23f44d45cd262ca716c6ca2fd2dec45348dd2f7e028df8",
+      "comparison": "text"
     }
   ]
 }
