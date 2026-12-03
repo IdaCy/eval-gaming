@@ -10,8 +10,8 @@ from lib.confessions import arguments
 
 
 SCRIPTS = [
-    "tab_model-reports.py",
-    "tab_model-reports-active.py",
+    "tab_model_reports.py",
+    "tab_model_reports_active.py",
     "fig_04_confessions_probes.py",
     "num_self_reports.py",
     "num_qwen_confessions.py",

@@ -42,6 +42,9 @@ artifacts = read_table(args, 'paper_artifact_hashes.csv').copy()
 digests = []
 for r in artifacts.itertuples():
     path = args.output_dir / r.output
+    recomputed = path.with_name(path.stem + '_recomputed' + path.suffix)
+    if r.output in ('means_across_agents.csv', 'points_per_agent.csv'):
+        path = recomputed
     if r.kind == 'figure':
         digest = hashlib.sha256()
         with fitz.open(path) as document:

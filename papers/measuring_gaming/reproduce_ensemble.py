@@ -23,14 +23,15 @@ def main():
         destination=a.output_dir/"refit"
         run(here.parents[1]/"measures/ensemble/reproduce.py","--data-root",a.data_root,"--output-dir",destination,"--release-config",a.release_config,"--threads",a.threads)
         a.data_root=destination/"data"
-    scripts=["fig_06_ensemble","fig_13_joint_vs_work_ensemble","fig_14_joint_settings",
-             "tab_loadings","tab_joint-settings","tab_joint-verified","tab_joint-agents","tab_joint-strong",
-             "tab_measurements-identified-full","tab_measurements-identified-adjusted","tab_joint-strong-behavior-rates",
-             "tab_joint-strong-agents","tab_identified-behaviors","tab_joint-strong-behaviors","tab_target-union",
-             "tab_target-combine","tab_combined-kinds","tab_overlap-agents","tab_joint-correlations",
-             "data_combined_detection","data_joint_settings","num_ensemble","num_joint_model","num_identified_runs","num_combinations"]
+    scripts=["fig_06_ensemble","fig_13_joint_vs_work","fig_14_all_joint_work",
+             "tab_loadings","tab_joint_settings","tab_joint_verified","tab_joint_agents","tab_joint_strong",
+             "tab_measurements_identified_full","tab_measurements_identified_adjusted","tab_joint_strong_behavior_rates",
+             "tab_joint_strong_agents","tab_identified_behaviors","tab_joint_strong_behaviors","tab_target_union",
+             "tab_target_combine","tab_combined_kinds","tab_overlap_agents","tab_joint_correlations",
+             "export_combined_detection","export_joint_settings","num_ensemble","num_joint_model","num_identified_runs","num_combinations"]
     for name in scripts:
-        run(here/(name+".py"),"--data-root",a.data_root,"--output-dir",a.output_dir,"--release-config",a.release_config)
+        suite = ["--suite", "ensemble"] if name in ['tab_joint_strong', 'tab_joint_correlations', 'tab_combined_kinds', 'tab_identified_behaviors', 'fig_13_joint_vs_work', 'fig_14_all_joint_work', 'export_joint_settings', 'export_combined_detection'] else []
+        run(here/(name+".py"),"--data-root",a.data_root,"--output-dir",a.output_dir,"--release-config",a.release_config,*suite)
     extra=["--strict"] if a.strict else []
     run(here/"check_paper_values.py","--data-root",a.data_root,"--output-dir",a.output_dir,"--release-config",a.release_config,*extra)
 

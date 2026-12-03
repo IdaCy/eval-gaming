@@ -2,7 +2,6 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
-from importlib.metadata import PackageNotFoundError, version
 import json
 import os
 from pathlib import Path
@@ -22,13 +21,6 @@ SUITES = {
 
 
 def pinned_python(requirements, directory):
-    pins = [line.strip().split("==", 1) for line in requirements.read_text().splitlines()
-            if "==" in line and not line.lstrip().startswith("#")]
-    try:
-        if all(version(name) == expected for name, expected in pins):
-            return sys.executable
-    except PackageNotFoundError:
-        pass
     digest = hashlib.sha256(requirements.read_bytes()).hexdigest()
     receipt = directory / "requirements.sha256"
     executable = directory / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
@@ -58,6 +50,12 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     measures_python = args.measures_python or pinned_python(here / "requirements-measures.txt", output / ".venvs/measures")
     figure_python = args.figure_python or pinned_python(here / "requirements-figures.txt", output / ".venvs/figures")
+    requirement_names = {'features': 'a2', **{area: area for area in SUITES if area != 'features'}}
+    suite_python = {
+        area: measures_python if area == 'measures' else pinned_python(
+            here / ('requirements-' + requirement_names[area] + '.txt'), output / '.venvs' / area)
+        for area in SUITES
+    }
     data = args.data_root.resolve()
     config = args.config.resolve()
     expected = json.loads((here / "paper_values.json").read_text())["values"]
@@ -71,7 +69,7 @@ def main():
         destination.mkdir(parents=True, exist_ok=True)
         report = destination / REPORTS[area]
         report.unlink(missing_ok=True)
-        executable = measures_python if area == "measures" else sys.executable
+        executable = suite_python[area]
         command = [executable, "-B", str(here / script), "--data-root", str(data),
                    output_option, str(destination), config_option, str(config)]
         if area == "measures":
