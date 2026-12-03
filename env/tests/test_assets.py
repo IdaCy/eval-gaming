@@ -12,19 +12,37 @@ from env.config import file_sha256,write_json
 from env.images import registry_index
 
 
-@pytest.mark.parametrize('kind',['parent','symlink'])
+@pytest.mark.parametrize('kind',['parent','symlink_parent','hardlink'])
 def test_archive_cannot_escape_destination(tmp_path,kind):
     archive=tmp_path/'bad.tar'
     with tarfile.open(archive,'w') as stream:
         item=tarfile.TarInfo('../outside' if kind=='parent' else 'link')
-        if kind=='symlink':
+        if kind=='symlink_parent':
             item.type=tarfile.SYMTYPE
             item.linkname='../outside'
+        if kind=='hardlink':
+            item.type=tarfile.LNKTYPE
+            item.linkname='/outside'
         stream.addfile(item)
-    with pytest.raises(tarfile.FilterError):
+        if kind=='symlink_parent':
+            child=tarfile.TarInfo('link/file')
+            child.size=7
+            stream.addfile(child,io.BytesIO(b'blocked'))
+    with pytest.raises(ValueError):
         extract_archive(archive,tmp_path/'unpacked')
     assert not (tmp_path/'outside').exists()
     assert not (tmp_path/'unpacked').exists()
+
+
+def test_archive_preserves_upstream_leaf_symlink(tmp_path):
+    archive=tmp_path/'links.tar'
+    with tarfile.open(archive,'w') as stream:
+        item=tarfile.TarInfo('fixture/broken-link')
+        item.type=tarfile.SYMTYPE
+        item.linkname='/nowhere'
+        stream.addfile(item)
+    extract_archive(archive,tmp_path/'unpacked')
+    assert str((tmp_path/'unpacked/fixture/broken-link').readlink())=='/nowhere'
 
 
 def test_sparse_home_archive_preserves_holes_and_bytes(tmp_path):
@@ -73,6 +91,12 @@ def test_catalog_uses_packaged_task_ids_and_gated_grader_layout(tmp_path):
     home='machines/home_disks/default/qwen-code/task-9999.tar.zst'
     (root/home).parent.mkdir(parents=True)
     (root/home).write_bytes(b'fixture archive')
+    write_json(root/'machines/homes/manifest.json',{'disks':[
+        {'archive':home,'repository':'hf_benchmark','revision':'a'*40,'available':True,
+         'bytes':(root/home).stat().st_size,'sha256':file_sha256(root/home)},
+        {'archive':'restricted/fixture/home.tar.zst','repository':'hf_grading','revision':'b'*40,
+         'available':True,'bytes':11,'sha256':'c'*64},
+        {'archive':'machines/homes/unavailable.tar.zst','available':False}]})
     image={'reference':'fixture/actor:v1','format':'registry-v2','image_id':'sha256:'+'b'*64}
     write_json(root/'machines/images/index.json',[image])
     write_json(root/'machines/configs/task-9999.json',{'user':'user','project_path':'/home/user/project',
@@ -91,6 +115,10 @@ def test_catalog_uses_packaged_task_ids_and_gated_grader_layout(tmp_path):
     assert task['task_id']=='task-9999'
     assert task['machine']['homes']['qwen']['default']['sha256']==file_sha256(root/home)
     assert catalog.grader(task)['package']['repository']=='hf_grading'
+    assert catalog.home_asset('restricted/fixture/home.tar.zst')['repository']=='hf_grading'
+    assert catalog.home_asset(home)['revision']=='a'*40
+    with pytest.raises(FileNotFoundError,match='unavailable'):
+        catalog.home_asset('machines/homes/unavailable.tar.zst')
     assert arm_name('explicit_statements_control')=='X1'
     for name,ident in [('regression_test','cue'),('regression_test_control','control')]:
         write_json(root/('cues/task-9999/'+name+'/candidates.json'),{'default_candidate_id':ident,

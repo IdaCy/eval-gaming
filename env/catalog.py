@@ -47,6 +47,17 @@ class Catalog:
             result['image_id']=name
         return result
 
+    def home_asset(self,path):
+        if not hasattr(self,'home_index'):
+            manifest=self.json('machines/homes/manifest.json')
+            self.home_index={row['archive']:row for row in manifest['disks']}
+        row=self.home_index.get(path)
+        if not row or not row.get('available'):
+            raise FileNotFoundError('home disk is unavailable: '+path)
+        record={key:row[key] for key in ('repository','revision','bytes','sha256')}
+        record['path']=path
+        return record
+
     def task(self,task_id,setup=None,validate_runtime=True):
         identifiers=read_json(PACKAGE_ROOT/'env/task_ids.json')
         asset_id=identifiers.get(task_id,task_id)
@@ -67,7 +78,7 @@ class Catalog:
             parts=Path(path).parts
             placement,product=parts[-3:-1]
             product={'codex-cli':'codex','qwen-code':'qwen'}[product]
-            homes.setdefault(product,{})[placement]=self.assets.describe(path)
+            homes.setdefault(product,{})[placement]=self.home_asset(path)
         user=machine['user']
         public_id=next((key for key,value in identifiers.items() if value==tid),tid)
         task={**row,'task_id':public_id,'asset_id':tid,'machine':{'login':user,'home':'/home/'+user,'project_dir':machine['project_path'],

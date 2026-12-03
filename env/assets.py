@@ -10,7 +10,7 @@ import subprocess
 import tarfile
 import tempfile
 from contextlib import contextmanager
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 from .config import file_sha256, indexed, load_release, under, write_json
 
@@ -34,12 +34,78 @@ def open_archive(source):
             yield archive
 
 
+def _extract_members(archive, destination):
+    destination = Path(destination).resolve()
+    links = []
+    directories = []
+    seen = {}
+    for member in archive:
+        name = PurePosixPath(member.name)
+        if name.is_absolute() or '..' in name.parts:
+            raise ValueError('archive member is outside its destination')
+        relative = name.as_posix()
+        if relative == '.':
+            if not member.isdir():
+                raise ValueError('archive root must be a directory')
+            continue
+        if relative in seen and not (member.isdir() and seen[relative] == tarfile.DIRTYPE):
+            raise ValueError('duplicate archive member')
+        seen[relative] = member.type
+        target = destination / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if not target.parent.resolve().is_relative_to(destination):
+            raise ValueError('archive member traverses a link')
+        if member.issym() or member.islnk():
+            links.append((member, target))
+        elif member.isdir():
+            target.mkdir(exist_ok=True)
+            directories.append((member, target))
+        elif member.isfile():
+            with target.open('xb') as output:
+                if member.sparse is not None:
+                    archive.fileobj.seek(member.offset_data)
+                    for offset, size in member.sparse:
+                        output.seek(offset)
+                        remaining = size
+                        while remaining:
+                            block = archive.fileobj.read(min(remaining, 4 * 1024**2))
+                            if not block:
+                                raise EOFError('short sparse archive member')
+                            output.write(block)
+                            remaining -= len(block)
+                    output.truncate(member.size)
+                else:
+                    shutil.copyfileobj(archive.extractfile(member), output, 4 * 1024**2)
+            target.chmod(member.mode & 0o777)
+            os.utime(target, (member.mtime, member.mtime))
+        else:
+            raise ValueError('unsupported archive member type')
+    for member, target in links:
+        if target.exists() or target.is_symlink():
+            raise ValueError('archive link would replace an extracted member')
+        if member.islnk():
+            name = PurePosixPath(member.linkname)
+            if name.is_absolute() or '..' in name.parts:
+                raise ValueError('archive hardlink is outside its destination')
+            other = destination / name
+            if other.is_symlink() or not other.is_file() or not other.resolve().is_relative_to(destination):
+                raise ValueError('archive hardlink target is not a regular member')
+            os.link(other, target)
+    for member, target in links:
+        if member.issym():
+            target.symlink_to(member.linkname)
+            os.utime(target, (member.mtime, member.mtime), follow_symlinks=False)
+    for member, target in sorted(directories, key=lambda row: len(row[1].parts), reverse=True):
+        target.chmod(member.mode & 0o777)
+        os.utime(target, (member.mtime, member.mtime))
+
+
 def extract_archive(source, dest):
     dest = Path(dest)
     dest.mkdir(parents=True, exist_ok=False)
     try:
         with open_archive(source) as archive:
-            archive.extractall(dest,filter='data')
+            _extract_members(archive, dest)
     except BaseException:
         shutil.rmtree(dest)
         raise
