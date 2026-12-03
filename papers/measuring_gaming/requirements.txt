@@ -7,3 +7,4 @@ joblib==1.6.0
 matplotlib==3.11.2
 PyMuPDF==1.27.2.2
 threadpoolctl==3.8.0
+huggingface_hub==2.4.0

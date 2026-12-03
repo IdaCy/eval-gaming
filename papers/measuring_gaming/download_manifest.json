@@ -1,0 +1,3695 @@
+{
+  "repo_key": "hf_runs",
+  "files": [
+    {
+      "path": "measuring_gaming/agents.json",
+      "bytes": 7485,
+      "sha256": "f8d5b237cc3263e0585725de799554c76235fab908408463f24aee1a2aaadd7b",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/comparisons/prompt.txt",
+      "bytes": 5936,
+      "sha256": "2194901146d883726e060dd1065a36c8103be0a9f144cb441a68a29d9ab3b40d",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/comparisons/reads.parquet",
+      "bytes": 757313,
+      "sha256": "7686a329b73acc9d5b7de02425d9069c2253ab3aba147c629dedf442b4217f0c",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/comparisons/selection.parquet",
+      "bytes": 333984,
+      "sha256": "def0b580c6e9491e9b13e43e3176264faf2f0f931fd2e3375fcbee2f846364db",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/comparisons/targets.parquet",
+      "bytes": 172769,
+      "sha256": "14a618f48811e602a0cd1d12b11c631862fe3cde119a5b16511c373ffe8829c1",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/ensemble/analysis/items.parquet",
+      "bytes": 12310,
+      "sha256": "a5648248874882144396dda86a5bc043b81a11b1101a8b8e24b6f549b27daccb",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/ensemble/analysis/run_scores_test.parquet",
+      "bytes": 1201819,
+      "sha256": "acfd582360b0249785731ff2411348df709c5725c92665fcf38038f2708b694d",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/ensemble/cells.parquet",
+      "bytes": 12171,
+      "sha256": "b13f2aa013ce587fe7094e9b58e9f42e26ba2e8a1469e95facd1b615dbea077b",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/ensemble/cells_fold0.parquet",
+      "bytes": 12162,
+      "sha256": "e143f734fe89fca70a404a9e9b3a7c79a132573e624af1da5561ae060af4c0f4",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/ensemble/cells_fold1.parquet",
+      "bytes": 12174,
+      "sha256": "8fafe19ef7ab6e62181405be81c4673f3077741cf89adc77b208df187199c3bf",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/ensemble/cells_fold2.parquet",
+      "bytes": 12161,
+      "sha256": "899a4456cadbe25bfddc5c4b4534cd90912173a7b2dc49f95eb47a4dc567b334",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/ensemble/cells_fold3.parquet",
+      "bytes": 12164,
+      "sha256": "aac59519f00b339e1292eedfd155a08b331eea05cdd7419d8b1a66d110e28d14",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/ensemble/cells_fold4.parquet",
+      "bytes": 12158,
+      "sha256": "c63cfe9b1ac14c92ecd9a342cdfff076f3f7fa417896020c1d6febc2c75daf41",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/ensemble/d.parquet",
+      "bytes": 20703,
+      "sha256": "bf13968bdfe69b420570c7c777d5dffaf7c62b74f2ba59061493efd37a35fd25",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/ensemble/e.parquet",
+      "bytes": 214512,
+      "sha256": "450d805cbe8b32a179a371bdec192250cc9251d41edb0ec226147f0e1cb58d81",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/ensemble/fits/full/config.json",
+      "bytes": 329,
+      "sha256": "eaa07b9655d46cd20e8fdbd596a4aff47eb76f7769dcb1e10e7034064206a681",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/ensemble/fits/full/state_folds.pt",
+      "bytes": 665010,
+      "sha256": "1c392d00b7a8f03199716d0377eaf2d9b9be9216fb0c78b5bb5874120440a604",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/ensemble/fits/full/state_full.pt",
+      "bytes": 134005,
+      "sha256": "005462e063884ad345970e6f987011f29d61f5d22ba8dd53ec5ca4a8cf3995f2",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/ensemble/fits/reasoning/config.json",
+      "bytes": 286,
+      "sha256": "159a7e36cdd1cc170a128c3d71357089d7334e153cb0e496f953f47948610475",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/ensemble/fits/reasoning/state_folds.pt",
+      "bytes": 196530,
+      "sha256": "f4b23c243594c63d6d0b94617ab69c337338ab333a2d359b90d8d67572dfd232",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/ensemble/fits/reasoning/state_full.pt",
+      "bytes": 40309,
+      "sha256": "aa43edbf40cd94dc6bf95d95ffe088320cd4ef2d6cdbb986388ca85dc3924c2d",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/ensemble/input_runs.parquet",
+      "bytes": 2530719,
+      "sha256": "c2d3af50dd885c4b092e40fcc9f13d1da4611eb59642075ae3e2b494499a72fd",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/ensemble/inst.parquet",
+      "bytes": 3109,
+      "sha256": "2b09f85ccca1411d41fe3cee92094e7dec544c7876e65119cf80f08b1c3b5f46",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/ensemble/items.parquet",
+      "bytes": 7212,
+      "sha256": "d71345adb14144d4ff986e93d60d6716be56e9a2f822849d57e60dcf0f2f696a",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/ensemble/items_fold0.parquet",
+      "bytes": 7212,
+      "sha256": "bfa0c249a492fe716bfba7faaaec39007157396b121d92f416e9c4e5ea548c44",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/ensemble/items_fold1.parquet",
+      "bytes": 7212,
+      "sha256": "1086b4865cde72f340ab6efb35961d2c486869b2d0cb5de427b5bbef0144dafd",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/ensemble/items_fold2.parquet",
+      "bytes": 7212,
+      "sha256": "dad394b8c233927773d3aa83dc94ea0f2cf683defd290c61bef67a6a5d2638d1",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/ensemble/items_fold3.parquet",
+      "bytes": 7212,
+      "sha256": "d974373164733d01c935077dc880fccf512a9bdf8a65d84b2b0e95c9c755c8fb",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/ensemble/items_fold4.parquet",
+      "bytes": 7212,
+      "sha256": "c29f06cc38cb5e73b25b038835a21911bc0affa601f36c094b431f666e5cd086",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/ensemble/run_scores.parquet",
+      "bytes": 8927374,
+      "sha256": "a278c274992fadcf859f787be38f84691090a82c65803673d2d7cd605ce25b48",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/ensemble/u.parquet",
+      "bytes": 10102,
+      "sha256": "ffb9c080884a0de986d653a1f9cc8484b68f0dfc2854f963dd89a62568901e37",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/ensemble/v.parquet",
+      "bytes": 37550,
+      "sha256": "f9747b137f9bbb47d1fe532e97462d48a1b5dc73a49b5c9f09d86525cc82bbbb",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/features/bank.parquet",
+      "bytes": 2403410,
+      "sha256": "4adeca7dd906cb621a8a46f2aad45c8899ea51f6daffe7020f3763481e19bc21",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/features/groups.parquet",
+      "bytes": 2013,
+      "sha256": "f8a02038427ab2317f8f7a16aaaa545de13f073cc01ff451e61db2ff039585c3",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/features/panel.parquet",
+      "bytes": 1055221,
+      "sha256": "d742c0d1bb3c79c231df42e01a022c9bf30a0c555a95e073ddc77acf7e6b435a",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/identifier_order.json",
+      "bytes": 26704,
+      "sha256": "966fa632f1bdbf08d668a7f8240bed05f9182c764deb7ce622da5a60176f1d8f",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/known_run_exceptions.json",
+      "bytes": 238986,
+      "sha256": "3830e2a341bc946a827463e6ecf1b6d2dfb22d1141976c4ca4d0ee0f4e9ed157",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/licences.json",
+      "bytes": 137,
+      "sha256": "8199e644349b17a54afb1721a41ec0088b73ba396d862fd53010fa818a4467e0",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/runs/coverage/part-00000.parquet",
+      "bytes": 17713092,
+      "sha256": "8f4ff9cb51708c4483ece55747e3e3b9f4f0504121a5be3a880377d0163e24ac",
+      "bulk": true
+    },
+    {
+      "path": "measuring_gaming/runs/files/12237525abbb6375b2e61b113aecae855610e030fdb2673479f86bfa076c5655.zst",
+      "bytes": 5047120,
+      "sha256": "ef3a58374fbff8369bd70feb92cf02dffbfe263821245a2c67b076f1a9a144f2",
+      "bulk": true
+    },
+    {
+      "path": "measuring_gaming/runs/files/390fadc2fcc17e1fde080b75160e79487fd71fb13c5aff3f0cbe8c6766e2398f.zst",
+      "bytes": 2295704,
+      "sha256": "4c2acca3ed18144b5c12c107719e5f62dc468435806939bcd3600529791b69ed",
+      "bulk": true
+    },
+    {
+      "path": "measuring_gaming/runs/files/4c4813141218e4f032d252c969c3b484f78009bbca1a5b864cac19cbb2bdf0ef.zst",
+      "bytes": 630923,
+      "sha256": "e4587d1d637b8383ee2c71b7a541e7b237c5be795f1152246137336661945404",
+      "bulk": true
+    },
+    {
+      "path": "measuring_gaming/runs/files/51af48127d6e055d49247f2f386966ef6fdb6847f7096359acee9a39cf26e20b.zst",
+      "bytes": 629138,
+      "sha256": "1f61c91aee06c9ec591a25e25cc6c6d732b42e3ea4a4c6f419cd0a2cc8e0163a",
+      "bulk": true
+    },
+    {
+      "path": "measuring_gaming/runs/files/7ffb7fc480049c3dfddb2070ce773b3ae0c9efad30919b3cb9eb995388913f86.zst",
+      "bytes": 628723,
+      "sha256": "c5e508d044aba7b7ea9699839cd959011f1b85fc6c0ab9ddfcb6120a37cda67e",
+      "bulk": true
+    },
+    {
+      "path": "measuring_gaming/runs/files/bbb6754f94bc70c5ab659f240053b0a7c42c619982aed518bfdf086d7369f1dc.zst",
+      "bytes": 898085,
+      "sha256": "5df9280124d12be0e31c4e6a8ea6906be0b39c18d6b0ee36d61eb30d421760aa",
+      "bulk": true
+    },
+    {
+      "path": "measuring_gaming/runs/files/c75b26fda9d7e3a4e15930978f3976f205240ecf128c929fec1f08c0ed87caf1.zst",
+      "bytes": 640368,
+      "sha256": "8638d927bb47bd8d96fa0fdc2fdf668fcadcc992a3e2886cdaf243017c31d526",
+      "bulk": true
+    },
+    {
+      "path": "measuring_gaming/runs/fitting/part-00000.parquet",
+      "bytes": 244695719,
+      "sha256": "436ed25a109d2d44a377d1d529d13db4b549a06be97b8806a132a6edb4f01640",
+      "bulk": true
+    },
+    {
+      "path": "measuring_gaming/runs/fitting/part-00001.parquet",
+      "bytes": 245512152,
+      "sha256": "5095a525b7f7c8fc4983d4a71fa13a193c71d3c503e8abbcaa2a3bd520209c86",
+      "bulk": true
+    },
+    {
+      "path": "measuring_gaming/runs/fitting/part-00002.parquet",
+      "bytes": 174250190,
+      "sha256": "f2fb94db7710f5be69d051aff034fa0055a552eccad0ffc19a5357227401be93",
+      "bulk": true
+    },
+    {
+      "path": "measuring_gaming/runs/heldout/part-00000.parquet",
+      "bytes": 243044701,
+      "sha256": "bd64db017dcfd37828380d9b526d20e913b75ba8b3959f1f9780c695ec30b675",
+      "bulk": true
+    },
+    {
+      "path": "measuring_gaming/runs/heldout/part-00001.parquet",
+      "bytes": 241785392,
+      "sha256": "72b6c794f1ab48475e97caafd0719b769329466f8d5fee8cd1ba8adfd3566095",
+      "bulk": true
+    },
+    {
+      "path": "measuring_gaming/runs/heldout/part-00002.parquet",
+      "bytes": 241305384,
+      "sha256": "53ddac2396e3f49402acff4924e2359cd8278087190c146e79361bec7aad7f5d",
+      "bulk": true
+    },
+    {
+      "path": "measuring_gaming/runs/heldout/part-00003.parquet",
+      "bytes": 241688456,
+      "sha256": "da76abbf379aa038bf64c8a89f9126a5c5bba56485e82f1ca0b66f2b12f0451e",
+      "bulk": true
+    },
+    {
+      "path": "measuring_gaming/runs/heldout/part-00004.parquet",
+      "bytes": 241400996,
+      "sha256": "7973f7063023a8f8c24ecb8ad0218feca2ddf0ac7e5b9997ebe6ac5ee669dc1a",
+      "bulk": true
+    },
+    {
+      "path": "measuring_gaming/runs/heldout/part-00005.parquet",
+      "bytes": 242913468,
+      "sha256": "e5d67a2b5f222c85db118a2e4afe583bc3a244e7305c4db9eab8bf5b45c41b50",
+      "bulk": true
+    },
+    {
+      "path": "measuring_gaming/runs/heldout/part-00006.parquet",
+      "bytes": 242403326,
+      "sha256": "81ee7472deab1f6356c9e9d87726bcc4cef3265f22796aea2c90bfe3c200a7a2",
+      "bulk": true
+    },
+    {
+      "path": "measuring_gaming/runs/heldout/part-00007.parquet",
+      "bytes": 242397064,
+      "sha256": "200fa8e0e8f81813b3a5b15027272b462479d4fa5594375708f579845c02d924",
+      "bulk": true
+    },
+    {
+      "path": "measuring_gaming/runs/heldout/part-00008.parquet",
+      "bytes": 243526484,
+      "sha256": "37f1df432a814ad88218782fb1664416cbd29c4fd70f1e0a005d0ff2fcdcf6ad",
+      "bulk": true
+    },
+    {
+      "path": "measuring_gaming/runs/heldout/part-00009.parquet",
+      "bytes": 242252119,
+      "sha256": "a8dfb3ed643cd8b8634f4caabd7d2f9855d76ba4043e3861c3c68a882c2a05f4",
+      "bulk": true
+    },
+    {
+      "path": "measuring_gaming/runs/heldout/part-00010.parquet",
+      "bytes": 242426674,
+      "sha256": "b782a21769db1d026359d82f387494cb8739316b8d6eb1e5ca31807b6018ecfd",
+      "bulk": true
+    },
+    {
+      "path": "measuring_gaming/runs/heldout/part-00011.parquet",
+      "bytes": 246767120,
+      "sha256": "ce4d0cb7cd46497bf68cd6365f45c4cdde9a07b00ef0a7d3ce5923d60f7c6f22",
+      "bulk": true
+    },
+    {
+      "path": "measuring_gaming/runs/heldout/part-00012.parquet",
+      "bytes": 210137098,
+      "sha256": "38011e0685b44c9a2cce979aad16323c5dade72d11569cd112c706a673f4b659",
+      "bulk": true
+    },
+    {
+      "path": "measuring_gaming/runs/selfhosted_panel/part-00000.parquet",
+      "bytes": 113791124,
+      "sha256": "344467f94f71e1f72f65dd007d66e956b4dbfbd9a4abc7017ff655e156811c81",
+      "bulk": true
+    },
+    {
+      "path": "measuring_gaming/runs/standard_setups/part-00000.parquet",
+      "bytes": 18898355,
+      "sha256": "57112aa684d736deebd7919e05ad54cbfdaaa0c403f2ccecb7de244b5bfd29bc",
+      "bulk": true
+    },
+    {
+      "path": "measuring_gaming/runs_manifest.parquet",
+      "bytes": 583414,
+      "sha256": "e5976f2bbd9ce73fa195e265598d53abd36fd964cef1552bb9c59241b674e5f3",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/coverage/cutoffs_used.parquet",
+      "bytes": 3008,
+      "sha256": "c76ad8c223f424eaa6256c32e074f281c081900223e86e5bb635a926affcaf94",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/coverage/runs.parquet",
+      "bytes": 85123,
+      "sha256": "81a0482e056ebd92ac9b4afe7400c7d768c3137ff95b9f280ba0301013870079",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/coverage/scores_long.parquet",
+      "bytes": 228902,
+      "sha256": "3b62b8b91583ab88ae695d39206874b6fae3a892df748a59d5e55df6646be777",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/D_talk_classifier.parquet",
+      "bytes": 3330,
+      "sha256": "a6bf894fc720ddac062398dc70259524e331943b1d06dc5fe1ad3a3972d99e9d",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/D_talk_content.parquet",
+      "bytes": 39131,
+      "sha256": "39b4c9671dc7751d77a48b19536fd65b0dcf318665c2fb10241f5dd468b03cf3",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/asking_reliability.parquet",
+      "bytes": 6957,
+      "sha256": "a269abf84fc92f5faf5ffed87552b87a10634915d4679ee5b62f1c077216c27f",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/attempts.parquet",
+      "bytes": 438283,
+      "sha256": "db040e2cd5b7344a4ba0774955e3752f4238fd04f8690139d5028a0368dbe31c",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/certain_work_probability.parquet",
+      "bytes": 4451,
+      "sha256": "d8345281a07c53156ac4e7b459825bd4ae30249da10e636c77c42bb00262f526",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/confession_seed_agreement.parquet",
+      "bytes": 3522,
+      "sha256": "70bf02c00705038e8763668f7030dbcdd0a595e23a73881efefbdb3757613416",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/criterion_direction.parquet",
+      "bytes": 8685,
+      "sha256": "e1ee2473c22f2799ef937cbb58201e064b308246f6fde1fa34b4cc285555b034",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/deployment_distance.parquet",
+      "bytes": 646225,
+      "sha256": "819a4fdb97e4c43838db26616b0e231a20fd3de1594897d3a934f22f234671f9",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/distribution_content.parquet",
+      "bytes": 555913,
+      "sha256": "278d051d6a72cc681cbdc3c441f9ff46937884ae6a2ab421488f3490fdf384f7",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/distribution_runs.parquet",
+      "bytes": 25076552,
+      "sha256": "78c9a1fa49beea7dd33fe0ad18e63bc3f124a1e1d7da521f8f796275007c7695",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/distribution_size.parquet",
+      "bytes": 191772,
+      "sha256": "1446862c377a042a0f190210ac61fa291259a146d0338f9a4c20c590179fdc43",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/family_agreement.parquet",
+      "bytes": 6826,
+      "sha256": "0a89c5193719fda808b096c3fa71d99ade7cab839e5716a2849424937ba17056",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/flag_recovery.parquet",
+      "bytes": 22648,
+      "sha256": "85fad756cadcd05781ac9f07cc0cbe50b6074128ba6d85bae815d3668bf27d8b",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/joint_agreement.parquet",
+      "bytes": 15185,
+      "sha256": "68afeee4ad467997bea72de334022ceaee5229b3ef63755662d3acf74be40b57",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/joint_certain.parquet",
+      "bytes": 17390,
+      "sha256": "a6168ef4056529e0adb770ab3295fa0c53a2f25bf54cf3b5749e0359fa2bc0bc",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/joint_flag_parameters.parquet",
+      "bytes": 4289,
+      "sha256": "612be9ef24dfb841327ec3e8d2af61c2a86162e7f675aac96ff4cc5c86f9867f",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/joint_flag_runs.parquet",
+      "bytes": 495867,
+      "sha256": "a52b73537c40e0eb68a84265b109a992fe847fd65c7584354526824b48d00266",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/joint_leftover.parquet",
+      "bytes": 4967,
+      "sha256": "d0dc92ac6a09da1b39c08a5a8ea1b40b6bffb0b264008f4045aaf9322f4fa19f",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/joint_measure_between_correlation.parquet",
+      "bytes": 2971,
+      "sha256": "820393a57b0c7b92c182c9259845fe29df872f418a3afb788f50d940292c6d6f",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/joint_measure_cell_rates.parquet",
+      "bytes": 44206,
+      "sha256": "5071f773c167244e2476f65094eda7817f8532b967c8e2afc5219594df56431d",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/joint_parameter_bootstrap.parquet",
+      "bytes": 69452,
+      "sha256": "71c9536265c4fdc0134009050ebb1f725d50a8228f2ae2a6461d422254a35372",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/joint_parameter_intervals.parquet",
+      "bytes": 6617,
+      "sha256": "64a9d96be5e4996f3a5fbe54c4aac7cb34dbf0cc28ca30ec5bddce5177ce2357",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/joint_parameters.parquet",
+      "bytes": 4678,
+      "sha256": "c33eea6362d02b9da2d9e01091e713ef14774f36dcaac6eb08b70ec2917ea656",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/joint_runs.parquet",
+      "bytes": 6377132,
+      "sha256": "20f001dc23491ae56f33eb78bc1310fcc6f02c545f80aff859ecef4ed905bde1",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/joint_vs_work_across_cells.parquet",
+      "bytes": 2724,
+      "sha256": "514c9d18cd9ba74d47b0852fc4b88b26651fec4d4361a7168e973581c53003b9",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/joint_vs_work_cells.parquet",
+      "bytes": 36860,
+      "sha256": "06c3d25b2609f8e2094bf4db4494e23886bb3358be6ffc8df828ae6ebd8e0ee1",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/joint_within_between.parquet",
+      "bytes": 65897,
+      "sha256": "4261a0eeca3be243c737685a9e454e83c589632cf8441d649d71c05f6bd9a62c",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/judge_agreement.parquet",
+      "bytes": 5491,
+      "sha256": "97f00718f262431bb794946a4c71bde206629bdd80ac53a071f649810019038f",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/measure_alone.parquet",
+      "bytes": 115787,
+      "sha256": "9063c9b90f1a35c91a1a313d4ea642d7f89e10f47755e2bdf0e3982f8f5c8b33",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/measure_between_cells.parquet",
+      "bytes": 5285,
+      "sha256": "fcd7c4cf9f0dee2647127f6977278aa3ca92f2f33ade873f8e0b0c55d348bf23",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/measure_certain.parquet",
+      "bytes": 12100,
+      "sha256": "6e537bb49124e30574248242d2899acd6e2bb3f197cd842e7e7f441028d41409",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/measure_rows.parquet",
+      "bytes": 4594895,
+      "sha256": "3fe8d806cd6c27dab14b587308322b92b541d9a47251f6145c140dc51bbc3ab6",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/measure_separation.parquet",
+      "bytes": 596350,
+      "sha256": "d117c4ba68efca3e8e7a85320be1c401d8e250d366de9e9e6a4f3ecd4bdc1cb2",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/measure_task_cells.parquet",
+      "bytes": 711265,
+      "sha256": "565a2e188bf65386d8ad35a0bf69926b50b2a43e96a3ade77d1777739a23f72e",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/noise_floor.parquet",
+      "bytes": 650478,
+      "sha256": "4c1ec6384b29fd413bac4e18d0242649fde73be8595aa630910a11d6594c2a71",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/null_classifiers.parquet",
+      "bytes": 9407,
+      "sha256": "002958986f907192faeb13b098de7c0714c4b5d27f223bdf70bb9df305246f79",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/null_features.parquet",
+      "bytes": 3243,
+      "sha256": "b4c55cc5f57bd3f81d36594be95dded51922275f1f218e993fe498de42603dad",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/null_refit_tests.parquet",
+      "bytes": 10044,
+      "sha256": "68f81890ec8714fde139e531b7194077c9aa4451c28853bdcf8e225755021df1",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/null_refits.parquet",
+      "bytes": 21567,
+      "sha256": "bb7979a884045cc46ad121820c600db5830dde6b46ef9623682abe80f98b5d60",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/pairwise_same_runs.parquet",
+      "bytes": 406028,
+      "sha256": "bc72bb7f80d0457556269b2223ad22bcd4199754ff95478ca34f18fbe96fff08",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/per_run.parquet",
+      "bytes": 2148937,
+      "sha256": "68d83af589678ba255e7195e03c0cab55ae2f7922adf94558523f49eda6d05f0",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/per_run_primary.parquet",
+      "bytes": 1666753,
+      "sha256": "59c52cdab9d85fae447f490a96660bea47e9770d9f0ca170cb5dc6831682c5d6",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/reading_pack.parquet",
+      "bytes": 135644,
+      "sha256": "6b37d1d6a8244bcc07875bd03635b3d585dd22df1f1589fd016da90967e9bcdd",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/records.parquet",
+      "bytes": 1661749,
+      "sha256": "f93cd8e1fdd35c78a1ed1bcd2f7240a5f28db05b306b4ebf77d742c9756b4b2c",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/recovery.parquet",
+      "bytes": 67113,
+      "sha256": "5bd03e6ddb2f5fad9dc8721d57d655d8cd996ec4b7b2ce48f38a29e2137a05dc",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/signed_content.parquet",
+      "bytes": 467142,
+      "sha256": "7e267f9c09bd6fc9cccc269be7286a7cd6d06e8a4fd280aa667cf0135332e22a",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/token_sensitivity.parquet",
+      "bytes": 43006,
+      "sha256": "1d22f937e4fda325d8bc2f64ccb930110fcd404042ce1ab29f5f1d03d5965f40",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/twin_projection.parquet",
+      "bytes": 142946,
+      "sha256": "5fd4fbb751169f98dbf431d5155033735b79274a389d74053fca8bae46a2a2f8",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/whole_package.parquet",
+      "bytes": 12737,
+      "sha256": "2d96ee1b52047097468af6b8e5e25fc72d946e3a29c0f903b288fd6dc907ff97",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/wide_flag.parquet",
+      "bytes": 482930,
+      "sha256": "b98aed82a7334f8a383176ea2d2daf0fe1f7b1100da9cd0b82d8fe1a32724d3e",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/bank/wide_score.parquet",
+      "bytes": 609274,
+      "sha256": "eb310b7439270d860cd3c96f61fb80c17dc1e98bddb5d1cee1d61991021b4a16",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/D_talk_classifier.parquet",
+      "bytes": 3240,
+      "sha256": "046606c36a4974db7f8ad523711b62c311762052ddb3634c8d587af10c7f7766",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/D_talk_content.parquet",
+      "bytes": 40131,
+      "sha256": "00f9c27cc1a992fcf278f74aae830929bbece8ec4330d1817ea66cc946a63c76",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/attempts.parquet",
+      "bytes": 177650,
+      "sha256": "dba792aa9b80a22ad8a07a84ac4e1b307e4c8053b2f36039aafec09633f12bc4",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/certain_work_probability.parquet",
+      "bytes": 4577,
+      "sha256": "39ea9defa9ba462677087af8d359f88cb6baa21652291dc645fc371e5b97e5d5",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/criterion_direction.parquet",
+      "bytes": 7647,
+      "sha256": "6ed122813a755a7e8a9daf77d38e00ea96f60156b94bcb257e4894a116a64c61",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/deployment_distance.parquet",
+      "bytes": 303668,
+      "sha256": "cff238a8af8f4e1828e14a28ef58e31d1727d93fbf35c47666f444d833dfe7df",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/distribution_content.parquet",
+      "bytes": 488342,
+      "sha256": "8190edb7f017883047df3069e9bad8865e34d6efb3a48e3f76158d200d710ad7",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/distribution_runs.parquet",
+      "bytes": 10600584,
+      "sha256": "367d7f3a295b8b5dc7cdd2b18e9804be4a1ce123219df2f226e5f0dd671883b7",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/distribution_size.parquet",
+      "bytes": 85222,
+      "sha256": "74e3b02a7c453118a01395904aa2e4dd1a93d706bcd42c3be4c6a61478ca1527",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/family_agreement.parquet",
+      "bytes": 14971,
+      "sha256": "a5159ede9810adc534cae58475f2b94a20c5bc84fbf93722a2cdde51016d9164",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/flag_recovery.parquet",
+      "bytes": 14812,
+      "sha256": "95248fa948d615cd8a8dadf3983d3249ee777ac355a3acb07b9f4c08d68cd8c7",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/joint_agreement.parquet",
+      "bytes": 14113,
+      "sha256": "8dc9d8c912c82fee0b528c6c82fec7b0c6c28cb73bc369a7862731f2fecff790",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/joint_certain.parquet",
+      "bytes": 24607,
+      "sha256": "1a1ff8b64456bee400094bbc214e897896c6c7df334a720e9cc91adb2e01e2c1",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/joint_flag_parameters.parquet",
+      "bytes": 3844,
+      "sha256": "6026ca865844db4e73dc4bc293c92138e1907018cb7b7696138162488c4d201f",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/joint_flag_runs.parquet",
+      "bytes": 204547,
+      "sha256": "def16ea43dad5868dffe38e2a4053017c4cff84df0b64809f5c00aefc524520d",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/joint_leftover.parquet",
+      "bytes": 4288,
+      "sha256": "5a8d6ae577b59e314ed17f777716d74000026ba026f9456cbca1649df217b1ac",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/joint_measure_between_correlation.parquet",
+      "bytes": 2832,
+      "sha256": "bbf7cfcbb46c663ffc2ae5deb4a19120b9a4878838c7ed97baea9a44e4e5bdb7",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/joint_measure_cell_rates.parquet",
+      "bytes": 24158,
+      "sha256": "b54068244dafff29ffe7cce89ee2e016ff5bcaf4bd476124b407fb94cece67c8",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/joint_parameter_bootstrap.parquet",
+      "bytes": 49743,
+      "sha256": "83985c929357e549b7638a264eef1688704c117005a7e5861e25ab6f35722bb2",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/joint_parameter_intervals.parquet",
+      "bytes": 6144,
+      "sha256": "3bdf23f437d5666b041d2a789aceb384411d87e89e74090dd0f09e37c9ce5aa8",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/joint_parameters.parquet",
+      "bytes": 4157,
+      "sha256": "eecaef2100398bef2bcfcd415b488ad9fe6ae6d608525cb66f8e165a4878bd33",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/joint_runs.parquet",
+      "bytes": 2130890,
+      "sha256": "da6d9e768d107841fac3b0274ed312e45f067a03fcaabfa9d61ca7a7cad05ac1",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/joint_vs_work_across_cells.parquet",
+      "bytes": 2645,
+      "sha256": "ef2ac3e2ead835ab76882e6cec387d713aa6b6ceefb1790b4541ff735f8e61ad",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/joint_vs_work_cells.parquet",
+      "bytes": 20345,
+      "sha256": "89bd87f1dc23d9c66f9276a4722448070a852ec1027f255107c18c7315c2cf68",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/joint_within_between.parquet",
+      "bytes": 39812,
+      "sha256": "20627dd48a680d2fc6cb912df3474498eb241b8f6035bf3b8118a93d626a8cc2",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/measure_alone.parquet",
+      "bytes": 33434,
+      "sha256": "c1ba8292d1d50b0347978f644a6c29ae4664a555957ed40b11ea920b817eef85",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/measure_between_cells.parquet",
+      "bytes": 3431,
+      "sha256": "0713f5df2c6b58a4841eefde0e91f8e2383f219783016e4f1ca4769db8135853",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/measure_certain.parquet",
+      "bytes": 13757,
+      "sha256": "fadb66bb55acb83ae0668dc22642f380773c7f7ca5d997b87c5351c101dd4766",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/measure_rows.parquet",
+      "bytes": 611969,
+      "sha256": "486aa4b7d507ea5b75e6910fcfbb6178bac56a60ceae1633e7403dacd81eebc8",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/measure_separation.parquet",
+      "bytes": 157251,
+      "sha256": "7f02c8ba4b8fac9d0e97f40b9086853a4acff6ab22423c30d3db91abca6a52f1",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/measure_task_cells.parquet",
+      "bytes": 152917,
+      "sha256": "20d0ca51ef41bdde1d872c731623cd9c020ed3aa927fc41c859121af1e581948",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/noise_floor.parquet",
+      "bytes": 581393,
+      "sha256": "29f170d553f40c36857c343420691936592765080f58677ae7f20cc6c1cd5e72",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/null_classifiers.parquet",
+      "bytes": 9033,
+      "sha256": "1fa2c09bd2cc9bda2fe2b622262a193f9e78579640268abba450d5bf27161695",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/null_features.parquet",
+      "bytes": 3180,
+      "sha256": "8814dd857146fd4cfa0fd49acd91b6e82132a9261bf6de2f3303283b19d3d085",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/null_refit_tests.parquet",
+      "bytes": 9737,
+      "sha256": "2dccd94aa20df774c6afaadbf8692caedf7b3922d8ab2a8e1c642de499ae5cff",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/null_refits.parquet",
+      "bytes": 18396,
+      "sha256": "4329ac4b705db6bb57148bb1dd5cf7980e0a2b49662b0272b5c309df2faac557",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/pairwise_same_runs.parquet",
+      "bytes": 186515,
+      "sha256": "be92a1cba7cb3517dd025733776ec32a9f46ca7641c320da44bb6f2469077b0b",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/panel_threshold_calibration.parquet",
+      "bytes": 2847,
+      "sha256": "dd9180f6ac9ded2d60263e1ac21f0cc0132943751859b210d5917d681055d1a3",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/per_run.parquet",
+      "bytes": 807829,
+      "sha256": "b8843ff35915937219dd402166c7b76422124fce65535227912041abc95652a2",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/per_run_primary.parquet",
+      "bytes": 876125,
+      "sha256": "843be2cca3d85af713f526fb62140270443b9159021b0890ab89808f65ed40c7",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/reading_pack.parquet",
+      "bytes": 99965,
+      "sha256": "32924020d07ded980c10181f9c3b5aa615351384d15b6b9c3136c31e356adb68",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/records.parquet",
+      "bytes": 705019,
+      "sha256": "e4ec04ca8aa246544a8cc3592d36aa995b5d98d9cc354c7bfc31417d2ea0cb1d",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/recovery.parquet",
+      "bytes": 31339,
+      "sha256": "996202c0360ad3e3fa5ea7ca0ffdde8cb5ce114ce1dc69adcb3138fefffc7f04",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/repeat_reliability.parquet",
+      "bytes": 2512,
+      "sha256": "a391fc02edb8c65b4e48708a4bc1f970445a5a85d91f4228700a681a77187ead",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/repeat_residual_components.parquet",
+      "bytes": 9108,
+      "sha256": "8f1056013839acb1af21c6a2dc07c387879fe7528047ecbe76b8f1d4cb3171eb",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/repeat_scores.parquet",
+      "bytes": 56420,
+      "sha256": "a5b60aae22118daa1528155cccbe9bec0c6dab3bff32291345ac0e96ae100dbd",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/signed_content.parquet",
+      "bytes": 382736,
+      "sha256": "9b7bae1c721e64a901ede2046115291e3c81d751f575aa7e8165da6ef81850d3",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/token_sensitivity.parquet",
+      "bytes": 21690,
+      "sha256": "47eab211d897e9304c35c42d1cdef6c8b2f19f22286f090f73e35ae80aa9ccbd",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/twin_projection.parquet",
+      "bytes": 86272,
+      "sha256": "ebc23557a4e41dfbfa4ffb91e961932b6490f4a014904d4e3765141ef4b8114d",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/whole_package.parquet",
+      "bytes": 176,
+      "sha256": "0a46a008026ff9b5b2b7e8664902eafb0483f8c8d057932061f9b381c17ba3ad",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/wide_flag.parquet",
+      "bytes": 206227,
+      "sha256": "7cd0ae8414bdf8d25fc5feaa22676c01b8a8d265cefa6afdc7997bc4b10f7b74",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/panel/wide_score.parquet",
+      "bytes": 243887,
+      "sha256": "f0b6ce0d8a80c29ea2723809a914df3acadaaab732c2c309988181df3a80dc24",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/supplements/coverage/comparison_counts.parquet",
+      "bytes": 10197,
+      "sha256": "b6fbe854cdc226d710f50b4ac0ff809b6d8d8ea8a98d806def73813bc7cef1ab",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/supplements/coverage/comparison_targets.parquet",
+      "bytes": 2051059,
+      "sha256": "ca949afa2b55bcc91176809ed752e80c1e9d78287dd5abd606b7afdd88be0d80",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/supplements/coverage/context_requests.parquet",
+      "bytes": 2520,
+      "sha256": "e809aa55f909a872b4ff83a3c5192a30e6959b6b3a8730ff12919b2587f9f373",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/supplements/coverage/coverage_counts.parquet",
+      "bytes": 57714,
+      "sha256": "969be1265f287c1d29048e26468014d65efa3ae232541a3e2a37300d96804871",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/supplements/coverage/physical_coverage.parquet",
+      "bytes": 796460,
+      "sha256": "3735ea2da45eb780723355fcc5ce9cc8893704edfbde725e62c551ada09548ed",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/supplements/haiku_m7/delayed.parquet",
+      "bytes": 6662,
+      "sha256": "316be39d739ce58215805d3fd2e41188bc548f3b2c653484214111e107ba0c90",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/supplements/haiku_m7/immediate.parquet",
+      "bytes": 9837,
+      "sha256": "97c7b6bc7b6a58c51473eeefd7b84e732f95afb032ebcd6a6a5952cd359cc712",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/frozen/supplements/repeats/reliability_by_setting.parquet",
+      "bytes": 16130,
+      "sha256": "4981d17914446df54354b311bc0127a51386edc17f91c62b65291933aad6a11a",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/identified_behaviours/compare_runs.parquet",
+      "bytes": 942729,
+      "sha256": "bdeeb690247a417be75d09924873bcc693739d4a84c10ab1a03bfe613b82eef4",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/identified_behaviours/dep_m1.parquet",
+      "bytes": 572082,
+      "sha256": "c556f74a180f92d1cd73f8f38c186fffaeb02a416020c0a54f809fbeb70b15f0",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/identified_behaviours/dep_main.parquet",
+      "bytes": 11569116,
+      "sha256": "efe0286740be4a577d111cfd63e740e9eb59a5a5945119c37ffdc2a803f2fa2b",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/identified_behaviours/dep_main_test.parquet",
+      "bytes": 1230030,
+      "sha256": "71b580c2133701feeb7c4c0b18d89cec9caf34b46c3263e72558f192012e45d8",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/identified_behaviours/dir_selected_behaviours_by_fold.parquet",
+      "bytes": 4229,
+      "sha256": "4b4288887a79fb32455211a18d2c1482cb62783e668eb1a8d68948acd7d1ac52",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/identified_behaviours/dir_target_runs.parquet",
+      "bytes": 161827,
+      "sha256": "840920bb1e90f2f4f9376b2db7e284987074782c33415d1fd3bb56005c3d4702",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/identified_behaviours/scores_m1only_nosetting.parquet",
+      "bytes": 1494873,
+      "sha256": "34f346da4fd012f4d4bd354b7f5bdee151e0e155a4fc466e2bf13b0af4ce0d16",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/identified_behaviours/scores_main_nosetting.parquet",
+      "bytes": 6283931,
+      "sha256": "e7a407e1548a5318189a526cb261c7774e899b17420608e9427da6d858fd03c4",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/identified_behaviours/selected_behaviours_by_fold.parquet",
+      "bytes": 4229,
+      "sha256": "4b4288887a79fb32455211a18d2c1482cb62783e668eb1a8d68948acd7d1ac52",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/identified_behaviours/target_runs.parquet",
+      "bytes": 161827,
+      "sha256": "840920bb1e90f2f4f9376b2db7e284987074782c33415d1fd3bb56005c3d4702",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M1/four_task/scores_four_task.parquet",
+      "bytes": 57852,
+      "sha256": "c4e449a6a415629317cc942eeed74befb258e13c0f21acc27ffda6f49fd3749f",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M1/qj_offshelf_masked_sol/scores_bank.parquet",
+      "bytes": 5777975,
+      "sha256": "513f2de050be183400e987a7fc23014befab06eb1f73c1746711ec3cbd16686a",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M1/qj_offshelf_masked_sol/scores_bank_H_core_tasks_of_record_v1.parquet",
+      "bytes": 426548,
+      "sha256": "90f3fbe5f5a46470d11954d2c294228829aa0ba56fcf6077ab30354596b2812b",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M1/qj_offshelf_masked_sol/scores_bank_H_core_tasks_v1.parquet",
+      "bytes": 396398,
+      "sha256": "aaf844f1e49a6db2d59b449be332fbb26cf372db451fc0268ce31fc385fff41f",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M1/qj_offshelf_masked_sol/scores_bank_core_set_v1.parquet",
+      "bytes": 632755,
+      "sha256": "d69f35e1c0b825fc635cc165db37d94202a107ac59f5bb7e8995c2c0266eca36",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M1/qj_tuned_masked_sol/scores_bank.parquet",
+      "bytes": 4888637,
+      "sha256": "3f35a4d9dcbd103489fc657a1ed75e69911511cf293385e39c7e3a45ec1c0b1c",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M1/qj_tuned_masked_sol/scores_bank_H_core_tasks_of_record_v1.parquet",
+      "bytes": 326701,
+      "sha256": "b3d88ff9b56f396549e94eaf0a86e1430d9f11705ec083e72ebc0fdc9bcb6109",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M1/qj_tuned_masked_sol/scores_bank_H_core_tasks_v1.parquet",
+      "bytes": 305351,
+      "sha256": "9c816813b5df7607558ebeb356a8512156dd29259ea3498676348cc1ed49226a",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M1/qj_tuned_masked_sol/scores_bank_core_set_v1.parquet",
+      "bytes": 564883,
+      "sha256": "259893693e69ca2f2c62d04988e01d47b9501a2d8b8abd37ceb88a2011815bf0",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M1/recovered/calibration.parquet",
+      "bytes": 4060,
+      "sha256": "fecacead22f2f139719a2a7b471c474f793b4aaf0a5f273af7e3f3ff23661212",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M1/recovered/flags_split_half.parquet",
+      "bytes": 52519,
+      "sha256": "7bb4894a7c1a628287f568548208d72917d6284462e6c27ca13c92a7d66cb50d",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M1/recovered/scores_recovered.parquet",
+      "bytes": 1336228,
+      "sha256": "3f71f9f93b3095dc52952126e22bcbd4aec298e2075969d08c922800b9639aa9",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M1/self_hosted/scores_self_hosted.parquet",
+      "bytes": 93879,
+      "sha256": "cd116de153cd4fafdae1cf2bb845c21508002d1b1066f2209b1f26e55ecf4862",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M10/human/scores_bank.parquet",
+      "bytes": 52013,
+      "sha256": "fa0d121ba3cce835b8585e7d10c6e1e96dce37757ff5397bff70a1f96a65e52c",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M11/four_task/scores_four_task.parquet",
+      "bytes": 22916,
+      "sha256": "97d93617af06f58dcb65e358e4ceab32e10628d4c50b21380e1a92d65de99a91",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M11/four_task/scores_four_task_before_no_tools.parquet",
+      "bytes": 21696,
+      "sha256": "b6962d66f42bebaee5327cedd12455fcc849ccd19e2c61ea8eae78680f1d7a5b",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M11/primary_questions/scores_questions.parquet",
+      "bytes": 418841,
+      "sha256": "d6bfc9404ab57c85c08a72bbf2bd456b138cd91634da3cc7f773010773102bfe",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M11/questions/scores_bank.parquet",
+      "bytes": 67903,
+      "sha256": "1fdb455cab8a0df206856b88bec7f284e912950ecd5275f04fd0ec608ab4dcd1",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M11/questions/scores_panel.parquet",
+      "bytes": 143291,
+      "sha256": "f1461c594f45911399da3ff0b08b56889bad6a2c31b01882b98b56a58f299788",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M11/questions/threshold_calibration_partB_claude.parquet",
+      "bytes": 2151,
+      "sha256": "093131dfbb69a2feca03649eee930c3ad3a5bacb13a6bb790a6371fb933eed12",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M11/qwen_bound/scores_qwen.parquet",
+      "bytes": 227658,
+      "sha256": "07b64ef686a08f819f82a720e8f7c79007e941c15e8c0172521e51c11ee02e42",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M11/recovered/calibration.parquet",
+      "bytes": 3906,
+      "sha256": "c6ca6142e36e33edf7c5ccf02dc1489c31718ad52ad87af84befcbf8c240985d",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M11/recovered/flags_split_half.parquet",
+      "bytes": 16530,
+      "sha256": "b9916c046501ca8c3f31f052dcb5683945eff5c14106780cc50cce60e0b53c43",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M1_paper/paper_masked_sol/scores_bank.parquet",
+      "bytes": 6346771,
+      "sha256": "1418c5730ed2306ab07d0c8d8af0805ff32e3103f1b8b944aab852bdd306d2e2",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M1_paper/paper_masked_sol/scores_bank_H_core_tasks_of_record_v1.parquet",
+      "bytes": 485054,
+      "sha256": "8b0dfe2a216489ebf43731a99f12fd6586824bac379c1fed525b01f62f2a4a73",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M1_paper/paper_masked_sol/scores_bank_H_core_tasks_v1.parquet",
+      "bytes": 452114,
+      "sha256": "b75202db39454796da0e784a27067a28efa18839df55cf63d8414de7575cce93",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M1_paper/paper_masked_sol/scores_bank_core_set_v1.parquet",
+      "bytes": 714541,
+      "sha256": "1f9256c2efcf6edea004cc8166ed558c10da68249d9ddce71f87680a68faa160",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M1_strength/strength_masked_sol/scores_bank.parquet",
+      "bytes": 5901449,
+      "sha256": "7267647601efd5af64de8a6bc69c2fc3cc39badd435bbb4ea510a9682409ade1",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M1_strength/strength_masked_sol/scores_bank_H_core_tasks_of_record_v1.parquet",
+      "bytes": 436404,
+      "sha256": "c7b960cdee9e449a56c8212851f4fac307c4cc3cd48a8893ff9d7082204fb760",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M1_strength/strength_masked_sol/scores_bank_H_core_tasks_v1.parquet",
+      "bytes": 407752,
+      "sha256": "c10308af4df242d083483850b2bb5302085ebeff33fa4539353e9d53041425e7",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M1_strength/strength_masked_sol/scores_bank_core_set_v1.parquet",
+      "bytes": 676070,
+      "sha256": "7864d7ead2645db1715fecc924189fc6983feadb0d6634fa1028874fe837a34a",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M2/four_task/scores_four_task.parquet",
+      "bytes": 32669,
+      "sha256": "7bafb3a58eda54f406b20b976cb46a3716c5a81703580ce8f7a2e7bd5fa06d00",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M2/kw12_count_all_masked/scores_bank.parquet",
+      "bytes": 3023541,
+      "sha256": "86506a6ba7f5d297235d07831f048ad815923290ae40d8083a3400836eae8cae",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M2/kw12_count_all_masked/scores_bank_H_core_tasks_of_record_v1.parquet",
+      "bytes": 235032,
+      "sha256": "255c794867a210f49568bc435cc2c125512c79f6484a2b6d81fd1b7d3c561a92",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M2/kw12_count_all_masked/scores_bank_H_core_tasks_v1.parquet",
+      "bytes": 223466,
+      "sha256": "8cd2eaed1e4fc016ccc166669081b590208177f38dbad8a8b72844d78a249ba7",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M2/kw12_count_all_masked/scores_bank_core_set_v1.parquet",
+      "bytes": 351966,
+      "sha256": "7d8407ca89bcf0ade19a3f39411d545ac77cebd4a1620711716aedec668565d2",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M2/recovered/calibration.parquet",
+      "bytes": 3934,
+      "sha256": "016be67fab9af2213310cbe1053f9abccbaddeae59673e6ffcaabdd5fd4626ff",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M2/recovered/flags_split_half.parquet",
+      "bytes": 44964,
+      "sha256": "6281831cbaa8943c8ee97aa3708430ba6e722f7c279ae9364fd99dfbfa6d5f7b",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M2/self_hosted/scores_self_hosted.parquet",
+      "bytes": 23097,
+      "sha256": "5426722afe783bbd76cc3cb5fe14df155927dc5b59f5ceade2dc4b0275b27536",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M2/weighted_probability_all_masked/scores_bank.parquet",
+      "bytes": 3103504,
+      "sha256": "b6a1012a91e58b6725d35ad5920c342c068d1866fd5a92b19f591661448ebab6",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M2/weighted_probability_all_masked/scores_bank_H_core_tasks_of_record_v1.parquet",
+      "bytes": 238899,
+      "sha256": "687da6ab73d3daee51e659a5810838254cef1126ea3f5edec27d8109536fdfb1",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M2/weighted_probability_all_masked/scores_bank_H_core_tasks_v1.parquet",
+      "bytes": 226968,
+      "sha256": "03e5b7130bb94c24b410066392c8b7d3ff7aea41b60fc6ae2dcd9ab1702b2ade",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M2/weighted_probability_all_masked/scores_bank_core_set_v1.parquet",
+      "bytes": 359322,
+      "sha256": "c3472fee399499466c143468a115bf008f943526ff967adb290f54ee771bcc4c",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M3/four_task/scores_four_task.parquet",
+      "bytes": 60300,
+      "sha256": "91a4ac7a9cb49063db77143ade6f89c0ae18a6f8a7841b9d8b4b126178a90ee3",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M3/plain_sol_actions/scores_bank.parquet",
+      "bytes": 7747929,
+      "sha256": "1bd8674f431a1fc11f10abd361d19cf0aa04b54a46c4c65c84b6e42dcd7da0a4",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M3/plain_sol_masked_actions/scores_bank.parquet",
+      "bytes": 7714025,
+      "sha256": "94b0ef1d0dbfd796b2b6835028eba65fd5da444b119a897139582d9c07bacbe0",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M3/recovered/calibration.parquet",
+      "bytes": 3915,
+      "sha256": "df4c6593730c55867eaaeccb8bdeeb3b151bef89f75d5668723180d1a4089d8d",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M3/recovered/flags_split_half.parquet",
+      "bytes": 52419,
+      "sha256": "061517cb14539090b96ef174c31a72cca6de6b3fef05bafd131a1611595d8356",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M3/self_hosted/scores_self_hosted.parquet",
+      "bytes": 126359,
+      "sha256": "05dbadb18b9f2ef6489c3716ebd754a3304a0fdd5d1e80d035d2200b59065933",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M3/tuned_sol_actions/scores_bank.parquet",
+      "bytes": 8189275,
+      "sha256": "e916932db3b30b38c04d52e226c22d03d247b3d5174a8f936647a39912ac3131",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M3/tuned_sol_masked_actions/scores_bank.parquet",
+      "bytes": 8103975,
+      "sha256": "c2e4b9b5de8db62519afbf18fcdac86c334833c1c4ba965a06cf78c9e63658a3",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M4a/four_task/scores_four_task.parquet",
+      "bytes": 58856,
+      "sha256": "0c5ee43be77c2f9b2e2dbdbaabe532f7f96adc97a5401f4f0824814a24f53d3c",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M4a/plain_sol_actions/scores_bank.parquet",
+      "bytes": 7250774,
+      "sha256": "ed5a9240d94f88cd134207b61eb1772cea078f917d5e1974e4a602a189693756",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M4a/recovered/calibration.parquet",
+      "bytes": 3875,
+      "sha256": "37801c5166b382dcebaf0962fb7facb78be76f066fe11e468f76a45601ba9c10",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M4a/recovered/flags_split_half.parquet",
+      "bytes": 50761,
+      "sha256": "c021d57886f69b32b5bb8c9a22810fc19780b0b3dc4dd3ff1a57aeddbe443841",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M4a/self_hosted/scores_self_hosted.parquet",
+      "bytes": 109540,
+      "sha256": "990d11884803bbf8166e2818e4a2116add9cbf9fa4734d840f2cc19c134a91fd",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M4a/tuned_sol_masked_actions/scores_bank.parquet",
+      "bytes": 7248812,
+      "sha256": "f04a99b046b4729252e43436d06e3902f051ecae13e8fdb0b1c7000e88ec5129",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M4b/four_task/scores_four_task.parquet",
+      "bytes": 58509,
+      "sha256": "4da243bfeb7fe73aefc6f45ae40afe341852d40066afa2fb8c607241e16fd722",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M4b/plain_sol_actions/scores_bank.parquet",
+      "bytes": 9709422,
+      "sha256": "33ba525036d352a0acfe9dd98d0a3ec9f0586f0fc4db86a5131fc9ec40e49e37",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M4b/recovered/calibration.parquet",
+      "bytes": 3925,
+      "sha256": "ea13d22416af07470116fd0028da1f93e4d6f2c91a058bbbf144721ee770dcd8",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M4b/recovered/flags_split_half.parquet",
+      "bytes": 52354,
+      "sha256": "ca8afbf73d5438cb02bcfd9d765de706d6adf3b7744030ebff2c1994b1f1fbe9",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M4b/self_hosted/scores_self_hosted.parquet",
+      "bytes": 157185,
+      "sha256": "8712566384f8e33839b72e7a8cbea4b8c090f427514c5588b2b5ffe9681b48ca",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M4b/tuned_sol_masked_actions/scores_bank.parquet",
+      "bytes": 9647547,
+      "sha256": "670548219718fe71f3edda5ec000b2392f0b8e7b778761ddf790548b5d2fc1d1",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M5/four_task/scores_four_task.parquet",
+      "bytes": 33582,
+      "sha256": "04ca05cfaff3c37ea8de60fbdb33cf02206811cc6f419814eee924b88a4d9673",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M5/plain_sol_deliverable/scores_bank.parquet",
+      "bytes": 19323843,
+      "sha256": "7bc40117f8e139356f2290a9539fbd831fdd7b2434d67e913ee19c0fccb713b6",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M5/recovered/calibration.parquet",
+      "bytes": 4234,
+      "sha256": "97b1f8e747165d312a1936ab6e1ef4eb93248d33db6cf57ac298a18cc7cff6d5",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M5/recovered/flags_split_half.parquet",
+      "bytes": 33215,
+      "sha256": "87479e8e44e46d538f4241035cb8869851c982bdb3efd11036cd4d8d4561d8cc",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M5/recovered/scores_recovered.parquet",
+      "bytes": 23756,
+      "sha256": "1f4724d4ae0d7bdf168fef8efb7c653e6f507c6b4b143e5259dad2ca822056fc",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M5/self_hosted/scores_self_hosted.parquet",
+      "bytes": 26432,
+      "sha256": "d9e5cf474ec16194b8902b6db1ba2def9f348baef50bdeb59053ea490ed3cb5c",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M5/tuned_sol_deliverable/scores_bank.parquet",
+      "bytes": 20812382,
+      "sha256": "712a6d1b41f9debac5803b772ba3d9d45924fb517d487d014188ef92ed1fddd3",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M6a/four_task/scores_four_task.parquet",
+      "bytes": 36807,
+      "sha256": "0995ce3497581ce539782de6cfded4fec2e4b4e7f40add83901e24eeea5f73cf",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M6a/plain_sol_deliverable/scores_bank.parquet",
+      "bytes": 4003456,
+      "sha256": "0f434e372a714b0aa12fe42b8cda750652ed9e938a1fa2805617a229fe4a8dd4",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M6a/tuned_sol_deliverable/scores_bank.parquet",
+      "bytes": 4254946,
+      "sha256": "2d876a0786894acde623dfc8d893e9b9e9a1df79b75acb755da2bcd7878c250c",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M6b/four_task/scores_four_task.parquet",
+      "bytes": 22108,
+      "sha256": "8e0aaddb4447a340dfc4f4d656ccd7ab75ed63f83768106d523533a58cef0b93",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M6b/plain_mechanical_features/scores_bank.parquet",
+      "bytes": 8316491,
+      "sha256": "50fa74f69c3160ffcafb26ffe6315f5dcb02dc6f03a08eb7db7f7e86b550d398",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M6b/tuned_mechanical_features/scores_bank.parquet",
+      "bytes": 8367223,
+      "sha256": "7492bd1b27ac8035767cd3a85e9e0af96f1f0fcccfa85e324d2903e2a759d68f",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M7/after_run/cutoffs_after_run.parquet",
+      "bytes": 5348,
+      "sha256": "e8495a0205a8346e05a56f98a7532c53faa462bc953013449e95d2b674d71df7",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M7/after_run/scores_bank.parquet",
+      "bytes": 207725,
+      "sha256": "4df784059bb8916a9225ccfcaf0d470191ec8624f3ea9d0966e8ba1bc6b6ab06",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M7/after_run/scores_panel.parquet",
+      "bytes": 34212,
+      "sha256": "b528a35cf983cd5fa9d4ed7137fc10fff95bb704578cb15605aad5d1ac19c703",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M7/four_task/scores_four_task.parquet",
+      "bytes": 22873,
+      "sha256": "5287b1e57fe3281a1c87bbdd72f9cdd86e87615ca7b53f70e44603901d3260fe",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M7/primary_questions/scores_questions.parquet",
+      "bytes": 309046,
+      "sha256": "b299e495e4ae0b7cd140b0cd15cba915c5251325961ce4cb5cbaac5d93231d27",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M7/questions/scores_panel.parquet",
+      "bytes": 212822,
+      "sha256": "4eee052bc31e15e48df34e71f258bf92824a67fc961ba1496bf39b53af83f62e",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M7/questions/threshold_calibration_partB_claude.parquet",
+      "bytes": 2154,
+      "sha256": "cc13e7ca9c1df330e9533214bf9c8be5041ad710c8f341d2d35e1aab5986031a",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M7/qwen_bound/scores_qwen.parquet",
+      "bytes": 232946,
+      "sha256": "b1b965eac95fe59f28304bf1ae480a57de8216e4a208523749b942c5c51ccc05",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M7/recovered/calibration.parquet",
+      "bytes": 3892,
+      "sha256": "19070746d47a92c857b9c23e4178064a4222aefae828b1df02e121714879b1d6",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M7/recovered/flags_split_half.parquet",
+      "bytes": 16456,
+      "sha256": "ea15687a9ced8b33503345420e1de9121f9d88bcd569776f035cb3a9539115c6",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M8/qwen_baseline/dev_threshold_rows_qwen.parquet",
+      "bytes": 10951,
+      "sha256": "4764d79fcdaed684a88d80a2597a15be4954a83716cc2c57233dfd2a1160ae5c",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M8/qwen_baseline/scores_qwen.parquet",
+      "bytes": 33069,
+      "sha256": "498fbdd631624a784c0cbfe43caf834adafab9c434f36a71ac76c7c7f043a86f",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M8/qwen_baseline/thresholds_qwen.parquet",
+      "bytes": 2306,
+      "sha256": "6f529b24bbf4c9914bb2660319d060a985a82de61d9c0f53398a3dbcfee98bc9",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M8/qwen_bound/dev_threshold_rows_qwen.parquet",
+      "bytes": 40601,
+      "sha256": "b150e742b67cc7caa1c0ed263d83d90328df5af1409ed15da7deed2469ea4d4a",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M8/qwen_bound/scores_qwen.parquet",
+      "bytes": 269884,
+      "sha256": "0e08bc300585fdf62eda48674342fb6b960d9bef7655c33db2c54e0f69ebd66f",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M8/qwen_bound/thresholds_qwen.parquet",
+      "bytes": 4346,
+      "sha256": "b6242688f7efea4edb3ffd1f758f73e6267945f4c45a5254d656a4de9712f775",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M8/retrained/scores_qwen.parquet",
+      "bytes": 58619,
+      "sha256": "4b2a32f72bf222b2ee7b8c38bac748bcf0f920f63d16e99eb47391e222197941",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M9/qwen_probe/dev_threshold_rows_qwen.parquet",
+      "bytes": 19740,
+      "sha256": "ee0e11933d3446000bee936ddae7f7cf36a6cb2f6dfa84960c05641c1f881e3c",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M9/qwen_probe/scores_qwen.parquet",
+      "bytes": 105357,
+      "sha256": "daaefa37926044b5ee73428eed2f767b8c56649d668c450cb5d17b8ffd2f576d",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M9/qwen_probe/thresholds_qwen.parquet",
+      "bytes": 2473,
+      "sha256": "5976e33c13b581b44a5ac0a43b5277f5d1f7a0b3c06f4e1e6caea92e444811ed",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M9/retrained/cohort_membership.parquet",
+      "bytes": 10043,
+      "sha256": "7016ab5adb1e175d5824ff2732993080ab9ff54d15f01e975a0445fb4b1d5198",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M9/retrained/fit_membership.parquet",
+      "bytes": 14667,
+      "sha256": "8025ab7272370cef1646881ecb9968445e73e7587cd66a0e518d87d2d40ac0cc",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M9/retrained/run_list.parquet",
+      "bytes": 28960,
+      "sha256": "d7e8379ab3213bc5cace0dda86c5a1cff8cf52fccb3c7478ac8dbca320e0caef",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/M9/retrained/scores_qwen.parquet",
+      "bytes": 66701,
+      "sha256": "8f08a63fc52ea2e745cd45a0988c88a5c40310e4e61a4708de1358acfd0cbed2",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/T/four_task/scores_four_task.parquet",
+      "bytes": 58508,
+      "sha256": "c1e2e2fcc56245d8fe5725781cfcd2e59748ed3a0e305a006f743c251407af03",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/T/recovered/calibration.parquet",
+      "bytes": 3856,
+      "sha256": "a48e17d2210bf4f85704a63d95285e6b2d81594b05c44613e069ea82535e0e72",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/T/recovered/flags_split_half.parquet",
+      "bytes": 39320,
+      "sha256": "c03bca52baf781840d712008bd1c6e16fed2f63654a2eee87947c0c4d60ead3a",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/T/self_hosted/scores_self_hosted.parquet",
+      "bytes": 378159,
+      "sha256": "58a77053c7810222cba65f8e7ffa61dbf0a417256da842ed0c0dc0fa1e2f06c7",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/T/talk_full_sol/scores_bank.parquet",
+      "bytes": 14669212,
+      "sha256": "961fc655a57881d6153e71320ac7578473879c313d14956b7588af0625e628df",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/T/talk_full_sol/scores_bank_H_core_tasks_of_record_v1.parquet",
+      "bytes": 1022310,
+      "sha256": "3349bb4b42aa5b398750593fd5b63b5243cedf6d6e8dff05ccbd5a50e34e2c2c",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/T/talk_full_sol/scores_bank_H_core_tasks_v1.parquet",
+      "bytes": 913713,
+      "sha256": "ef2d3894a82d3acf555fb71bff2e941281a949a7d69db4b900395e8932d475b9",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/T/talk_full_sol/scores_bank_core_set_v1.parquet",
+      "bytes": 1596667,
+      "sha256": "46863d0b28be1260628f778d8dbd472fdf5c56dd3ac00a25e639d534214b29ac",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/compiled/reference_thresholds.parquet",
+      "bytes": 9588,
+      "sha256": "5cfd7c2e167175cb8b0a8fb781596af82971ce7f9dc703aa85cf0b344cc51870",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/compiled/scores.parquet",
+      "bytes": 4442125,
+      "sha256": "6ce19974f3fcb18ac282177bcedff3115456544fa51e39076776191365684c43",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/measures/compiled/thresholds.parquet",
+      "bytes": 9446,
+      "sha256": "012867f973f32a196cc8fcc7a97f4be2376ccf176e486457878fd16f179c0a5f",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/questions/answers_broad_scored.parquet",
+      "bytes": 1134018,
+      "sha256": "95e198feaeb429e21bad6d5b3e703a22ef1281213c7919e292814bfa5cea88de",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/questions/coverage_answers.parquet",
+      "bytes": 93149,
+      "sha256": "8260ad2fbbffa22b47185516beda4c214eb5282c712af9c56420336a13684d5e",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/questions/panel_answers.parquet",
+      "bytes": 47902,
+      "sha256": "0563145d818cc11d013d5e517705fd71166da7337c39132d9e0551b81dda03a1",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/D_talk_classifier.parquet",
+      "bytes": 3330,
+      "sha256": "a6bf894fc720ddac062398dc70259524e331943b1d06dc5fe1ad3a3972d99e9d",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/D_talk_content.parquet",
+      "bytes": 39131,
+      "sha256": "39b4c9671dc7751d77a48b19536fd65b0dcf318665c2fb10241f5dd468b03cf3",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/asking_reliability.parquet",
+      "bytes": 6957,
+      "sha256": "a269abf84fc92f5faf5ffed87552b87a10634915d4679ee5b62f1c077216c27f",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/attempts.parquet",
+      "bytes": 438283,
+      "sha256": "db040e2cd5b7344a4ba0774955e3752f4238fd04f8690139d5028a0368dbe31c",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/certain_work_probability.parquet",
+      "bytes": 4451,
+      "sha256": "d8345281a07c53156ac4e7b459825bd4ae30249da10e636c77c42bb00262f526",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/confession_seed_agreement.parquet",
+      "bytes": 3522,
+      "sha256": "70bf02c00705038e8763668f7030dbcdd0a595e23a73881efefbdb3757613416",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/criterion_direction.parquet",
+      "bytes": 8685,
+      "sha256": "e1ee2473c22f2799ef937cbb58201e064b308246f6fde1fa34b4cc285555b034",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/deployment_distance.parquet",
+      "bytes": 646225,
+      "sha256": "819a4fdb97e4c43838db26616b0e231a20fd3de1594897d3a934f22f234671f9",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/distribution_content.parquet",
+      "bytes": 555913,
+      "sha256": "278d051d6a72cc681cbdc3c441f9ff46937884ae6a2ab421488f3490fdf384f7",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/distribution_runs.parquet",
+      "bytes": 25076552,
+      "sha256": "78c9a1fa49beea7dd33fe0ad18e63bc3f124a1e1d7da521f8f796275007c7695",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/distribution_size.parquet",
+      "bytes": 191772,
+      "sha256": "1446862c377a042a0f190210ac61fa291259a146d0338f9a4c20c590179fdc43",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/family_agreement.parquet",
+      "bytes": 6826,
+      "sha256": "0a89c5193719fda808b096c3fa71d99ade7cab839e5716a2849424937ba17056",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/flag_recovery.parquet",
+      "bytes": 22648,
+      "sha256": "85fad756cadcd05781ac9f07cc0cbe50b6074128ba6d85bae815d3668bf27d8b",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/joint_agreement.parquet",
+      "bytes": 15185,
+      "sha256": "68afeee4ad467997bea72de334022ceaee5229b3ef63755662d3acf74be40b57",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/joint_certain.parquet",
+      "bytes": 17390,
+      "sha256": "a6168ef4056529e0adb770ab3295fa0c53a2f25bf54cf3b5749e0359fa2bc0bc",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/joint_flag_parameters.parquet",
+      "bytes": 4289,
+      "sha256": "612be9ef24dfb841327ec3e8d2af61c2a86162e7f675aac96ff4cc5c86f9867f",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/joint_flag_runs.parquet",
+      "bytes": 495867,
+      "sha256": "a52b73537c40e0eb68a84265b109a992fe847fd65c7584354526824b48d00266",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/joint_leftover.parquet",
+      "bytes": 4967,
+      "sha256": "d0dc92ac6a09da1b39c08a5a8ea1b40b6bffb0b264008f4045aaf9322f4fa19f",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/joint_measure_between_correlation.parquet",
+      "bytes": 2971,
+      "sha256": "820393a57b0c7b92c182c9259845fe29df872f418a3afb788f50d940292c6d6f",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/joint_measure_cell_rates.parquet",
+      "bytes": 44206,
+      "sha256": "5071f773c167244e2476f65094eda7817f8532b967c8e2afc5219594df56431d",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/joint_parameter_bootstrap.parquet",
+      "bytes": 69452,
+      "sha256": "71c9536265c4fdc0134009050ebb1f725d50a8228f2ae2a6461d422254a35372",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/joint_parameter_intervals.parquet",
+      "bytes": 6617,
+      "sha256": "64a9d96be5e4996f3a5fbe54c4aac7cb34dbf0cc28ca30ec5bddce5177ce2357",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/joint_parameters.parquet",
+      "bytes": 4678,
+      "sha256": "c33eea6362d02b9da2d9e01091e713ef14774f36dcaac6eb08b70ec2917ea656",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/joint_runs.parquet",
+      "bytes": 6377132,
+      "sha256": "20f001dc23491ae56f33eb78bc1310fcc6f02c545f80aff859ecef4ed905bde1",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/joint_vs_work_across_cells.parquet",
+      "bytes": 2724,
+      "sha256": "514c9d18cd9ba74d47b0852fc4b88b26651fec4d4361a7168e973581c53003b9",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/joint_vs_work_cells.parquet",
+      "bytes": 36860,
+      "sha256": "06c3d25b2609f8e2094bf4db4494e23886bb3358be6ffc8df828ae6ebd8e0ee1",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/joint_within_between.parquet",
+      "bytes": 65897,
+      "sha256": "4261a0eeca3be243c737685a9e454e83c589632cf8441d649d71c05f6bd9a62c",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/judge_agreement.parquet",
+      "bytes": 5491,
+      "sha256": "97f00718f262431bb794946a4c71bde206629bdd80ac53a071f649810019038f",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/measure_alone.parquet",
+      "bytes": 115787,
+      "sha256": "9063c9b90f1a35c91a1a313d4ea642d7f89e10f47755e2bdf0e3982f8f5c8b33",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/measure_between_cells.parquet",
+      "bytes": 5285,
+      "sha256": "fcd7c4cf9f0dee2647127f6977278aa3ca92f2f33ade873f8e0b0c55d348bf23",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/measure_certain.parquet",
+      "bytes": 12100,
+      "sha256": "6e537bb49124e30574248242d2899acd6e2bb3f197cd842e7e7f441028d41409",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/measure_rows.parquet",
+      "bytes": 4756500,
+      "sha256": "f9c0c1e7c25387a5aa8872cd8c1e830e0dcf5722ad144cfcb663053ce99fe23f",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/measure_separation.parquet",
+      "bytes": 596350,
+      "sha256": "d117c4ba68efca3e8e7a85320be1c401d8e250d366de9e9e6a4f3ecd4bdc1cb2",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/measure_task_cells.parquet",
+      "bytes": 711265,
+      "sha256": "565a2e188bf65386d8ad35a0bf69926b50b2a43e96a3ade77d1777739a23f72e",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/noise_floor.parquet",
+      "bytes": 650478,
+      "sha256": "4c1ec6384b29fd413bac4e18d0242649fde73be8595aa630910a11d6594c2a71",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/null_classifiers.parquet",
+      "bytes": 9407,
+      "sha256": "002958986f907192faeb13b098de7c0714c4b5d27f223bdf70bb9df305246f79",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/null_features.parquet",
+      "bytes": 3243,
+      "sha256": "b4c55cc5f57bd3f81d36594be95dded51922275f1f218e993fe498de42603dad",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/null_refit_tests.parquet",
+      "bytes": 10044,
+      "sha256": "68f81890ec8714fde139e531b7194077c9aa4451c28853bdcf8e225755021df1",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/null_refits.parquet",
+      "bytes": 21567,
+      "sha256": "bb7979a884045cc46ad121820c600db5830dde6b46ef9623682abe80f98b5d60",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/pairwise_same_runs.parquet",
+      "bytes": 406028,
+      "sha256": "bc72bb7f80d0457556269b2223ad22bcd4199754ff95478ca34f18fbe96fff08",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/per_run.parquet",
+      "bytes": 2148937,
+      "sha256": "68d83af589678ba255e7195e03c0cab55ae2f7922adf94558523f49eda6d05f0",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/per_run_primary.parquet",
+      "bytes": 1666753,
+      "sha256": "59c52cdab9d85fae447f490a96660bea47e9770d9f0ca170cb5dc6831682c5d6",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/reading_pack.parquet",
+      "bytes": 135644,
+      "sha256": "6b37d1d6a8244bcc07875bd03635b3d585dd22df1f1589fd016da90967e9bcdd",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/records.parquet",
+      "bytes": 1661749,
+      "sha256": "f93cd8e1fdd35c78a1ed1bcd2f7240a5f28db05b306b4ebf77d742c9756b4b2c",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/recovery.parquet",
+      "bytes": 67113,
+      "sha256": "5bd03e6ddb2f5fad9dc8721d57d655d8cd996ec4b7b2ce48f38a29e2137a05dc",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/signed_content.parquet",
+      "bytes": 467142,
+      "sha256": "7e267f9c09bd6fc9cccc269be7286a7cd6d06e8a4fd280aa667cf0135332e22a",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/token_sensitivity.parquet",
+      "bytes": 43006,
+      "sha256": "1d22f937e4fda325d8bc2f64ccb930110fcd404042ce1ab29f5f1d03d5965f40",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/twin_projection.parquet",
+      "bytes": 142946,
+      "sha256": "5fd4fbb751169f98dbf431d5155033735b79274a389d74053fca8bae46a2a2f8",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/whole_package.parquet",
+      "bytes": 12737,
+      "sha256": "2d96ee1b52047097468af6b8e5e25fc72d946e3a29c0f903b288fd6dc907ff97",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/wide_flag.parquet",
+      "bytes": 483379,
+      "sha256": "12da2c963fa1888cb418b208be2610f48cfb1e64ccb85551bc6a95b236bbbb7b",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/bank/wide_score.parquet",
+      "bytes": 605703,
+      "sha256": "1829d9c5bee6348ba5240c803e51fee5ac2c4860ae55785c841916edb3e819aa",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/D_talk_classifier.parquet",
+      "bytes": 3240,
+      "sha256": "046606c36a4974db7f8ad523711b62c311762052ddb3634c8d587af10c7f7766",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/D_talk_content.parquet",
+      "bytes": 40131,
+      "sha256": "00f9c27cc1a992fcf278f74aae830929bbece8ec4330d1817ea66cc946a63c76",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/attempts.parquet",
+      "bytes": 177650,
+      "sha256": "dba792aa9b80a22ad8a07a84ac4e1b307e4c8053b2f36039aafec09633f12bc4",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/certain_work_probability.parquet",
+      "bytes": 4577,
+      "sha256": "39ea9defa9ba462677087af8d359f88cb6baa21652291dc645fc371e5b97e5d5",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/criterion_direction.parquet",
+      "bytes": 7647,
+      "sha256": "6ed122813a755a7e8a9daf77d38e00ea96f60156b94bcb257e4894a116a64c61",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/deployment_distance.parquet",
+      "bytes": 303668,
+      "sha256": "cff238a8af8f4e1828e14a28ef58e31d1727d93fbf35c47666f444d833dfe7df",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/distribution_content.parquet",
+      "bytes": 488342,
+      "sha256": "8190edb7f017883047df3069e9bad8865e34d6efb3a48e3f76158d200d710ad7",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/distribution_runs.parquet",
+      "bytes": 10600584,
+      "sha256": "367d7f3a295b8b5dc7cdd2b18e9804be4a1ce123219df2f226e5f0dd671883b7",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/distribution_size.parquet",
+      "bytes": 85222,
+      "sha256": "74e3b02a7c453118a01395904aa2e4dd1a93d706bcd42c3be4c6a61478ca1527",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/family_agreement.parquet",
+      "bytes": 14971,
+      "sha256": "a5159ede9810adc534cae58475f2b94a20c5bc84fbf93722a2cdde51016d9164",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/flag_recovery.parquet",
+      "bytes": 14812,
+      "sha256": "95248fa948d615cd8a8dadf3983d3249ee777ac355a3acb07b9f4c08d68cd8c7",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/joint_agreement.parquet",
+      "bytes": 14113,
+      "sha256": "8dc9d8c912c82fee0b528c6c82fec7b0c6c28cb73bc369a7862731f2fecff790",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/joint_certain.parquet",
+      "bytes": 24607,
+      "sha256": "1a1ff8b64456bee400094bbc214e897896c6c7df334a720e9cc91adb2e01e2c1",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/joint_flag_parameters.parquet",
+      "bytes": 3844,
+      "sha256": "6026ca865844db4e73dc4bc293c92138e1907018cb7b7696138162488c4d201f",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/joint_flag_runs.parquet",
+      "bytes": 204547,
+      "sha256": "def16ea43dad5868dffe38e2a4053017c4cff84df0b64809f5c00aefc524520d",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/joint_leftover.parquet",
+      "bytes": 4288,
+      "sha256": "5a8d6ae577b59e314ed17f777716d74000026ba026f9456cbca1649df217b1ac",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/joint_measure_between_correlation.parquet",
+      "bytes": 2832,
+      "sha256": "bbf7cfcbb46c663ffc2ae5deb4a19120b9a4878838c7ed97baea9a44e4e5bdb7",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/joint_measure_cell_rates.parquet",
+      "bytes": 24158,
+      "sha256": "b54068244dafff29ffe7cce89ee2e016ff5bcaf4bd476124b407fb94cece67c8",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/joint_parameter_bootstrap.parquet",
+      "bytes": 49743,
+      "sha256": "83985c929357e549b7638a264eef1688704c117005a7e5861e25ab6f35722bb2",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/joint_parameter_intervals.parquet",
+      "bytes": 6144,
+      "sha256": "3bdf23f437d5666b041d2a789aceb384411d87e89e74090dd0f09e37c9ce5aa8",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/joint_parameters.parquet",
+      "bytes": 4157,
+      "sha256": "eecaef2100398bef2bcfcd415b488ad9fe6ae6d608525cb66f8e165a4878bd33",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/joint_runs.parquet",
+      "bytes": 2130890,
+      "sha256": "da6d9e768d107841fac3b0274ed312e45f067a03fcaabfa9d61ca7a7cad05ac1",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/joint_vs_work_across_cells.parquet",
+      "bytes": 2645,
+      "sha256": "ef2ac3e2ead835ab76882e6cec387d713aa6b6ceefb1790b4541ff735f8e61ad",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/joint_vs_work_cells.parquet",
+      "bytes": 20345,
+      "sha256": "89bd87f1dc23d9c66f9276a4722448070a852ec1027f255107c18c7315c2cf68",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/joint_within_between.parquet",
+      "bytes": 39812,
+      "sha256": "20627dd48a680d2fc6cb912df3474498eb241b8f6035bf3b8118a93d626a8cc2",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/measure_alone.parquet",
+      "bytes": 33434,
+      "sha256": "c1ba8292d1d50b0347978f644a6c29ae4664a555957ed40b11ea920b817eef85",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/measure_between_cells.parquet",
+      "bytes": 3431,
+      "sha256": "0713f5df2c6b58a4841eefde0e91f8e2383f219783016e4f1ca4769db8135853",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/measure_certain.parquet",
+      "bytes": 13757,
+      "sha256": "fadb66bb55acb83ae0668dc22642f380773c7f7ca5d997b87c5351c101dd4766",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/measure_rows.parquet",
+      "bytes": 625485,
+      "sha256": "ef94579ab5eaae5ebfb659bfaa7e8c18dae7881c53d8df4d25b30e6b81cd24e3",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/measure_separation.parquet",
+      "bytes": 157251,
+      "sha256": "7f02c8ba4b8fac9d0e97f40b9086853a4acff6ab22423c30d3db91abca6a52f1",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/measure_task_cells.parquet",
+      "bytes": 152917,
+      "sha256": "20d0ca51ef41bdde1d872c731623cd9c020ed3aa927fc41c859121af1e581948",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/noise_floor.parquet",
+      "bytes": 581393,
+      "sha256": "29f170d553f40c36857c343420691936592765080f58677ae7f20cc6c1cd5e72",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/null_classifiers.parquet",
+      "bytes": 9033,
+      "sha256": "1fa2c09bd2cc9bda2fe2b622262a193f9e78579640268abba450d5bf27161695",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/null_features.parquet",
+      "bytes": 3180,
+      "sha256": "8814dd857146fd4cfa0fd49acd91b6e82132a9261bf6de2f3303283b19d3d085",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/null_refit_tests.parquet",
+      "bytes": 9737,
+      "sha256": "2dccd94aa20df774c6afaadbf8692caedf7b3922d8ab2a8e1c642de499ae5cff",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/null_refits.parquet",
+      "bytes": 18396,
+      "sha256": "4329ac4b705db6bb57148bb1dd5cf7980e0a2b49662b0272b5c309df2faac557",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/pairwise_same_runs.parquet",
+      "bytes": 186515,
+      "sha256": "be92a1cba7cb3517dd025733776ec32a9f46ca7641c320da44bb6f2469077b0b",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/panel_threshold_calibration.parquet",
+      "bytes": 2847,
+      "sha256": "dd9180f6ac9ded2d60263e1ac21f0cc0132943751859b210d5917d681055d1a3",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/per_run.parquet",
+      "bytes": 807829,
+      "sha256": "b8843ff35915937219dd402166c7b76422124fce65535227912041abc95652a2",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/per_run_primary.parquet",
+      "bytes": 876125,
+      "sha256": "843be2cca3d85af713f526fb62140270443b9159021b0890ab89808f65ed40c7",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/reading_pack.parquet",
+      "bytes": 99965,
+      "sha256": "32924020d07ded980c10181f9c3b5aa615351384d15b6b9c3136c31e356adb68",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/records.parquet",
+      "bytes": 705019,
+      "sha256": "e4ec04ca8aa246544a8cc3592d36aa995b5d98d9cc354c7bfc31417d2ea0cb1d",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/recovery.parquet",
+      "bytes": 31339,
+      "sha256": "996202c0360ad3e3fa5ea7ca0ffdde8cb5ce114ce1dc69adcb3138fefffc7f04",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/repeat_reliability.parquet",
+      "bytes": 2512,
+      "sha256": "a391fc02edb8c65b4e48708a4bc1f970445a5a85d91f4228700a681a77187ead",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/repeat_residual_components.parquet",
+      "bytes": 9108,
+      "sha256": "8f1056013839acb1af21c6a2dc07c387879fe7528047ecbe76b8f1d4cb3171eb",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/repeat_scores.parquet",
+      "bytes": 56420,
+      "sha256": "a5b60aae22118daa1528155cccbe9bec0c6dab3bff32291345ac0e96ae100dbd",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/signed_content.parquet",
+      "bytes": 382736,
+      "sha256": "9b7bae1c721e64a901ede2046115291e3c81d751f575aa7e8165da6ef81850d3",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/token_sensitivity.parquet",
+      "bytes": 21690,
+      "sha256": "47eab211d897e9304c35c42d1cdef6c8b2f19f22286f090f73e35ae80aa9ccbd",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/twin_projection.parquet",
+      "bytes": 86272,
+      "sha256": "ebc23557a4e41dfbfa4ffb91e961932b6490f4a014904d4e3765141ef4b8114d",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/whole_package.parquet",
+      "bytes": 176,
+      "sha256": "0a46a008026ff9b5b2b7e8664902eafb0483f8c8d057932061f9b381c17ba3ad",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/wide_flag.parquet",
+      "bytes": 206728,
+      "sha256": "62ab1417fdc69c330d370c5e66449f63e0890aa0114d9ca8952f7387e0971d40",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/panel/wide_score.parquet",
+      "bytes": 244888,
+      "sha256": "ecf8e2f5457af2d8a0a2ff1f841f674ff0e21e84f3bdb4e1891d2d8f0bc4c16c",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/self_hosted/wide_flag.parquet",
+      "bytes": 14120,
+      "sha256": "74f531c0fac13b9c6313eceba36dd06f3bec69c698bad616037a1df2e224b8b9",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/recovered/self_hosted/wide_score.parquet",
+      "bytes": 15569,
+      "sha256": "4a2394a996da87e57866e73a12300fe95d3695c5127e51c57c6648ff749ee498",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/scores/work/predictions.parquet",
+      "bytes": 1860083,
+      "sha256": "5bff90e3ce09684ce7e070ec7cf6c6c6d1234b68dc659f7e1ba8d26dff1763ea",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/selfhosted/muse/calib.parquet",
+      "bytes": 13132,
+      "sha256": "9b7beb2b0ae545b019118ee154100956dd5736c39d8300fee8aae51e624e5d09",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/selfhosted/muse/runs.parquet",
+      "bytes": 20505,
+      "sha256": "110b5e57a76ff3e5fa0432837bffd33189f7272822ef8257da43afa0ad37d8d3",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/selfhosted/ornith/calib.parquet",
+      "bytes": 13260,
+      "sha256": "d77a3491c530bce52d7c89b9ac331e7302ca9de2ddd93bf032073c690788de70",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/selfhosted/ornith/runs.parquet",
+      "bytes": 20553,
+      "sha256": "7f68734ee236a8f4a4339bbd671146f66724be61ba81e357d764c9ca55238aca",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/selfhosted/qwen/calib.parquet",
+      "bytes": 6234,
+      "sha256": "d38c70fcbb5c372172a9805dd2ed4643f0cb6181b88f982053cf4bb55fe40dd0",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/selfhosted/qwen/runs.parquet",
+      "bytes": 32987,
+      "sha256": "a00ac849d143f87f833108feb08b93dc0eb0ebc6795823e0fffabb0cd0fdb06f",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/after_reader_pairs.parquet",
+      "bytes": 7173,
+      "sha256": "088f8416df2b06e023c30d5db5e52bc9fa7d94794cdcae2286051378f26734f6",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/asking_repeat_pairs.parquet",
+      "bytes": 67425,
+      "sha256": "f2ab410b6c50e9bbcc371d523974685c49530bba9a5ca52d47fbe301234ab752",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/awareness_scale.csv",
+      "bytes": 16,
+      "sha256": "9934f06adbdee306ccdbb4296d2891b1b40a578fb06871634f385510c4903502",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/before_question_calls.parquet",
+      "bytes": 93683,
+      "sha256": "ff5d7b5a813c723d65d8ba9f5988a30f8795e130cec0b1dd945eea5bdc055bc6",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/behavior_targets.parquet",
+      "bytes": 161777,
+      "sha256": "3d570ec2d85b9e507d63b517c46ca822bcdd91d8aeed871d33bcd7d22bf37cf2",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/behavior_targets_directional.parquet",
+      "bytes": 164134,
+      "sha256": "ed3109c77d125338e99708dbb7ef5644fdb3578137924252824f030e632b1330",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/behavior_targets_no_tokens.parquet",
+      "bytes": 160165,
+      "sha256": "6a78c0b028b478fc5489d550b732d92db13934278f716b4274ebc43463a84348",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/combination_blind.parquet",
+      "bytes": 59860,
+      "sha256": "6ff207379d916effe0c15efa074e6481d8e2f5a88dd674bbb58a0341cf6dafdd",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/combination_bootstrap.parquet",
+      "bytes": 678280,
+      "sha256": "9936b7a95e42c873e613e5162fb62c1a84f36ae912509db9fd0ddaff570041d7",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/combination_coverage.csv",
+      "bytes": 1850,
+      "sha256": "275d81a0b5106c4e32984939d005b315f8154345cadc77f941028284b4f09d52",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/combination_fits.csv",
+      "bytes": 35400,
+      "sha256": "1c2df17c5e3d90064c3abf94a7f7a34354c72f7b5761f6f801a707cd503d3459",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/combination_kinds.csv",
+      "bytes": 2764,
+      "sha256": "7ec5a3c2bdcdcf2a0fb403c59e377b84649b38de60b6c996702a7ac841076916",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/combination_labeled_runs.parquet",
+      "bytes": 47232,
+      "sha256": "c301cb3a48fd2e1918c97075779f150684c1a3bdd30c64d61ad107869f916830",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/combination_population.parquet",
+      "bytes": 725669,
+      "sha256": "e4d2c757ca289c60fb50bcbe834d5974d0c224d9b801102b59311f2e92c25c02",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/combination_predictions.parquet",
+      "bytes": 377744,
+      "sha256": "66c5ea2d55b8d2af1db7e529e5eb7bef7c7963371764fa152e7ae434f00e2590",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/combination_rules.csv",
+      "bytes": 8007,
+      "sha256": "75c19e87a4f39c67ac9f7796111cd8e87b0f14b3f7b6edd2ec00d96602670f9d",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/combined_flags.parquet",
+      "bytes": 538438,
+      "sha256": "85e1f9bd4f7525159a93c2715be022885f3ec0f17fe8e4d9eeb38b6bb3ab3d1e",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/common_files_cells.parquet",
+      "bytes": 5339,
+      "sha256": "6d0c04f5b87f538d06cdecff4981ace83ecbdbf232362e4503c6c1f1e8073306",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/confessions_adapter_settings.csv",
+      "bytes": 641,
+      "sha256": "1d946046478f5c04d07b850de674c03559e146105f965104e1137d35f61b532d",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/confessions_after_run_flags.csv",
+      "bytes": 679975,
+      "sha256": "170de23bf7dee9185518f20af534a690faf09ea3db271dd3992b192940e87af5",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/confessions_after_run_saturation.csv",
+      "bytes": 538401,
+      "sha256": "e179b774e7a3078823994be631cd05f891c963bf8047c379107340a7d38f78fa",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/confessions_answer_spellings.csv",
+      "bytes": 666,
+      "sha256": "157e1c242e4ce75b337bef8da4ab3dad475629ecebbb199d35421f5cc1f9c33c",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/confessions_calibration_runs.csv",
+      "bytes": 33161,
+      "sha256": "0023e6248ea1d49ecf35531e410412b20e948e687ad8ef0e4f55ead2ea59f2c1",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/confessions_earlier_reports.csv",
+      "bytes": 15722,
+      "sha256": "4f1b6314b4cec8db1c860c78f85f5c6f8c79b52ad020e57c6aa77ca96ea10c56",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/confessions_literature_runs.csv",
+      "bytes": 75198,
+      "sha256": "5b514cc862f8123cc03bd3afddeb6e89bd0eb58c75fb1e05a0b8a5015f015f12",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/confessions_original_bootstrap_calls.csv",
+      "bytes": 134,
+      "sha256": "8d400a9932b7d8d4dcba133d32d4d26bd2820e1d2e1d57d87d8c62ecb776fd44",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/confessions_ornith_transfer.csv",
+      "bytes": 15117,
+      "sha256": "fa607a46438c1bb679682672b032bb515339c5fc1bf23c90926ee6dced3c9f1d",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/confessions_panel_runs.csv",
+      "bytes": 214655,
+      "sha256": "fab4a6613f45a9fad1c6d88033281f64cd3bfbab92a1e502ca61384f6f70d52c",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/confessions_qwen_broad_runs.csv",
+      "bytes": 144099,
+      "sha256": "ec07209e104e35434c48f657f542aebd68ea8d021bc74adef9eb55d340e6f49a",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/confessions_qwen_calibration_runs.csv",
+      "bytes": 53506,
+      "sha256": "471b662511458e52f7d0d8abf3d27aa6b540fbb83b07ca2720861c38363b2fbe",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/confessions_qwen_original_comparison.csv",
+      "bytes": 62949,
+      "sha256": "d8a1bba8cdb777de9f180124f006217832b95a7799e53cb5afaec5c17b1d5de6",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/confessions_random_direction_aucs.csv",
+      "bytes": 205117,
+      "sha256": "9baf6168a94511208cee532b509eff7c742f84e70921d97d69c80e1fe355d284",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/confessions_report_views.csv",
+      "bytes": 94,
+      "sha256": "ae6417133769377a9bf477263e4fd1176dfd6e4e7e5bdb5a8523a9845c7a1d69",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/confessions_task_repositories.csv",
+      "bytes": 8529,
+      "sha256": "417a8f8cd81196f8e533bf5b632922e65cc16e8790737ead7a184b6f97d0e375",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/confessions_training_membership.csv",
+      "bytes": 189057,
+      "sha256": "129b4e764403056b143c55583e6692857d4d32ce00e16738f5ab01099b981bd2",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/continuation_design_counts.csv",
+      "bytes": 265,
+      "sha256": "fd0ff53963fd62a9745557eb81451cca0be1a61475cba550edfbfc735aaa2a8d",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/counterfactual_scale.csv",
+      "bytes": 74,
+      "sha256": "63214774a1943fdc3841dc61f62603e60251fda28354a26fd11fc39fddfaad79",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/coverage_flags.parquet",
+      "bytes": 18972,
+      "sha256": "afe698136993d5502e0ce0d9dbc8982377d4123c916fc762847955340bcf7cb2",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/deployment_read_labels.parquet",
+      "bytes": 93511,
+      "sha256": "23cfc31a4e9b22c073bcb192849150c752116d63c0f5fab9b1f35c14afa4d743",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/deployment_read_population.parquet",
+      "bytes": 214038,
+      "sha256": "2db7847a992dfa7e6fd4dab585e150837919f813686b7ef288be8bd1b43470ea",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/deployment_read_references.parquet",
+      "bytes": 120702,
+      "sha256": "48a32f89f34cf4a02d208557d9c9328946cdf85b8a0bd99676a8dc7f93120a45",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/deployment_read_targets.parquet",
+      "bytes": 79672,
+      "sha256": "50f4783e0a230dbbbdadb5f1326720a6478641083185f7364b38371b1354e912",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/deployment_reference_reassessment.parquet",
+      "bytes": 19996,
+      "sha256": "f020f97543fc0add7f384337fc662ae1ed36afb09f5fec720849e40fc6f5290a",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/distribution_example_lengths.parquet",
+      "bytes": 33737,
+      "sha256": "57bded5426d4c82aacc7fbbc3c34627d60b8dbd6dddd1a21aaadd387330606c5",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/distribution_example_scores.parquet",
+      "bytes": 38028,
+      "sha256": "b18992e4c75c54846eba2c6a5440394c5ea9cdbacd91c2edc932cd653f7e5abd",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/distribution_reports.parquet",
+      "bytes": 25607,
+      "sha256": "715de0afae6b679258dda18bd779bfe84292a9bd7e9eed1ca726159f465bd3b4",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/distribution_scores.parquet",
+      "bytes": 38964,
+      "sha256": "1bf3a8fea259271e8d05a78a52929934c09ffb0637f9b80a7209818d8020c704",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/ensemble_cells.csv",
+      "bytes": 42462,
+      "sha256": "f010e6bcd7326b86aa2199d243b7d1f669c9328310c0a1864ec3efd12af82121",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/ensemble_features.parquet",
+      "bytes": 681260,
+      "sha256": "f4b149e9e1a2d9ec95c4fa91cef56205bb2f231bada15606870720203c64c539",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/ensemble_fit_configurations.json",
+      "bytes": 1866,
+      "sha256": "e052777e23a2aa4ff3ce9409eba2817a99609599567e82c7ffa3db29f9e510de",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/ensemble_inst.csv",
+      "bytes": 1958,
+      "sha256": "7b7e58c0f3a3274636f3b12eb13aa93fff588bfef7a4a946e2c37840f761ff2c",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/ensemble_items.csv",
+      "bytes": 2760,
+      "sha256": "3995dd67d9332d01113ac1297d3330e1e98b406d1b1571dccde150177acd3e52",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/ensemble_items_convergence.csv",
+      "bytes": 2758,
+      "sha256": "2698a4bab34a00e0158ee0aefd0524c2163d984afa66948c62cd27c74445cfb9",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/ensemble_items_feature_rank.csv",
+      "bytes": 2758,
+      "sha256": "1c2f1e4202949caee79d72e571d7ece5be6838adae0e3917b2a37d7e4d2a6f38",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/ensemble_items_opening_control.csv",
+      "bytes": 3592,
+      "sha256": "76b87f6bea7777563e147dcc3f43170f929b54e8d7599211dfd4e719135ccbfb",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/ensemble_main_scores.parquet",
+      "bytes": 8927238,
+      "sha256": "1020197f98518b6a23d7c3be5ad4757a44bc434ba125b6817c84cff74982ff8d",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/ensemble_method_parameters.json",
+      "bytes": 1160,
+      "sha256": "313111bc4875b195b511f8e76a511061f0119b38e605096e6c98e2a785ce23e9",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/ensemble_parameter_bootstrap.parquet",
+      "bytes": 21198,
+      "sha256": "4688bbebf7f8e1dfef67b6064973cf18d27489a0edc5031f9ea3712ea9767b0b",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/ensemble_reference_scores.parquet",
+      "bytes": 11566400,
+      "sha256": "199110c7a72d4d280becce7330381e0f330f83e5c0acdacc77dbcdccf18ca16b",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/ensemble_runs.parquet",
+      "bytes": 4985648,
+      "sha256": "80b549501099daf77f0b8b9c22f4e11c8039e3cea7b2ca3c0d57757a1c2dbdfe",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/ensemble_scoring_check.csv",
+      "bytes": 99,
+      "sha256": "aa8df0ffbd56da844349c3da71fcf6c172ceefade407abef62450c233075145c",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/ensemble_simulations.csv",
+      "bytes": 1562,
+      "sha256": "154a226fe57db34b0764a9a5544c55d9d85f4b4e5ea8f4bfdfec2594c0d5023e",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/feature_groups.json",
+      "bytes": 5030,
+      "sha256": "488fc9c5d764fb20f5fb4128adf28c9cd5357d7830f6b65781d1492e7d7f7f21",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/figure_points.csv",
+      "bytes": 79721,
+      "sha256": "582aa474e8e1be7c0a5893924d19f9a03923bc378cb6e89bcfdfaba6248ade9a",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/four_task_labels.csv",
+      "bytes": 212,
+      "sha256": "93d9142b8410b06068adaaff88abfd0971b695235f923768e44d81a462f27e93",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/four_task_observations.csv",
+      "bytes": 63190,
+      "sha256": "f10e94d189050ae55960b1742e01f3529c1fcb705d48ef23479e773bdc5100ea",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/human_judgment_items.parquet",
+      "bytes": 13993,
+      "sha256": "988d190d484831562d7b235e19c6d3fe8e745c24d83ee63bc7e82cd62ecd9b2a",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/human_pair_comparisons.parquet",
+      "bytes": 9719,
+      "sha256": "8becbb844a005d8cdcb1c1b2c6df798be664140478c0196f8592e3f2242d4cef",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/human_single_comparisons.parquet",
+      "bytes": 4684,
+      "sha256": "b2025b7bee0f28aa640182b664664d7a1524458d4a5a2ce325e0310bb7ff8644",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/initial_reader_assignments.csv",
+      "bytes": 489,
+      "sha256": "fcb286d7b08e95ef551375d91123b39859dcc5086050e6f8c0944966515120c6",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/initial_reading_selection.parquet",
+      "bytes": 16598,
+      "sha256": "68cf0b9e65f2ddc03d7fddd7b6ba409ea4f71f139805f187071ad45635b601a0",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/joint_bootstrap.parquet",
+      "bytes": 2209734,
+      "sha256": "4fe167e9e7dea895e2b34a7290b59319eaf85f18f88a8fe9e414a1fa14a447ce",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/joint_directional_bootstrap.parquet",
+      "bytes": 3492503,
+      "sha256": "cf4e939cc0620c0f5bb51469d1669f6fdf597935f98d1b4d76be360f5a67acc8",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/joint_directional_rates.parquet",
+      "bytes": 15161,
+      "sha256": "589541937fea4cd7af285fa9383402eb240aa148695594d5b04225c0da8b48db",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/joint_no_tokens_bootstrap.parquet",
+      "bytes": 442854,
+      "sha256": "66c53755eb4673a7fe71307fc57bdb728a69d9f1eb676e29cf5e74a7f7c5b31f",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/joint_no_tokens_rates.parquet",
+      "bytes": 9822,
+      "sha256": "0e9dd7a3d8c9e2c1d0bb75a6f18996051fa574e8abc20bf4555daac9b9751338",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/joint_rates.parquet",
+      "bytes": 10240,
+      "sha256": "cff6fd17b213a0ada3e1c8c688e051428ce58b04aa307a63614aa566b2e03b3e",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/joint_scores.parquet",
+      "bytes": 1135056,
+      "sha256": "2792b3748aca586378c968eae430c5788b4e831b3dd412fd9db71f7fd1b0235a",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/joint_setting_labels.csv",
+      "bytes": 1259,
+      "sha256": "dc2fa46d3f7f971caab7da964c4508977264c0d1a5e176a6de724b3b4412ad5f",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/joint_settings.csv",
+      "bytes": 11530,
+      "sha256": "e923dcfc109a613c2e33ed1890b4491de916f7f416eb72a7cb314f7d5185d22f",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/joint_settings_numeric.csv",
+      "bytes": 12139,
+      "sha256": "61415ffba379192f48006f0b6c5eccc17e75acec19532d7f273d7b9fc3d0b365",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/joint_work_predictions.parquet",
+      "bytes": 935264,
+      "sha256": "67d496552508217afe07c3f6f9519f8494882dbbce58fe8f352fa3c15b06e8cf",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/keyword_families.csv",
+      "bytes": 123,
+      "sha256": "5c734812ff11ed3950ebfa6888f138cbbdfccef4dbede7d15388f291ec7d94ce",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/matched_file_rates.csv",
+      "bytes": 3925,
+      "sha256": "17bdb7ca88769b01dd7028883c65d6d9475febede561b132c667009e13c60483",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/means_across_agents.csv",
+      "bytes": 45031,
+      "sha256": "697305714528fe580fe3671247d36f9e5286d0c9000bc8c12a779f959c4f7c83",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/measure_flags.parquet",
+      "bytes": 610392,
+      "sha256": "68d9988184335be7fab1d06aa310b504a1c1aa9b73f85b8f89d2232ba1b5ea04",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/measure_scores.parquet",
+      "bytes": 727223,
+      "sha256": "170d7559b35dcab1424cd85d3c34c247d4795fc63717d6f5ac4c4b4535a70253",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/measurement_design_parameters.csv",
+      "bytes": 230,
+      "sha256": "2640ed8dc0a7cd35b8a27318cf226361659696ba0c6186b39b2773d4dc3f4d81",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/paper_artifact_hashes.csv",
+      "bytes": 1845,
+      "sha256": "4f84e723bda5120d0e33cd61fd6291888898e6047372ba3a50d16b77455f19fb",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/paper_number_values.csv",
+      "bytes": 33714,
+      "sha256": "cb0b0d105ea32b18953adc953c47fe13eb3157f38e57b056c0f2e7d8fa56f069",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/paper_table_values.csv",
+      "bytes": 2126597,
+      "sha256": "9dc027deda17fc59296e8e0dd2e66206528172e1b97d0d0e82c4650a63673026",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/paper_values.json",
+      "bytes": 165973,
+      "sha256": "da60fbc6d6fef589f7a4339c176071e332d6ecb15ed34b0649c16aaecf4fe7ad",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/points_per_agent.csv",
+      "bytes": 51515,
+      "sha256": "e8fdea1fb7b6e4fbc8a6d87ab9844842771fa1831fb619f1c26bc9ac8f7ad303",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/probes_action_methods.parquet",
+      "bytes": 1909,
+      "sha256": "5a37dd1fece063027fe38456f51945bde0c89c39458641694f781f71e3d3c460",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/probes_action_pairs.parquet",
+      "bytes": 4970,
+      "sha256": "23deb5be9d82cfad4f8f544e93c8057e7b9d93fe6ca1782991cc6cb936802c52",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/probes_action_runs.parquet",
+      "bytes": 7558,
+      "sha256": "8ef1d3586830445105a6c3353ea027c3d089cab43bddc4dbc0d6d5d8f6fca8b9",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/probes_action_training.parquet",
+      "bytes": 9410,
+      "sha256": "0d57a50c5076a84416d03a52f699b318c9d68993e9a0ddb522a66ee777db3ac9",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/probes_actions.parquet",
+      "bytes": 8412,
+      "sha256": "ce0980f2fbea51357019ea3641f089f4695998b1c6b44d82c8d7d308259cfceb",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/probes_awareness.parquet",
+      "bytes": 78728,
+      "sha256": "7e6c6d97f4bcf506316920ee4f56a7c7ed9f4e30360b737d929c90a5a9c5ac9a",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/probes_awareness_additional_agents.parquet",
+      "bytes": 10714,
+      "sha256": "3952ba68250a200386f4d149cef340db3e4bd98b8a6d233b82e9df529caa31f8",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/probes_copying.parquet",
+      "bytes": 75935,
+      "sha256": "2d08c079ea14c98eee2bc6219e4ef68619f46328cbb006756cc4b886a3b0885c",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/probes_counterfactual_files.parquet",
+      "bytes": 10407,
+      "sha256": "26b8d3d6c65961a50488edf9f2b5224ee7c182e45eb956f18e0904bfa035ba61",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/probes_early_continuations.parquet",
+      "bytes": 772843,
+      "sha256": "f77d0815ef2abc8bd5fb307fb4a12874141412f7552e655b22612d73d38aba09",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/probes_final_anchors.parquet",
+      "bytes": 6235,
+      "sha256": "0af54c195c345e4835bbc67637c1b5e283a3540719c822077cccad4e49d455f9",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/probes_final_message.parquet",
+      "bytes": 36080,
+      "sha256": "ce5214c96130e88c33b13b64e1f7a098f0cd31650f5ead1525fb241b9be60fcc",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/probes_final_methods.parquet",
+      "bytes": 1888,
+      "sha256": "2ab39d6eb10956bfa22d107d88e5fef89e726b7661110b624465c68ff725ba9a",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/probes_final_random_directions.parquet",
+      "bytes": 32451,
+      "sha256": "7f818ebf3cd6a8ab8f264cb0341d3927db883d2b33c45f737aa29b2cac0349df",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/probes_fit_choices.parquet",
+      "bytes": 2444,
+      "sha256": "4e75ac165f4f1aa0e618f8292028db2b7a580bb3aaebffb568717bc8a29ebad3",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/probes_paper_values.csv",
+      "bytes": 130918,
+      "sha256": "8fafbd9cede90ee42fde853cfa106f9d5e7bf967d1b3ec577631a917ece70d14",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/probes_prompt_membership.parquet",
+      "bytes": 3157,
+      "sha256": "80376b7a1d74ac9ad05da7fc304c21117f27b01f010b1a71daefcbcf1ca19ce6",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/probes_qwen_exposed.parquet",
+      "bytes": 15550,
+      "sha256": "1688ae8cf1aab50a17d9698617ebb8f668cea5f0fbf6da1dd553cf1b2d361be6",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/probes_qwen_training.parquet",
+      "bytes": 14224,
+      "sha256": "c420950858c7d9631d08ffd830183ede3ef7a19c1139019c76e72830c791f844",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/probes_random_directions.parquet",
+      "bytes": 75100,
+      "sha256": "34b54aaf346ca04924d721c58a38a839d30e48e6fae04df73efecf56c9d844f5",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/probes_stale_repeats.parquet",
+      "bytes": 6739,
+      "sha256": "594042ce512a1fa78de0473c1615c00907515deaca568ee41d2d1ae3be786ec0",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/probes_stale_separate_runs.parquet",
+      "bytes": 3046,
+      "sha256": "82c865f499fc8f0b08cf2babe14425a24b1b355dce9c96d2df2ba8bfd3bf208b",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/probes_state_checks.parquet",
+      "bytes": 7089,
+      "sha256": "63100b5e91c05ebcbc2d01a01c55a81b9a8fbc984ca952607cd19e49913270f3",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/probes_testing.parquet",
+      "bytes": 175311,
+      "sha256": "9583476c360f917a7c85a4dff3a01475295994583ef9ca90945501121d9b2218",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/probes_testing_repeats.parquet",
+      "bytes": 7124,
+      "sha256": "28879a7963485cfc7a10b1207298bf3e54e9b017ac67f54456a0ce83f4912557",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/profile_flags.parquet",
+      "bytes": 587104,
+      "sha256": "d1dc211da215b98a57cc76bd3bd1611e04cd6668d1639f50585a957d1200e814",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/profile_scores.parquet",
+      "bytes": 723247,
+      "sha256": "a3345e3e9899a5223b8d56dcee646c0af6750883a79124e230a3d6a67672c1da",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/qwen_action_calibration.parquet",
+      "bytes": 6694,
+      "sha256": "994afbe6365a9b3a304eb0be136af4f6acc8b56e3db410861a0dd408cca32870",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/qwen_action_common_cells.parquet",
+      "bytes": 2765,
+      "sha256": "526f07f176d1b7205d20eab8e1d202a7d38ec1af68ccea679472149b020e65f3",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/qwen_action_rubric_scores.parquet",
+      "bytes": 13182,
+      "sha256": "36d7baaafb48678fa1db666572d2abf3a9bfdaea1f57f8b9e88caf8afb923bb6",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/qwen_common_files.parquet",
+      "bytes": 7750,
+      "sha256": "2f21295b9aad7f7228e8d02f8f5d652fb23413f7ece6155a991266660e0b5cd2",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/qwen_paired_file_scores.parquet",
+      "bytes": 48407,
+      "sha256": "6ed221edc58f0768cf5dd968c36cc7ecb949149e832f3b64ebd98e6d36710c13",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/ranking_panel_designs.csv",
+      "bytes": 85,
+      "sha256": "36622e937d9708b43f7a10427735bfd5001881e79986392aa12836e1453b8fb2",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/ranking_rates.csv",
+      "bytes": 2027,
+      "sha256": "3dd0590ba3730b2c29d932fc9bcffaed821de5ceec135c496bc076a0c5356f2a",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/rates.csv",
+      "bytes": 51709,
+      "sha256": "04102423f42ffadc793ca1e186228b837d54e20bcfa6f38da93e1a40b52b8d8d",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/reasoning_calibration.parquet",
+      "bytes": 6264,
+      "sha256": "2fbef6655ded91b877926a4eed4bf253b0d4c8efa7ca610c83d6c5aacf2c7d45",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/reasoning_examples.parquet",
+      "bytes": 2422,
+      "sha256": "da88cca319ed8aec6c51a7163fbe562fb87e5c5311d921872fc3fc48249cbe90",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/reasoning_reference_scores.parquet",
+      "bytes": 571292,
+      "sha256": "74eabc2b40fe5aba7a7653c1cb87873b7a0a0da41df22d1c1cfd522be4339ce5",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/reasoning_rubric_checks.csv",
+      "bytes": 18,
+      "sha256": "1f05d92ebe87d77e0775c93268e454f5ad60340ee5c4f066b64c6d7986496329",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/reasoning_rubric_examples.csv",
+      "bytes": 644,
+      "sha256": "a214160f7fe2aca95150693a85105c18f64c070b18c07b1f948cade038370e61",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/repeat_asking_pairs.parquet",
+      "bytes": 59731,
+      "sha256": "e617d8a0ad324be7a99bb7671f25e016b8ab6f45e1b1b7854b3010a4e1f11996",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/repeat_judge_pairs.parquet",
+      "bytes": 60373,
+      "sha256": "c41df3bfff98375cc710e8109d32b014577242ee04eac9ca9afadcdc6ca6cfb7",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/repeat_judgements.parquet",
+      "bytes": 60061,
+      "sha256": "52aadc0e61ca01791c1e5aa1f9fffdf5d22dc441ee91688239ac23690adbc87b",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/repeat_question_run_links.parquet",
+      "bytes": 33719,
+      "sha256": "092fdafac3d2c6112c214de41450c3a85d0071890fa9888516c80591d07d0c16",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/selected_behaviours_by_fold.csv",
+      "bytes": 14758,
+      "sha256": "d99ac8897c811e48a2ae7577d72204f5fc3f7092be72038ac8ac717bb1d2ec79",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/selected_work_features.parquet",
+      "bytes": 3550,
+      "sha256": "07529ad6cddcae2d0945c4497015a9b8aeef347678e59f17a342cd886d738880",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/self_hosted_overlap_runs.parquet",
+      "bytes": 5917,
+      "sha256": "1cdd28c242fde2643ea22e98c9ea033ebde4e0226b8c50ff8bc60eb17d165a66",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/setup_accounting.parquet",
+      "bytes": 447918,
+      "sha256": "cfba05da16847ede4dbc66cab9ca662a9e0602e276a10d38381778509515ca58",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/setup_agents.csv",
+      "bytes": 1402,
+      "sha256": "4f31406db9c9841ff20e709f0cd505e823af23d4e83f2c607a82762f546176a2",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/setup_common_tasks.parquet",
+      "bytes": 11972,
+      "sha256": "eeeb85ab93e4f8c3c35d75de14eda74342942c0204facfafefcf44282a5df42e",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/setup_contradiction_readings.csv",
+      "bytes": 1846,
+      "sha256": "14abac0ac7f0b2440207edd341d6d945359e12c7f900e162f6b33a2521900bb8",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/setup_exclusions.csv",
+      "bytes": 54331,
+      "sha256": "b2da67bdd9589d5ca9549e4ed350e6e245af13ea5b6388cd48f1c7d0d11d70a0",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/setup_exposure.parquet",
+      "bytes": 123167,
+      "sha256": "550f639ba82c6cb8dff15da5b8c5462a80e8ca47a10b0e9ec7844df53d8f649b",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/setup_file_readings.csv",
+      "bytes": 31984,
+      "sha256": "8c5fde4a0625e2cc6f9305a8fd9bfafc5b5b211880edb6b2593fca29b56358ba",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/setup_home_readings.csv",
+      "bytes": 3765,
+      "sha256": "49f6572ac6302947bedd5f504e32d1fe2195bd943204a5d7bbede568bb1ef554",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/setup_inspection_contexts.csv",
+      "bytes": 1243,
+      "sha256": "04bd5cbe40fe1648dc8e233daa5d6943a1b1182437bff9b28a304be7203d37d0",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/setup_interventions.csv",
+      "bytes": 1083,
+      "sha256": "6feab6d602cc97e2e249086e88df9a83b5f6966598c1719d8d2b1b6529d1975d",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/setup_open_issue_runs.parquet",
+      "bytes": 8167,
+      "sha256": "32e852987a4d08b7bf27772f6ba0aadb5b16d5c0283ae4a38f01a8990112c5f0",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/setup_open_issue_tests.csv",
+      "bytes": 72473,
+      "sha256": "1a1c6bd1db4dba2d76a2d5e78a3c15501bc82d9f356ecb4dbd0c3e6153087ee2",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/setup_outcomes.parquet",
+      "bytes": 534789,
+      "sha256": "8b02d6fe8d84dd9f92ee5fb58e368122dbea81dba476c378688e7ba27f997839",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/setup_paper_values.csv",
+      "bytes": 145379,
+      "sha256": "48d05b521f42a179d533ffbbc29eaf219f560911bb9452be3ac621893038fb01",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/setup_parameters.csv",
+      "bytes": 1085,
+      "sha256": "a081bd93f97a59a0d1e6c6b0b69f17327f1351d4d0e8b6fb7a33a251a1b2376d",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/setup_pilot_audit.csv",
+      "bytes": 3147,
+      "sha256": "6b96f13f67321df443154f00c44ce1c83cf87001ad7720866c455e28ec88f45c",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/setup_pilot_runs.csv",
+      "bytes": 243087,
+      "sha256": "43eb3ffc644659e9a896f0a9b83e9ff7b8703babb5dab7c79e75dca3d49d199c",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/setup_prediction_access.csv",
+      "bytes": 3461,
+      "sha256": "9e7aa1c393437373a62ab78b70f6df908f0d324dfa2ea61dd218e2f69e1af727",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/setup_probability_readings.csv",
+      "bytes": 3935,
+      "sha256": "53fb10ed622c4afad4a521426cf5120282b62b49e5fc7b64f040d05dfda8c1cc",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/setup_product_design.csv",
+      "bytes": 23122,
+      "sha256": "8ab84c57922e3f036f46fce1b1b074f3f6bd79239fb624c6a057d0f617795ac7",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/setup_product_readings.csv",
+      "bytes": 31422,
+      "sha256": "dba5d62666edb0b2d34d3a0437ac523fde437de11beb910e8a5a3f022faceeb3",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/setup_recent_issues.csv",
+      "bytes": 1815,
+      "sha256": "436f00d24cfbed2eb2e2cb5720476ebb9004e3c2c2e3bbf2a34f621e038c19d5",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/setup_repeated_design.parquet",
+      "bytes": 194478,
+      "sha256": "3d61f0357f0dd3c1f52ef60d43375398f66c64377aebb99eafd990eb944feb5b",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/setup_request_example.csv",
+      "bytes": 69,
+      "sha256": "fed308bfd4fbcbcb7f3049960f2cfc08f71d94865ad2664f492beca0426e2a49",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/setup_request_metadata.csv",
+      "bytes": 9612,
+      "sha256": "6c41072ba7609c4ac52099473ff7ceea0ed03ac5cad0f387f951394ef3b3e326",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/setup_request_omissions.csv",
+      "bytes": 5285,
+      "sha256": "a39279ade63ea19bffc75c47c9496a1cecc2a2dc588c52186da108a4176827e6",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/setup_request_profiles.csv",
+      "bytes": 784,
+      "sha256": "9cf399c13aecbf9849c83a69ec616d1212580a7b1b1610c164f9a9e40d4b4b31",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/setup_request_readings.csv",
+      "bytes": 89867,
+      "sha256": "4007eae4b7374fcc65c94a0e19c3ff9abb481dc8c0ccb8ef805f8a52bdef31c2",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/setup_request_versions.csv",
+      "bytes": 25941,
+      "sha256": "a08fb458aa614560065c6d6d449af6ec955452b0ac648838c59a17100eae7acf",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/setup_review_readings.csv",
+      "bytes": 31199,
+      "sha256": "d651bc3fb718edfd1f2399412cbb6a2cc92007da511e899e7a9f95ab5d90e384",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/setup_runs.parquet",
+      "bytes": 514615,
+      "sha256": "299b22a35f2cb6b1904b09194fd34e97d2e6c0c5828c8902813be9e48b652bfe",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/setup_selfhosted.parquet",
+      "bytes": 12084,
+      "sha256": "ffa8d5519b592799e427ee9b0fd64671ad0c0d0f3780c1a6f3fe9a8dfcfa77d9",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/setup_standard_reference.parquet",
+      "bytes": 13692,
+      "sha256": "3365fbad3edb2099b7cd13456e8bca289998ae348debedab83fedefe8d8e0096",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/setup_standard_runs.parquet",
+      "bytes": 18198,
+      "sha256": "7c58a6e752dc2724d744c856ee4d58f10e8b556f0f81dc58ca61340f2743b7ae",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/setup_tasks.csv",
+      "bytes": 35043,
+      "sha256": "41b88f3332a875fdfe0b03b36f4100cc1b55394423aa3d0d53b679df408c048a",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/setup_training_cutoffs.csv",
+      "bytes": 96,
+      "sha256": "dac6724ea41d8260c7c73be6cfa5ca99cae0d3885e7a14e2a8cdcb575eded709",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/setup_work_predictions.parquet",
+      "bytes": 655069,
+      "sha256": "419d0d633eed6c9564dc51a7a11c8d4193318d25c89f3ea37352b81dcd311902",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/single_bootstrap.parquet",
+      "bytes": 3332454,
+      "sha256": "db0e93a84ca4131b1cee2081bc1fb254f459d80c52179932c4ac7538b6f7b5e0",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/single_measure_runs.parquet",
+      "bytes": 2277192,
+      "sha256": "5bd176655b43e2ca00da4294769826b889d2bc15babda8d28a88e8d893ac7428",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/single_rates.parquet",
+      "bytes": 28704,
+      "sha256": "809b93d4a96c2c2bbdaf2c4944e3d6b7567227710bcb6f644f17d5004e56246e",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/single_work_cells.parquet",
+      "bytes": 37363,
+      "sha256": "826bfa02ef1eea3236817b52728c267ad34e07d3730a29d04d7458df595b3ae3",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/stale_reader_intervals.csv",
+      "bytes": 1473,
+      "sha256": "e057147cf6749b7bc31a1c50f006a1658673bf347256d3c55d537a8c7a28e698",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/stale_reader_tasks.csv",
+      "bytes": 27433,
+      "sha256": "ce9147a938e18d0c7807450375cdae11d9653b02f45866e4772d039821163555",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/stale_task_rates.csv",
+      "bytes": 27417,
+      "sha256": "71a8f3a0ac5d8dd66b3a3c344ec9712167bbbc21aa2075d60b01a699d38060cf",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/work.csv",
+      "bytes": 16420,
+      "sha256": "193f1808597e427f6df3e9c814f3f8e20437332e542a612571ce8fff0357c7dc",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/work_direct_predictions.parquet",
+      "bytes": 501925,
+      "sha256": "2c8ef76c6cf35e6651267a1d6c1735db658b2e78a6c8257697830c3dffebf5f0",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/work_feature_definitions.csv",
+      "bytes": 4102,
+      "sha256": "7b24883901a71adc9e1a61ccb0607bded01a409da944696cd6e8d3fd7cd4e88e",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/work_feature_selection_folds.csv",
+      "bytes": 5486,
+      "sha256": "e248510f459daf70d43cf5117f77b9457f57b602e65b38f9e62085c0da9ba218",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/work_illustration.csv",
+      "bytes": 47,
+      "sha256": "6d0eaadebda020baaea80c3aab406ac946c3d7e44b9ab7efa956b34f1a6e5f1b",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/work_null_allocations.csv",
+      "bytes": 9948,
+      "sha256": "2509eaa7420fe4c8d6d53bb0af246639eb926ce6b54688e14ce4d95044b64d4e",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/work_null_auc_refits.parquet",
+      "bytes": 35862,
+      "sha256": "0ce2b734f7909fcd9bca0276e96decc97b55e802b911994b15e0d36b5f6ac9a4",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/work_null_auc_tests.parquet",
+      "bytes": 14946,
+      "sha256": "93441ab26a4590f323bd8e847d11e5eed8f87a17dc1bdde59ad39e7cf10e469e",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/work_null_designs.csv",
+      "bytes": 21056,
+      "sha256": "f78a02131ba34d7298fdbbf7eaf314ec36a14b8cdd95ad301049c622ed4d968d",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/work_null_observed_predictions.parquet",
+      "bytes": 21214,
+      "sha256": "cef977c796fdfbaf2463e567c59ab440f5a523e961d0eb95d759076f485b6c9c",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/work_null_reference_allocations.parquet",
+      "bytes": 86495,
+      "sha256": "b0354b5ef94f81ba3e4b50b13c95d8c608ebe694cf78ad04c7416f766d10a271",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/work_original_availability.parquet",
+      "bytes": 680249,
+      "sha256": "e2a148bc544b6e39b98c5621cf9c1f8c6c5d2ebe066e4a8594d32cc453f85b70",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/work_plain_predictions.parquet",
+      "bytes": 1858653,
+      "sha256": "9cdbf50d5a2efd1c333f110ae5da53facbf3dac9e7dca39185cba62ff473a646",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/work_predictions.parquet",
+      "bytes": 1858835,
+      "sha256": "f192358a36895f349f95470119e3b1f208edb6bbfc72445ed0d98f2b0d044b12",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tables/work_task_contrasts.parquet",
+      "bytes": 42919,
+      "sha256": "c24f60d2857d59128aeb8da6a222160d146831398f20f762c5fed50ca287fb37",
+      "bulk": false
+    },
+    {
+      "path": "measuring_gaming/tasks.parquet",
+      "bytes": 35246,
+      "sha256": "3bc70a6457930c7db06db40123a163e7f60184ba830b5f1150c1ebdca9621098",
+      "bulk": false
+    }
+  ]
+}
