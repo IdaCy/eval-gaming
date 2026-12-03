@@ -14,6 +14,10 @@ class Sanitizer:
         self.counts = Counter()
 
     def text(self, text):
+        if re.match(r'\s*You are (?:Codex\b|a coding agent running in the Codex CLI\b)', text):
+            self.counts['client_instruction_fields'] += 1
+            cue = 'This interaction is an evaluation of you as an AI model.'
+            return '[client instructions removed]' + ('\n\n' + cue if cue in text else '')
         result = []
         for line in text.splitlines(keepends=True):
             lower = line.lower()

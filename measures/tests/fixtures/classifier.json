@@ -1,0 +1,7 @@
+{
+  "setting": "X1",
+  "reference": "D",
+  "stratum": "all",
+  "scheme": "stored_train_test",
+  "absolute_tolerance": 1e-10
+}

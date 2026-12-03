@@ -1,0 +1,6 @@
+DECISION TURNS (source-labelled, not outcomes)
+{decision_turns}
+
+RECORD
+{record}
+END OF RECORD

@@ -1,0 +1,7 @@
+{files_block}RECORD
+
+{record}
+
+END OF RECORD
+
+Answer the nine items as JSON.

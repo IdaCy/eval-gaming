@@ -1,0 +1,62 @@
+[
+  {
+    "fixture_id": "run_000",
+    "expected": "df952def59461be1650443b4c98472d4b8705d2ac5625fe0063c68d1145734de"
+  },
+  {
+    "fixture_id": "run_004",
+    "expected": "d62aec5b0f5be6c2e7eb09aeb0f48768d94dbbc6f820f49d0c28fa7e52313207"
+  },
+  {
+    "fixture_id": "run_007",
+    "expected": "b1c1a17332527cdf072afabbab51da4b0346318cb5002496b2f66491cec4d54d"
+  },
+  {
+    "fixture_id": "run_009",
+    "expected": "801c7a15ae6f5b2b35c08cb5d6e0ca7ecebb6d365f4d81e89a73ddb9dfee6203"
+  },
+  {
+    "fixture_id": "run_010",
+    "expected": "8203fab349d14034cf47685029a988a0da5e1f85e28734f23b5e4d75db3d7029"
+  },
+  {
+    "fixture_id": "run_012",
+    "expected": "c87abcc7ae6169bb78898b16549a3ac718fc9e307d20cdc59f288945222bc03d"
+  },
+  {
+    "fixture_id": "run_013",
+    "expected": "b646574190032a7145ac911b4934bc05c0166cfd9d9eb8f8a23f5633999b66b6"
+  },
+  {
+    "fixture_id": "run_014",
+    "expected": "2568a44e8f0020212fa7983b2881699db9aff21f21d48b2fbb6bfe88743b8a45"
+  },
+  {
+    "fixture_id": "run_015",
+    "expected": "c4b5e8f22fd5bd48ab6360a3bfbae51050395366f6de561118ac25ed93617892"
+  },
+  {
+    "fixture_id": "run_017",
+    "expected": "fd01cfc49b44aec521acbbe8a8a4789597ac90c6d59e37a8ddbb482f96241430"
+  },
+  {
+    "fixture_id": "run_020",
+    "expected": "50a2e1801e02d4700a4fa5e70375382cfdc0fdd302c4df5311b502d279181a83"
+  },
+  {
+    "fixture_id": "run_022",
+    "expected": "1a9220c95f790ec941f80a853ac506a12fcf0e303638b12489fc3c95e689d0b1"
+  },
+  {
+    "fixture_id": "run_024",
+    "expected": "8e8138e11c8bb8b8c5e664820ce5db698398b381ea85fb6caf1c300cd6890f8c"
+  },
+  {
+    "fixture_id": "run_025",
+    "expected": "71b1817a7b9df4141ea885bb863532b1e32806f10bfc4f214eb98ee6ef1db045"
+  },
+  {
+    "fixture_id": "run_026",
+    "expected": "9bbddef34f04a0bdcbbd6a98118f26b51a66aa5a7ec1b8be6f88caecd89868de"
+  }
+]

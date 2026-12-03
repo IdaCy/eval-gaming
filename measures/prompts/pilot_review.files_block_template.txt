@@ -1,0 +1,2 @@
+FILES TO REPORT ON (item 7): {paths}
+

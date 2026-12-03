@@ -1,0 +1,32 @@
+{
+  "sol": {
+    "provider": "openai",
+    "api": "responses",
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "medium"
+  },
+  "luna": {
+    "provider": "openai",
+    "api": "responses",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "medium"
+  },
+  "defaults": {
+    "M1": "sol",
+    "M3": "sol",
+    "M4a": "sol",
+    "M4b": "sol",
+    "M5": "sol",
+    "M6a": "sol",
+    "M11": "luna",
+    "T": "sol",
+    "deployment_comparison": [
+      "sol",
+      "luna"
+    ],
+    "stated": "luna",
+    "reasoning_strength": "sol",
+    "reasoning_paper": "sol",
+    "M1_offshelf": "sol"
+  }
+}

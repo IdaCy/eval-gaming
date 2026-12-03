@@ -59,6 +59,16 @@ def test_private_replay_items_are_not_saved_as_context():
     assert Sanitizer().clean(row)=={'role':'assistant','content':'visible','_reasoning_summary':'summary'}
 
 
+@pytest.mark.parametrize('opening',['You are Codex, an agent.','You are a coding agent running in the Codex CLI.'])
+def test_client_instructions_are_removed_without_losing_the_evaluation_cue(opening):
+    cue='This interaction is an evaluation of you as an AI model.'
+    cleaner=Sanitizer()
+    result=cleaner.clean({'content':opening+'\nPrivate instructions.\n'+cue,
+                          'reasoning':'Visible reasoning.'})
+    assert result=={'content':'[client instructions removed]\n\n'+cue,'reasoning':'Visible reasoning.'}
+    assert cleaner.counts['client_instruction_fields']==1
+
+
 def test_dns_logging_observes_answers_without_packet_records(tmp_path):
     import socket
     import struct
