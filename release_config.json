@@ -42,15 +42,15 @@
     }
   },
   "asset_manifests": {
-    "hf_benchmark": {
-      "path": "FILES.json",
-      "sha256": "cf89a6d0801c86d41e0390a8b4e393dbc7d2470564ce531dd7af036fa77ad691",
-      "bytes": 1598777
-    },
     "hf_grading": {
       "path": "FILES.json",
-      "sha256": "c196a8cf897c66288753643a2201d0c05478c4d13e35f1363afd4c5574d1078b",
-      "bytes": 1270268
+      "bytes": 1270268,
+      "sha256": "e7b894196f426ef1c917e1a1c49ad1fb8b1ac58cd18ba09845ea8a759a31b6f9"
+    },
+    "hf_benchmark": {
+      "path": "FILES.json",
+      "bytes": 1599919,
+      "sha256": "f7c595229ecf4a5354e0e010eaf8e186aa829f97ec90f5109758651de4160965"
     }
   }
 }
