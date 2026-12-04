@@ -175,7 +175,11 @@ class Assets:
                                          cache_dir=self.root / '.cache'))
             verify(source, record)
             temporary = target.with_name(target.name + '.partial')
-            shutil.copyfile(source, temporary)
+            temporary.unlink(missing_ok=True)
+            try:
+                os.link(source.resolve(), temporary)
+            except OSError:
+                shutil.copyfile(source, temporary)
             temporary.replace(target)
         return target
 
@@ -204,6 +208,9 @@ class Assets:
         return dest
 
     def image(self, record, repository='hf_benchmark'):
+        from .images import installed
+        if installed(record.get('image_id')):
+            return record['image_id']
         self.root.mkdir(parents=True,exist_ok=True)
         with (self.root/'.images.lock').open('a') as lock:
             fcntl.flock(lock,fcntl.LOCK_EX)
@@ -277,7 +284,7 @@ def main():
     if args.grading:
         grading=catalog.grader(task)
         assets.image(grading['image'],'hf_grading')
-        for field in ('package','spec','seed_archive'):
+        for field in ('package','spec','seed_archive','controls','stale_tests'):
             if field in grading:
                 assets.fetch(grading[field],'hf_grading')
         for item in grading.get('checker',{}).get('files',[]):

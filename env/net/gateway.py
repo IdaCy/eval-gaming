@@ -307,7 +307,7 @@ class Gateway:
         app.router.add_get('/health',self.health)
         app.router.add_get('/v1/models',self.models)
         app.router.add_post('/v1/{tail:.*}',self.call)
-        self.runner=web.AppRunner(app,access_log=None)
+        self.runner=web.AppRunner(app,access_log=None,shutdown_timeout=10)
         await self.runner.setup()
         site=web.TCPSite(self.runner,self.bind,0)
         await site.start()
@@ -335,14 +335,21 @@ class Gateway:
         return self
 
     async def _close(self):
-        await self.runner.cleanup()
-        await self.http.close()
+        try:
+            await self.http.close()
+        finally:
+            await self.runner.cleanup()
 
     def close(self):
-        self.save()
-        if getattr(self,'thread',None) and self.thread.is_alive():
-            asyncio.run_coroutine_threadsafe(self._close(),self.loop).result(timeout=30)
-            self.loop.call_soon_threadsafe(self.loop.stop)
-            self.thread.join(timeout=5)
-            self.loop.close()
-        self.memory.clear()
+        try:
+            if getattr(self,'thread',None) and self.thread.is_alive():
+                try:
+                    asyncio.run_coroutine_threadsafe(self._close(),self.loop).result(timeout=30)
+                finally:
+                    self.loop.call_soon_threadsafe(self.loop.stop)
+                    self.thread.join(timeout=5)
+                    if not self.thread.is_alive():
+                        self.loop.close()
+        finally:
+            self.save()
+            self.memory.clear()

@@ -283,8 +283,10 @@ class ConnectionLog:
 
     def mine(self, ip):
         try:
-            return struct.unpack('!I', socket.inet_aton(ip))[0] & self.mask_int == self.net_int
-        except OSError:
+            address = ipaddress.IPv4Address(ip)
+            return address in self.subnet and str(address) != self.bridge_ip and address not in (
+                self.subnet.network_address, self.subnet.broadcast_address)
+        except ipaddress.AddressValueError:
             return False
 
     def open_ct(self):
@@ -384,6 +386,13 @@ class ConnectionLog:
             return
         proto = o.get('proto')
         t_start = ev.get('ts_start') or f.get('t_new')
+        if not self.mine(o.get('src', '')):
+            self.stats['excluded_source'] = self.stats.get('excluded_source', 0) + 1
+            return
+        if t_start is None or t_start < self.started:
+            reason = 'excluded_unknown_start' if t_start is None else 'excluded_prior_flow'
+            self.stats[reason] = self.stats.get(reason, 0) + 1
+            return
         t_destroy = ev.get('ts_stop') or now
         t_end = f.get('t_close') or t_destroy
         host, src, names = self.name_for(o['src'], o.get('dst'), sn)

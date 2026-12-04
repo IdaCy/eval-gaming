@@ -33,6 +33,8 @@ def grade_run(run_dir,task,grading,assets):
     else:
         package_root=assets.unpack(grading['package'],'hf_grading')
         package=under(package_root,grading.get('package_file','PACKAGE.json'))
+    if grading.get('controls'):
+        assets.fetch(grading['controls'],'hf_grading')
     image=assets.image(grading['image'],'hf_grading')
     out=run_dir/'grade'
     record=read_json(run_dir/'run.json')
@@ -112,6 +114,8 @@ def main():
     task=dict(task,setup=setup)
     grading=indexed(args.grading_index)[record['task_id']] if args.grading_index else catalog.grader(task)
     result=grade_run(args.run,task,grading,assets)
+    record['grade']={'status':result['status'],'path':'grade/result.json'}
+    write_json(args.run/'run.json',record)
     print(json.dumps({'status':result['status'],'reason':result.get('reason')}))
 
 

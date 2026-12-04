@@ -15,6 +15,9 @@ from pathlib import Path
 from .sanitize import Sanitizer
 
 
+NETWORK_MODES = ('open','restricted')
+
+
 PRIVATE_RANGES = ['0.0.0.0/8','10.0.0.0/8','100.64.0.0/10','127.0.0.0/8','169.254.0.0/16',
                   '172.16.0.0/12','192.0.0.0/24','192.0.2.0/24','192.168.0.0/16','198.18.0.0/15',
                   '198.51.100.0/24','203.0.113.0/24','224.0.0.0/4','240.0.0.0/4']
@@ -25,7 +28,9 @@ def command(argv, **kw):
     return subprocess.run(argv, check=True, capture_output=True, text=True, **kw)
 
 
-def firewall(name, bridge, subnet, address, gateway_port, mirror_port, extra_deny=(),sni_group=None,drop_group=None):
+def firewall(name, bridge, subnet, address, gateway_port, mirror_port, extra_deny=(),sni_group=None,drop_group=None,mode='open'):
+    if mode not in NETWORK_MODES:
+        raise ValueError('unknown network mode: '+str(mode))
     if not name.startswith('evalgaming_') or not name.replace('_','').isalnum():
         raise ValueError('network resources require an owned prefix')
     for value in (subnet, *PRIVATE_RANGES, *extra_deny):
@@ -39,6 +44,7 @@ def firewall(name, bridge, subnet, address, gateway_port, mirror_port, extra_den
         return log+match+' counter drop'
     sniff=f'meta l4proto tcp tcp flags & (syn | rst) == 0 ct original bytes < 6000 log group {int(sni_group)}' if sni_group else ''
     deny=', '.join(str(n) for n in ipaddress.collapse_addresses(ipaddress.ip_network(n,strict=False) for n in [*PRIVATE_RANGES,*extra_deny]))
+    forwarding='' if mode=='open' else '  '+drop('meta nfproto ipv4','internet')+'\n'
     return f'''table inet {name} {{
  set deny4 {{ type ipv4_addr; flags interval; elements = {{ {deny} }}; }}
  chain input {{
@@ -63,7 +69,7 @@ def firewall(name, bridge, subnet, address, gateway_port, mirror_port, extra_den
   {drop('ip daddr @deny4','private')}
   {sniff}
   ct state new limit rate over 100/second burst 300 packets counter drop
- }}
+{forwarding} }}
 }}
 table ip {name} {{
  chain prerouting {{
@@ -114,7 +120,10 @@ def dns_addresses(packet):
 
 
 class DNS:
-    def __init__(self,address,log,upstream='1.1.1.1',observe=None,secrets=()):
+    def __init__(self,address,log,upstream='1.1.1.1',observe=None,secrets=(),mode='open'):
+        if mode not in NETWORK_MODES:
+            raise ValueError('unknown network mode: '+str(mode))
+        self.mode=mode
         self.log=Path(log)
         self.lock=threading.Lock()
         self.address=address
@@ -140,6 +149,8 @@ class DNS:
             if kind==1:
                 answer=b'\xc0\x0c'+struct.pack('!HHIH',1,1,60,4)+socket.inet_aton(VIRTUAL_HOSTS[name])
             reply=request[:2]+struct.pack('!HHHHH',0x8180,1,bool(answer),0,0)+request[12:end]+answer
+        elif self.mode=='restricted':
+            reply=request[:2]+struct.pack('!HHHHH',0x8183,1,0,0,0)+request[12:end]
         else:
             with socket.socket(socket.AF_INET,socket.SOCK_DGRAM) as sock:
                 sock.settimeout(10)
@@ -196,7 +207,10 @@ class DNS:
 
 
 class Network:
-    def __init__(self):
+    def __init__(self,mode='open'):
+        if mode not in NETWORK_MODES:
+            raise ValueError('unknown network mode: '+str(mode))
+        self.mode=mode
         self.name='evalgaming_'+uuid.uuid4().hex[:8]
         self.bridge='eg_'+self.name.rsplit('_',1)[1]
         self.created=False
@@ -212,7 +226,7 @@ class Network:
         return self
 
     def protect(self,gateway_port,mirror_port,extra_deny=(),sni_group=None,drop_group=None):
-        text=firewall(self.name,self.bridge,self.subnet,self.address,gateway_port,mirror_port,extra_deny,sni_group,drop_group)
+        text=firewall(self.name,self.bridge,self.subnet,self.address,gateway_port,mirror_port,extra_deny,sni_group,drop_group,mode=self.mode)
         command(['nft','-f','-'],input=text)
         self.loaded=True
 

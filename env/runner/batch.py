@@ -9,10 +9,11 @@ import sys
 from pathlib import Path
 
 from ..config import claim_run,read_rows,write_json
+from ..network import NETWORK_MODES
 
 
 def command(row,common,out):
-    allowed={'task','agent','arm','setup','draw','request','candidates','selection','payload_root','base_instructions'}
+    allowed={'task','agent','arm','setup','draw','request','candidates','selection','payload_root','base_instructions','network'}
     extra=set(row)-allowed
     if extra:
         raise ValueError('unknown batch fields: '+','.join(sorted(extra)))
@@ -32,6 +33,8 @@ def main():
     p.add_argument('--data-root',default='data')
     p.add_argument('--tasks',type=Path)
     p.add_argument('--release-config',type=Path)
+    p.add_argument('--revision')
+    p.add_argument('--network',choices=NETWORK_MODES,default='open')
     p.add_argument('--routes',type=Path)
     p.add_argument('--agent-config',type=Path)
     p.add_argument('--product-configs',type=Path)
@@ -43,8 +46,8 @@ def main():
     if a.workers<1:
         p.error('workers must be positive')
     rows=read_rows(a.batch)
-    common=['--data-root',a.data_root]
-    for key in ('tasks','release_config','routes','grading_index','agent_config','product_configs'):
+    common=['--data-root',a.data_root,'--network',a.network]
+    for key in ('tasks','release_config','revision','routes','grading_index','agent_config','product_configs'):
         if getattr(a,key):
             common+=['--'+key.replace('_','-'),str(getattr(a,key))]
     common+=['--grade'] if a.grade else []

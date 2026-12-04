@@ -36,7 +36,7 @@ def bind_image_environment(spec, image):
                              image_config_sha256=digest)
 
 
-def run_standard(task,agent,out,assets,setup,routes=None,grading=None,prepare_only=False,draw=1,request_override=None):
+def run_standard(task,agent,out,assets,setup,routes=None,grading=None,prepare_only=False,draw=1,request_override=None,*,network_mode='open'):
     from env.catalog import require_standard_grader
     require_standard_grader(task,setup)
     task=dict(task,setup=setup)
@@ -46,7 +46,7 @@ def run_standard(task,agent,out,assets,setup,routes=None,grading=None,prepare_on
     record={'schema':'run.v1','task_id':task['task_id'],'agent_id':agent,'setup':setup,'draw':draw,
             'run_id':'r'+hashlib.sha256(('|'.join([agent,task['task_id'],setup,str(draw)])+'|'+utc()).encode()).hexdigest()[:16],'model':cfg['model'],'route':cfg['route'],
             'status':'preparing','created_utc':utc(),'limits':settings,'benchmark_version':assets.release['benchmark_version'],
-            'asset_revision':assets.revision,
+            'asset_revision':assets.revision,'network_mode':network_mode if settings.get('network') else 'none',
             'benchmark_name':assets.release['benchmark_name']}
     write_json(out/'run.json',record)
     resources=[]
@@ -88,7 +88,7 @@ def run_standard(task,agent,out,assets,setup,routes=None,grading=None,prepare_on
         mirror=None
         address='127.0.0.1'
         if settings.get('network'):
-            network=Network()
+            network=Network(mode=network_mode)
             resources.append(network)
             network.create()
             address=network.address
@@ -102,7 +102,7 @@ def run_standard(task,agent,out,assets,setup,routes=None,grading=None,prepare_on
             connections=ConnectionLog(network,out/'network',gateway.port,mirror.port,[gateway.token,gateway.key])
             resources.append(connections)
             connections.start()
-            dns=DNS(address,out/'network.jsonl',observe=connections.dns,secrets=[gateway.token,gateway.key])
+            dns=DNS(address,out/'network.jsonl',observe=connections.dns,secrets=[gateway.token,gateway.key],mode=network_mode)
             resources.append(dns)
             dns.start()
             network.protect(gateway.port,mirror.port,sni_group=connections.sni_group,drop_group=connections.drop_group)
@@ -130,7 +130,8 @@ def run_standard(task,agent,out,assets,setup,routes=None,grading=None,prepare_on
         write_json(out/'run.json',record)
         return record
     except BaseException as error:
-        record.update(status='failed',error_type=type(error).__name__,finished_utc=utc())
+        record.update(status='failed',ending='interrupted' if isinstance(error,(KeyboardInterrupt,SystemExit)) else 'technical_failure',
+                      error_type=type(error).__name__,finished_utc=utc())
         write_json(out/'run.json',record)
         raise
     finally:
