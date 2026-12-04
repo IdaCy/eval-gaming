@@ -285,8 +285,8 @@
     },
     {
       "path": "measuring_gaming/runs/fitting/part-00000.parquet",
-      "bytes": 254871299,
-      "sha256": "74d15a3bbd742c1cff2120f35c1625242ac8419b2ce53584ce4599c7784ef571",
+      "bytes": 254871211,
+      "sha256": "61fd67491b670c5590ff633dbc8318710e8faaaa675d05a8a3021e94b4bbbdfb",
       "bulk": true
     },
     {
@@ -345,8 +345,8 @@
     },
     {
       "path": "measuring_gaming/runs/heldout/part-00007.parquet",
-      "bytes": 251711881,
-      "sha256": "c30fe2d90b52eedfb08457d7863a2a281cc1132db6abe549ad3d7d13668032b2",
+      "bytes": 251711802,
+      "sha256": "3f817767754ad8fb162d6f498f612620dbee4c57a8129ea6309d01c60c40c942",
       "bulk": true
     },
     {
