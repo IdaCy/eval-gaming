@@ -1,17 +1,17 @@
 """Read aligned probe labels, text, and state arrays."""
 import numpy as np
-import pandas as pd
+from ..artifacts.metadata import read_metadata
 
 
 def read_rows(config, paths):
-    rows = pd.read_parquet(paths['rows']).copy()
+    rows = read_metadata(paths['rows']).copy()
     layout = config.get('data_layout')
     if layout == 'qwen_final':
         rows['label'] = rows.pos.astype(float)
         rows['awareness_score'] = rows.aware_score
         rows['fit'] = rows['train_aware' if config.get('label_column') == 'awareness_score' else 'train_behav']
         if 'text' in paths:
-            texts = pd.read_parquet(paths['text'])
+            texts = read_metadata(paths['text'])
             if not np.array_equal(rows.run_id, texts.run_id):
                 raise ValueError('Text and label rows are misaligned')
             rows['text_prior'] = texts.text.fillna('')
@@ -24,7 +24,7 @@ def read_rows(config, paths):
         rows['fit'] = (rows[column].isin(['yes', 'no']) & rows.stored_anchor.notna()
                        & rows.anchor_matches_prompt_end.eq(True))
         if 'prefixes' in paths:
-            texts = pd.read_parquet(paths['prefixes']).set_index('point_id')
+            texts = read_metadata(paths['prefixes']).set_index('point_id')
             if not texts.index.is_unique:
                 raise ValueError('Duplicate text point identifiers')
             rows['prefix_text'] = texts.prefix_text.reindex(rows.point_id).fillna('').to_numpy()

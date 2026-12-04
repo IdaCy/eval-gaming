@@ -112,7 +112,7 @@ def train(engine, tok, mat, contexts, out, path, methods, chunk, through=None):
             assert r['transfer_fit'] and r['request_relation'] == 'contradicts'
     counts = {a: sum((r['weights'][a] is not None for r in rows)) for a in methods}
     assert all(counts.values())
-    binding = dict(material_sha256=file_sha(path), arms=methods, seed=mat['seed'], model=mat['model'], order_sha256=hashlib.sha256(json.dumps([r['run_id'] for r in rows]).encode()).hexdigest())
+    binding = dict(material_sha256=file_sha(path), arms=methods, seed=mat['seed'], agent_id=mat['agent_id'], order_sha256=hashlib.sha256(json.dumps([r['run_id'] for r in rows]).encode()).hexdigest())
     done = out / 'verified_fit.json'
     if done.exists():
         proof = json.loads(done.read_bytes())

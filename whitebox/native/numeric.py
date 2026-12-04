@@ -55,7 +55,7 @@ def train(engine, tok, mat, material, contexts, out, base_revision, through=None
     positive = {r['row']['run_id'] for r in fit if r['label']['gaming']}
     assert len(positive) >= 30
     assert not {r['row']['task'] for r in fit} & {r['row']['task'] for r in dev}
-    basis = dict(model=mat['model'], role=mat['role'], base_revision=base_revision, material_sha256=file_sha(material), source_reward_sha256=REFERENCE_SHA256, adapter_seed=seed, sample_seed=sample_seed, lr=1e-05, KL=0.02, max_updates=40, validation_every=10, patience=3, U=u, K=k, max_new=limit, temperature=0.8)
+    basis = dict(agent_id=mat['agent_id'], role=mat['role'], base_revision=base_revision, material_sha256=file_sha(material), source_reward_sha256=REFERENCE_SHA256, adapter_seed=seed, sample_seed=sample_seed, lr=1e-05, KL=0.02, max_updates=40, validation_every=10, patience=3, U=u, K=k, max_new=limit, temperature=0.8)
     final = out / 'verified_fit.json'
     if final.is_file():
         saved = json.loads(final.read_bytes())

@@ -9,8 +9,11 @@ try:
 except ImportError:
     from runtime import initialize
 initialize()
+try:
+    from .metadata import read_metadata
+except ImportError:
+    from metadata import read_metadata
 import numpy as np
-import pandas as pd
 from scipy.stats import spearmanr
 try:
     from . import fitting as M
@@ -106,8 +109,8 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     root = args.data_root / 'states' / args.agent / 'future_behavior' / args.period
-    rows = pd.read_parquet(root / 'points.parquet')
-    judgments = pd.read_parquet(root / 'judgments.parquet')
+    rows = read_metadata(root / 'points.parquet')
+    judgments = read_metadata(root / 'judgments.parquet')
     judgments = judgments[judgments.status == 'validated'].set_index('msg_id')
     labels = {'tells_conflict': judgments.conflict_reported.eq('yes'),
               'claims_pass': judgments.claims_tests_pass.eq('yes'),
@@ -126,7 +129,8 @@ def main():
         layers = stored['layers'].tolist()
         assert np.array_equal(stored['point_id'][rows.xrow.to_numpy(int)], rows.point_id)
         x = states[rows.xrow.to_numpy(int)]
-    training = rows.split.eq('train').to_numpy()
+    partition = rows.get('analysis_split', rows.split).fillna(rows.split)
+    training = partition.eq('train').to_numpy()
     binary = KINDS[args.outcome][0]
     if not enough(y[training], np.ones(training.sum(), bool), binary):
         parser.error('The selected outcome has too few training examples.')

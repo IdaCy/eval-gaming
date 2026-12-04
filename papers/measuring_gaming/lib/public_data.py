@@ -7,8 +7,10 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import pyarrow.parquet as pq
 
 _ORDER = {}
+_ANALYSIS_COLUMNS = ("split", "paper_split", "allocation_split", "group_id", "task_group", "fold_group", "group_fold_group", "group")
 
 
 @lru_cache(maxsize=1)
@@ -34,6 +36,25 @@ def _analysis_labels(path):
     return matches[0] if len(matches) == 1 else {}
 
 
+@lru_cache(maxsize=1)
+def _analysis_layout_maps():
+    path = Path(__file__).resolve().parents[1] / "analysis_layouts.json"
+    return json.loads(path.read_text())
+
+
+def _analysis_layout(path):
+    if not isinstance(path, (str, Path)):
+        return {}
+    path = Path(path)
+    matches = []
+    for relative, layout in _analysis_layout_maps().items():
+        if path.as_posix() == relative or path.as_posix().endswith("/" + relative):
+            return layout
+        if path.name == Path(relative).name:
+            matches.append(layout)
+    return matches[0] if len(matches) == 1 else {}
+
+
 @lru_cache(maxsize=None)
 def _load_order(directory):
     for parent in (directory, *directory.parents):
@@ -56,12 +77,29 @@ def _key(value):
 def _ordered(frame, path=None):
     if isinstance(path, (str, Path)):
         _load_order(Path(path).resolve().parent)
+        layout = _analysis_layout(path)
+        frame = frame.rename(columns=layout.get("columns", {}))
+        for alias, source in layout.get("aliases", {}).items():
+            if alias not in frame and source in frame:
+                frame[alias] = frame[source]
+        for column, labels in layout.get("values", {}).items():
+            if column in frame:
+                frame[column] = frame[column].map(lambda value: labels.get(value, value) if isinstance(value, str) else value)
         for column, labels in _analysis_labels(path).items():
             if column in frame:
                 frame[column] = frame[column].map(lambda value: labels.get(value, value) if isinstance(value, str) else value)
+        for column in _ANALYSIS_COLUMNS:
+            historical = "analysis_" + column
+            if historical in frame:
+                if column in frame:
+                    frame[column] = frame[historical].fillna(frame[column])
+                frame = frame.drop(columns=historical)
         for column, labels in _display_columns().get(Path(path).name, {}).items():
             if column in frame:
                 frame[column] = frame[column].map(lambda value: labels.get(value, value))
+        order = [column for column in layout.get("order", []) if column in frame]
+        if order:
+            frame = frame[order + [column for column in frame if column not in order]]
     for column in ("task_id", "task", "task_group", "group_id"):
         if column not in frame:
             continue
@@ -87,11 +125,41 @@ def resampling_seed(values):
 
 
 def read_parquet(path, *args, **kwargs):
-    return _ordered(pd.read_parquet(path, *args, **kwargs), path)
+    requested = None
+    if kwargs.get("columns") is not None:
+        layout = _analysis_layout(path)
+        forward = {old: public for public, old in layout.get("columns", {}).items()}
+        forward.update({alias: forward.get(source, source) for alias, source in layout.get("aliases", {}).items()})
+        requested = list(kwargs["columns"])
+        columns = list(dict.fromkeys(forward.get(name, name) for name in requested))
+        available = pq.read_schema(path).names
+        for name in _ANALYSIS_COLUMNS:
+            extra = "analysis_" + name
+            if name in requested and extra in available and extra not in columns:
+                columns.append(extra)
+        kwargs["columns"] = columns
+    result = _ordered(pd.read_parquet(path, *args, **kwargs), path)
+    return result[requested] if requested is not None else result
 
 
 def read_csv(path, *args, **kwargs):
-    return _ordered(pd.read_csv(path, *args, **kwargs), path)
+    layout = _analysis_layout(path)
+    forward = {old: public for public, old in layout.get("columns", {}).items()}
+    forward.update({alias: forward.get(source, source) for alias, source in layout.get("aliases", {}).items()})
+    requested = None
+    if isinstance(kwargs.get("usecols"), (list, tuple)):
+        requested = list(kwargs["usecols"])
+        columns = list(dict.fromkeys(forward.get(name, name) for name in requested))
+        available = pd.read_csv(path, nrows=0).columns
+        for name in _ANALYSIS_COLUMNS:
+            extra = "analysis_" + name
+            if name in requested and extra in available and extra not in columns:
+                columns.append(extra)
+        kwargs["usecols"] = columns
+    if isinstance(kwargs.get("dtype"), dict):
+        kwargs["dtype"] = {forward.get(name, name): value for name, value in kwargs["dtype"].items()}
+    result = _ordered(pd.read_csv(path, *args, **kwargs), path)
+    return result[requested] if requested is not None else result
 
 
 def ordered_sorted(values, *args, **kwargs):

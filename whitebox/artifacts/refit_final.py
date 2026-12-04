@@ -9,6 +9,10 @@ try:
 except ImportError:
     from runtime import initialize, set_threads
 initialize()
+try:
+    from .metadata import read_metadata
+except ImportError:
+    from metadata import read_metadata
 import numpy as np
 import pandas as pd
 
@@ -51,9 +55,9 @@ def main():
     args = parser.parse_args()
     set_threads(2 if args.agent == 'qwen3.8-27b' else 4)
     root = args.data_root / 'states' / args.agent / 'final_message'
-    rows = pd.read_parquet(root / 'rows.parquet')
+    rows = read_metadata(root / 'rows.parquet')
     if args.agent == 'qwen3.8-27b':
-        labels = pd.read_parquet(root / 'labels.parquet')
+        labels = read_metadata(root / 'labels.parquet')
         assert np.array_equal(rows.run_id, labels.run_id)
         if args.measurement == 'verbalization':
             target = labels.aware_score.ge(0.5).to_numpy(float)

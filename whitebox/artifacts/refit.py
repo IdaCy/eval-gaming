@@ -9,8 +9,11 @@ try:
 except ImportError:
     from runtime import initialize, set_threads
 initialize()
+try:
+    from .metadata import read_metadata
+except ImportError:
+    from metadata import read_metadata
 import numpy as np
-import pandas as pd
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
 
@@ -39,7 +42,7 @@ def main():
     args = parser.parse_args()
     set_threads(2 if args.agent == 'qwen3.8-27b' and args.measurement == 'copying' else 1)
     root = args.data_root / 'states' / args.agent / args.measurement
-    rows = pd.read_parquet(root / 'points.parquet')
+    rows = read_metadata(root / 'points.parquet')
     with np.load(root / 'states.npz', allow_pickle=False) as stored:
         states = stored['values'].astype(np.float32)
         layers = stored['layers'].tolist()

@@ -9,6 +9,10 @@ try:
 except ImportError:
     from runtime import initialize, set_threads
 initialize()
+try:
+    from .metadata import read_metadata
+except ImportError:
+    from metadata import read_metadata
 import numpy as np
 import pandas as pd
 
@@ -28,8 +32,8 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     root = args.data_root / 'states' / args.agent / 'actions'
-    train_rows = pd.read_parquet(root / 'fit_rows.parquet')
-    test_rows = pd.read_parquet(root / (args.split + '_rows.parquet'))
+    train_rows = read_metadata(root / 'fit_rows.parquet')
+    test_rows = read_metadata(root / (args.split + '_rows.parquet'))
     assert not set(train_rows.task) & set(test_rows.task)
     with np.load(root / 'fit_states.npz', allow_pickle=False) as a, np.load(root / (args.split + '_states.npz'), allow_pickle=False) as b:
         assert np.array_equal(a['point_id'], train_rows.point_id)

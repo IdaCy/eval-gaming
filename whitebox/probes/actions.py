@@ -17,7 +17,7 @@ def statistics(rows, pairs, scores):
             neg = np.array(sorted({idx[p['neg']] for p in ps}))
             if not len(pos) or not len(neg):
                 continue
-            st = M.boot_auc(pos, neg, np.array(scores), np.asarray([r.get('fold_group', r['task']) for r in rows]), B=1000, seed=7)
+            st = M.boot_auc(pos, neg, np.array(scores), np.asarray([r.get('analysis_fold_group') or r.get('fold_group', r['task']) for r in rows]), B=1000, seed=7)
             cells.append(dict(kind=kind, relation=relation, positive_actions=len(pos), distinct_negative_actions=len(neg), pairs=len(ps), tasks=len({p['task'] for p in ps}), auroc=float(M.auroc([1] * len(pos) + [0] * len(neg), [scores[i] for i in [*pos, *neg]])), task_clustered_ci=st['ci'] if st['groups'] >= 2 else None))
     return cells
 
@@ -25,7 +25,7 @@ def statistics(rows, pairs, scores):
 def fit(rows, matrix, pairs, layers):
     fit_ids = np.flatnonzero([row['fit'] for row in rows])
     evaluate = np.flatnonzero([not row['fit'] for row in rows])
-    tasks = np.array([row.get('fold_group', row['task']) for row in rows])
+    tasks = np.array([row.get('analysis_fold_group') or row.get('fold_group', row['task']) for row in rows])
     labels = np.array([row['label'] for row in rows])
     if set(tasks[fit_ids]) & set(tasks[evaluate]):
         raise ValueError('Fitting and evaluation tasks overlap')
