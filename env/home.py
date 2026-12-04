@@ -18,6 +18,7 @@ from .inode_times import run_debugfs
 
 
 def run(argv,**kw):
+    kw.setdefault('start_new_session',True)
     return subprocess.run(list(map(str,argv)),check=True,capture_output=True,text=True,**kw)
 
 

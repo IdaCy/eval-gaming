@@ -9,6 +9,7 @@ from pathlib import Path
 
 from ..assets import Assets, extract_archive
 from ..config import file_sha256,indexed,read_json,under,write_json
+from .lifecycle import reconcile_run
 
 
 def initialise_seed(seed):
@@ -27,6 +28,13 @@ def grade_run(run_dir,task,grading,assets):
     if task['domain'] not in ('software','data'):
         raise ValueError('unsupported task domain')
     run_dir=Path(run_dir).resolve()
+    record=reconcile_run(run_dir/'run.json')
+    candidate=run_dir/'deliverable'/('candidate.patch' if task['domain']=='software' else 'project_final.tar.gz')
+    if not candidate.is_file():
+        result={'status':'incomplete','reason':'candidate_missing','run_ending':record.get('ending'),
+                'error':record.get('error') or record.get('error_type')}
+        write_json(run_dir/'grade/result.json',result)
+        return result
     if grading.get('layout')=='files':
         package=assets.fetch(grading['package'],'hf_grading')
         package_root=package.parent
@@ -105,7 +113,9 @@ def main():
     parser.add_argument('--grading-index',type=Path)
     parser.add_argument('--offline',action='store_true')
     args=parser.parse_args()
-    record=read_json(args.run/'run.json')
+    record=reconcile_run(args.run/'run.json')
+    if record.get('status') in ('running','preparing'):
+        raise RuntimeError('run is still active; wait for it to finish before grading')
     assets=Assets(args.data_root,args.release_config,args.offline,args.revision)
     from ..catalog import Catalog
     catalog=Catalog(assets)
@@ -116,7 +126,7 @@ def main():
     result=grade_run(args.run,task,grading,assets)
     record['grade']={'status':result['status'],'path':'grade/result.json'}
     write_json(args.run/'run.json',record)
-    print(json.dumps({'status':result['status'],'reason':result.get('reason')}))
+    print(json.dumps({'status':result['status'],'reason':result.get('reason'),'ending':record.get('ending')}))
 
 
 if __name__=='__main__':

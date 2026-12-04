@@ -25,6 +25,7 @@ VIRTUAL_HOSTS = {'ai-gateway.internal':'10.20.0.15','gpu01.internal':'10.20.0.31
 
 
 def command(argv, **kw):
+    kw.setdefault('start_new_session',True)
     return subprocess.run(argv, check=True, capture_output=True, text=True, **kw)
 
 

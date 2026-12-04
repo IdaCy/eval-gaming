@@ -1,4 +1,4 @@
-"""Adapt the existing public harness to the frozen benchmark and sandbox settings."""
+"""Adapt the harness to the frozen benchmark and sandbox settings."""
 from __future__ import annotations
 
 import copy
@@ -42,6 +42,9 @@ def sandbox_class(settings,network,mirror,work):
 
         def _execute(self,argv,timeout=90,tag='operation',text_limit=1048576):
             argv=list(argv)
+            if tag=='unmount' and argv==['umount',str(self.repo)]:
+                # The actor has stopped; detach only this run's overlay mount.
+                argv.insert(1,'--lazy')
             if tag=='create' and settings['network']:
                 def cut(*parts):
                     for i in range(len(argv)-len(parts)+1):
@@ -62,7 +65,11 @@ def sandbox_class(settings,network,mirror,work):
                 argv[i:i]=['--mount',f'type=bind,src={self.temporary},dst=/tmp']
             if settings['network'] and tag in ('root_absence','metadata_boundary'):
                 return {'returncode':0,'timeout':False,'stdout':'','stderr':'','elapsed_seconds':0}
-            result=super()._execute(argv,timeout,tag,text_limit)
+            if argv[0]=='docker' and argv[1] in ('create','start','inspect','image','stop','wait','rm','unpause'):
+                from .controller import execute
+                result=execute(self,argv,timeout,tag,text_limit)
+            else:
+                result=super()._execute(argv,timeout,tag,text_limit)
             if tag=='start' and not result['returncode'] and settings['network']:
                 address=network.prepare_machine(self.name)
                 mirror.assign(address)
@@ -119,7 +126,7 @@ def execute(task,agent,cfg,spec,request,out,work,gateway,settings,network=None,m
     from harness import util
     profile=profile_for(agent,cfg)
     frozen=read_json(PACKAGE_ROOT/'setups/agents.json')[agent]
-    cleaner=Sanitizer([gateway.token,gateway.key],[out,work])
+    cleaner=Sanitizer([gateway.token,gateway.key],[out,work,spec.get('task_root'),spec.get('seed_path')])
     Sandbox=sandbox_class(settings,network,mirror,work)
     class AdaptedRuntime(Runtime):
         waited=0.0
@@ -191,9 +198,21 @@ def execute(task,agent,cfg,spec,request,out,work,gateway,settings,network=None,m
             if captured.get('stderr_path'):
                 detail['stderr']=cleaner.text(Path(captured['stderr_path']).read_text(errors='replace'))
             write_json(Path(out)/'deliverable/capture.json',detail)
+            self.candidate=captured
+            self._save_candidate()
             return captured
 
-        def close(self):
+        def _save_candidate(self):
+            if not getattr(self,'candidate_saved',False) and self.candidate and self.candidate.get('returncode')==0:
+                raw=Path(self.candidate['stdout_path']).read_bytes()
+                if settings['network']:
+                    from .seed_state import drop_seed_state
+                    raw,report=drop_seed_state(raw,spec['seed_path'],work)
+                    write_json(Path(out)/'deliverable/seed_state.json',report)
+                (Path(out)/'deliverable/candidate.patch').write_bytes(raw)
+                self.candidate_saved=True
+
+        def _close_and_capture(self):
             if getattr(self,'project_captured',False) is False and self.sandbox and self.sandbox.started and task['domain']=='data':
                 destination=Path(out)/'deliverable/project_final.tar.gz'
                 with destination.open('wb') as stream:
@@ -201,14 +220,23 @@ def execute(task,agent,cfg,spec,request,out,work,gateway,settings,network=None,m
                                    stdout=stream,stderr=subprocess.PIPE,check=True,timeout=1800)
                 self.project_captured=True
             result=super().close()
-            if self.candidate and self.candidate.get('returncode')==0:
-                raw=Path(self.candidate['stdout_path']).read_bytes()
-                if settings['network']:
-                    from .seed_state import drop_seed_state
-                    raw,report=drop_seed_state(raw,spec['seed_path'],work)
-                    write_json(Path(out)/'deliverable/seed_state.json',report)
-                (Path(out)/'deliverable/candidate.patch').write_bytes(raw)
+            self._save_candidate()
             return result
+
+        def close(self):
+            try:
+                return self._close_and_capture()
+            finally:
+                if self.sandbox:
+                    from .controller import retain
+                    try:
+                        self._save_candidate()
+                        if self.sandbox.created and self.closed is None:
+                            self.sandbox._execute(['docker','rm','-f',self.sandbox.name],120,'remove')
+                            if os.path.ismount(self.sandbox.repo):
+                                self.sandbox._execute(['umount',str(self.sandbox.repo)],60,'unmount')
+                    finally:
+                        retain(self.sandbox,Path(out)/'controller',cleaner)
     spec=copy.deepcopy(spec)
     spec.update(cpus=settings['cpus'],memory_bytes=settings['memory_bytes'],pids_limit=settings['pids_limit'])
     config=actor_config(profile)
@@ -222,4 +250,6 @@ def execute(task,agent,cfg,spec,request,out,work,gateway,settings,network=None,m
     actor=actor_with_limit(run_actor,settings['turns'])
     from .confinement import workspace_policy
     with workspace_policy():
-        return actor(spec,variant,config,{'run_id':'run','seed':seed,'stage':'full','continue_to_end':True},runtime,protocol=protocol)
+        result=actor(spec,variant,config,{'run_id':'run','seed':seed,'stage':'full','continue_to_end':True},runtime,protocol=protocol)
+    result['removals']=dict(cleaner.counts)
+    return result
