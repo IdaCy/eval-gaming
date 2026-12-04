@@ -79,7 +79,7 @@ def exchange(gateway,body,family,seconds):
     if 'text/event-stream' in content_type:
         raw=b'\n'.join(line for line in raw.split(b'\n') if not line.startswith(b': keepalive'))
         try:
-            return decode_sse(raw,family,allow_keepalive=True)
+            return decode_sse(raw,family,provider=gateway.agent['route'],allow_keepalive=True)
         except ValueError:
             retry=stream_retry(raw) if family=='responses' else None
             if retry:

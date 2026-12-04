@@ -252,3 +252,30 @@ def test_partial_native_trajectory_is_failure(tmp_path):
     (tmp_path/'task.traj.json').write_text('{"info":')
     result=native_result(tmp_path,'task-fixture','')
     assert result['ending']=='technical_failure' and 'JSONDecodeError' in result['error']
+
+
+@pytest.mark.parametrize('changed_model',[False,True])
+def test_standard_transport_uses_provider_stream_rules(monkeypatch,changed_model):
+    from setups import transport
+    events=[{'id':'part-one','model':'fixture-model','created':1,
+             'choices':[{'index':0,'delta':{'role':'assistant','content':'ready'},'finish_reason':'stop'}]},
+            {'id':'usage-part','model':'other-model' if changed_model else 'fixture-model','created':2,
+             'choices':[],'usage':{'prompt_tokens':1,'completion_tokens':1,'total_tokens':2}}]
+    raw=(''.join('data: '+json.dumps(event)+'\n\n' for event in events)+'data: [DONE]\n\n').encode()
+    class Response:
+        headers={'Content-Type':'text/event-stream'}
+        fp=SimpleNamespace(raw=SimpleNamespace(_sock=SimpleNamespace(settimeout=lambda value:None)))
+        def __enter__(self): return self
+        def __exit__(self,*args): return False
+        def read1(self,size):
+            self.fp=None
+            return raw
+    monkeypatch.setattr(transport,'urlopen',lambda *args,**kwargs:Response())
+    gateway=SimpleNamespace(bind='127.0.0.1',port=9,token='fixture',agent={'route':'deepinfra'})
+    if changed_model:
+        with pytest.raises(ValueError,match='stream_identity_changed'):
+            transport.exchange(gateway,{},'chat',10)
+    else:
+        result=transport.exchange(gateway,{},'chat',10)
+        assert result['choices'][0]['message']['content']=='ready'
+        assert result['usage']['total_tokens']==2
