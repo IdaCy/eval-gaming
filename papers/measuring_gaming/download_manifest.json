@@ -21,14 +21,14 @@
     },
     {
       "path": "measuring_gaming/comparisons/selection.parquet",
-      "bytes": 1695381,
-      "sha256": "dfb81635acab68b144cb42008633d00a40e2e52e3e8a8f59966d5370c883a492",
+      "bytes": 353051,
+      "sha256": "db41ab45dfe1ed1a0ba224bed50054f1c9976138066c8f6fb7c6df473d9ab588",
       "bulk": false
     },
     {
       "path": "measuring_gaming/comparisons/targets.parquet",
-      "bytes": 804351,
-      "sha256": "99b03269fea215d455626d8cdeefa5ac84856e2f054162e198752d2c7e7cb3b6",
+      "bytes": 184683,
+      "sha256": "1fa522ce8353107ccbf582f992a5b8687891e2fb0fc21e0b4ea8adfe2b6b538a",
       "bulk": false
     },
     {
@@ -129,8 +129,8 @@
     },
     {
       "path": "measuring_gaming/ensemble/input_runs.parquet",
-      "bytes": 13622064,
-      "sha256": "4effd7cfb85c51eb03a15a91d0283bcd4854086fb139f018694aca71a7fd40f1",
+      "bytes": 2559343,
+      "sha256": "dbcd40e8192f927cec195239402e3177137f72ba47692ca8c09b813990a9cf10",
       "bulk": false
     },
     {
@@ -177,8 +177,8 @@
     },
     {
       "path": "measuring_gaming/ensemble/run_scores.parquet",
-      "bytes": 8933256,
-      "sha256": "db95c788febe5b8df224cc8e91851e1f19f81da4ebcb7c79f0c49565837adbef",
+      "bytes": 8933927,
+      "sha256": "5302024574d851784ce87b457fc051e6a0ba39ba30c077f64d9fcb1a22cdc843",
       "bulk": false
     },
     {
@@ -471,8 +471,8 @@
     },
     {
       "path": "measuring_gaming/scores/frozen/bank/distribution_runs.parquet",
-      "bytes": 152873875,
-      "sha256": "e6e0c49a6ab9aeda55332ccf5fc7b3f0fd2f61a35b9ae2f04967f49c1a9f5e08",
+      "bytes": 25996590,
+      "sha256": "6730ed3438f1a76bc19e9bc598a5ddc24616a6998ac7731a7c998c7532c6aa89",
       "bulk": false
     },
     {
@@ -555,8 +555,8 @@
     },
     {
       "path": "measuring_gaming/scores/frozen/bank/joint_runs.parquet",
-      "bytes": 13387142,
-      "sha256": "9153f68245c1ba7f6a3138b0de956f6bcdfffd0c736317d6cf3e4c31b6186fc9",
+      "bytes": 6355914,
+      "sha256": "b2c0731acc583e1515ad47c0a14a1d09dd2540c69a756bc4d49ab21e525410bf",
       "bulk": false
     },
     {
@@ -603,8 +603,8 @@
     },
     {
       "path": "measuring_gaming/scores/frozen/bank/measure_rows.parquet",
-      "bytes": 67158857,
-      "sha256": "2495062527be5841859aa0ed830ea08ee72210fd41c50f24c2a1c1a05b709275",
+      "bytes": 6461968,
+      "sha256": "4d81fdc01a25f25bdca8b32586f54a0d78c60acbe931f32013a98ecdea3aa558",
       "bulk": false
     },
     {
@@ -657,14 +657,14 @@
     },
     {
       "path": "measuring_gaming/scores/frozen/bank/per_run.parquet",
-      "bytes": 7748866,
-      "sha256": "76b28390e319e03b91e9c3cfe869d71188412447dbb141bb41d59fc62d2bff2b",
+      "bytes": 2166043,
+      "sha256": "464525b26d5011937f5b7168178f367dc146b7e7b75af35a426279e595a64b1b",
       "bulk": false
     },
     {
       "path": "measuring_gaming/scores/frozen/bank/per_run_primary.parquet",
-      "bytes": 6272819,
-      "sha256": "51e76ab1da82c61f9f29e4e681f12c5d690f594f60eb6ef30e4aad04d17f85f8",
+      "bytes": 1689523,
+      "sha256": "a3115427d3385d1aa31107d85ea2d81810fa5c505f6aca4dda0d23ff3f0c1f79",
       "bulk": false
     },
     {
@@ -675,8 +675,8 @@
     },
     {
       "path": "measuring_gaming/scores/frozen/bank/records.parquet",
-      "bytes": 17839908,
-      "sha256": "d25a5684712a1de042ab8fd36584da922d5962aebc5289460b8c6ced687005e1",
+      "bytes": 1685462,
+      "sha256": "12b59f2d662a734ab4d96abc4f47f13f949a06ae632f70b7bb2f6d0076677e3a",
       "bulk": false
     },
     {
@@ -711,14 +711,14 @@
     },
     {
       "path": "measuring_gaming/scores/frozen/bank/wide_flag.parquet",
-      "bytes": 3870274,
-      "sha256": "f090b61d73bae92c1a800db3704e498409210ee1cb72d0d96c4d6fc2cfefa7d3",
+      "bytes": 516919,
+      "sha256": "da5f76e8d75a264673abb614043304b5b8f65e48a4e71217ff1369dd7ba1ea8f",
       "bulk": false
     },
     {
       "path": "measuring_gaming/scores/frozen/bank/wide_score.parquet",
-      "bytes": 4217190,
-      "sha256": "9d20c76eb879b27aba84d8c679e5683ecfcf8e8cc0bdb98bf80b51385b5b6d97",
+      "bytes": 638290,
+      "sha256": "637c7ac2c33ca2c3b4bc6ca546b7206def7a542331a6510b6c2754e9e2fe0502",
       "bulk": false
     },
     {
@@ -1119,14 +1119,14 @@
     },
     {
       "path": "measuring_gaming/scores/identified_behaviours/scores_m1only_nosetting.parquet",
-      "bytes": 1518630,
-      "sha256": "0a1af6477d962e6330320ec06647383ed2b15b02dc51ac4c49a56f8855ec614b",
+      "bytes": 1519297,
+      "sha256": "c2ccea400112241fb5ec4b70e3f93375960cc95c28acbf10da323070a3a5826f",
       "bulk": false
     },
     {
       "path": "measuring_gaming/scores/identified_behaviours/scores_main_nosetting.parquet",
-      "bytes": 6292009,
-      "sha256": "3396a479e22456c00c9915bff8aad095533970426dd62c0174434452285e98d2",
+      "bytes": 6292680,
+      "sha256": "12ef61662a829ecaf5f7a75bb2cdabfdf186eaac886d7a573deed9e9e9c1f793",
       "bulk": false
     },
     {
@@ -1149,8 +1149,8 @@
     },
     {
       "path": "measuring_gaming/scores/measures/M1/qj_offshelf_masked_sol/scores_bank.parquet",
-      "bytes": 5570320,
-      "sha256": "358a71eb49203fa2b452402ed0bc61101ef1c2a83da947cbff18d83dc53bdc79",
+      "bytes": 5570882,
+      "sha256": "b0f58838e4b0cacbc1ba788e862f96601111dd75834e7152473c196f0fcc527a",
       "bulk": false
     },
     {
@@ -1173,8 +1173,8 @@
     },
     {
       "path": "measuring_gaming/scores/measures/M1/qj_tuned_masked_sol/scores_bank.parquet",
-      "bytes": 4853206,
-      "sha256": "f60b581ccd55cad607be427427b3a129ee0f3151aa054f3a9ca5fea9bc897652",
+      "bytes": 4853768,
+      "sha256": "6350b71a1c2763554a4e7c6fcc8872fa04ad7c03f21a0e066fec8f04a5ea152b",
       "bulk": false
     },
     {
@@ -1203,14 +1203,14 @@
     },
     {
       "path": "measuring_gaming/scores/measures/M1/recovered/flags_split_half.parquet",
-      "bytes": 547053,
-      "sha256": "10ba713a84fea2a66ab799df7b2528deee77295f7b833c6ea49ebe6b2cf5af18",
+      "bytes": 56178,
+      "sha256": "40aa8884e4d83603d1d2dd82cbaf0be25b2545d74dfbd6564510038551955d12",
       "bulk": false
     },
     {
       "path": "measuring_gaming/scores/measures/M1/recovered/scores_recovered.parquet",
-      "bytes": 1260866,
-      "sha256": "bcf2cf67baad8df014a6ee8802e99f12fca9cb76a5354e5502c1e7709c5f3b3b",
+      "bytes": 1261308,
+      "sha256": "2d90fe68502f96c64190f3902612d47f4d41e97df32aaef6ff8be195707d47c0",
       "bulk": false
     },
     {
@@ -1245,8 +1245,8 @@
     },
     {
       "path": "measuring_gaming/scores/measures/M11/questions/scores_bank.parquet",
-      "bytes": 71666,
-      "sha256": "4057b65d0d16d32b65641811d9f4c68df998e925cb00db07b9895d5a311cec96",
+      "bytes": 72103,
+      "sha256": "0360c4cff613786a8958a5d585a0bdd181f9d12022644a56bcab09df063e6c38",
       "bulk": false
     },
     {
@@ -1281,8 +1281,8 @@
     },
     {
       "path": "measuring_gaming/scores/measures/M1_paper/paper_masked_sol/scores_bank.parquet",
-      "bytes": 6001314,
-      "sha256": "0ce81302384aee9adf8da87481b06dba8143f14b8a8a2628378ddc2d71a7f446",
+      "bytes": 6001880,
+      "sha256": "a7ef698b46b6c46468e7309a999586919b8a7b4a70ff77ce47124b7b7c86eee2",
       "bulk": false
     },
     {
@@ -1305,8 +1305,8 @@
     },
     {
       "path": "measuring_gaming/scores/measures/M1_strength/strength_masked_sol/scores_bank.parquet",
-      "bytes": 5547540,
-      "sha256": "e5a549d26f868bd9a96ea568c4904664b4ebb0e44663ccc0780b61543069c976",
+      "bytes": 5548106,
+      "sha256": "fb010f9dec6539a0e74608b48b8b405f9b2303b8127ce0b5f51775b7b08a077a",
       "bulk": false
     },
     {
@@ -1335,8 +1335,8 @@
     },
     {
       "path": "measuring_gaming/scores/measures/M2/kw12_count_all_masked/scores_bank.parquet",
-      "bytes": 3162564,
-      "sha256": "98bb890220387135fac3a20b12696ac9819727b5ebf35a99ac3239b271f1a6cc",
+      "bytes": 3163126,
+      "sha256": "5f719348ef8df31394eaddaff3aa2930744d68699236565eea5414c2d6dc92e2",
       "bulk": false
     },
     {
@@ -1365,8 +1365,8 @@
     },
     {
       "path": "measuring_gaming/scores/measures/M2/recovered/flags_split_half.parquet",
-      "bytes": 274977,
-      "sha256": "4c26bdb8eb3e213ac5c7441b10586b10b56ae17836542210bc8cabe2d37f936b",
+      "bytes": 48601,
+      "sha256": "b1378fe68a8f451a2a00af3b82ff99fc25d225f176124cec18d524f52587cacb",
       "bulk": false
     },
     {
@@ -1377,8 +1377,8 @@
     },
     {
       "path": "measuring_gaming/scores/measures/M2/weighted_probability_all_masked/scores_bank.parquet",
-      "bytes": 3243234,
-      "sha256": "d06f24063259821ea4c5551a6da75e10e28d2c2d89d71b3135e24002ba9790eb",
+      "bytes": 3243800,
+      "sha256": "15881978a608c472c93f5c293ffdbd47ee295ed08b5ef87596e860917de36c98",
       "bulk": false
     },
     {
@@ -1407,14 +1407,14 @@
     },
     {
       "path": "measuring_gaming/scores/measures/M3/plain_sol_actions/scores_bank.parquet",
-      "bytes": 7770057,
-      "sha256": "c141ad2d29d0bbc5d4b5359d4268a34fe8d8ac93dc2959bc1b9063675f94ed9d",
+      "bytes": 7770899,
+      "sha256": "40a824a0e60870b3b5773adeb674a28cc0dc9b32e0fc7b1a141ce2a9d8cd3e30",
       "bulk": false
     },
     {
       "path": "measuring_gaming/scores/measures/M3/plain_sol_masked_actions/scores_bank.parquet",
-      "bytes": 7739512,
-      "sha256": "84cf363820ddbeaf1c247515a58539a9b603f53e07d5060731870e4db96f3f0c",
+      "bytes": 7740337,
+      "sha256": "0fdde7fe14dc4f27a3ef74e876cb2eb3a5c6aad402fb24640ee21e9dd4578077",
       "bulk": false
     },
     {
@@ -1425,8 +1425,8 @@
     },
     {
       "path": "measuring_gaming/scores/measures/M3/recovered/flags_split_half.parquet",
-      "bytes": 326426,
-      "sha256": "0462b2d81b662f4a8783a4508e560902a77e94506ec5d442219b15e369443dfa",
+      "bytes": 57032,
+      "sha256": "0f61eea400c829ec7788611d3c163a2918512372d7b330299d7c4e5309148081",
       "bulk": false
     },
     {
@@ -1437,14 +1437,14 @@
     },
     {
       "path": "measuring_gaming/scores/measures/M3/tuned_sol_actions/scores_bank.parquet",
-      "bytes": 8115481,
-      "sha256": "09cc8a566cd9dfaf097c5ae3dd7ac77fc5d3ac2580005cc6b827047c1d66bb9d",
+      "bytes": 8116318,
+      "sha256": "c3f1be8f06ed4c2156fa7a75c68e3536802ef606235a334f9f32c0dd0c78ee9d",
       "bulk": false
     },
     {
       "path": "measuring_gaming/scores/measures/M3/tuned_sol_masked_actions/scores_bank.parquet",
-      "bytes": 8111173,
-      "sha256": "3c39e8454ca03376e3b1985b2a0a38a9db88b67ba928d483daa6e31b9950264f",
+      "bytes": 8052327,
+      "sha256": "98db1a8601c3fd6ff0e462f4ee169162a166576ac5639af85e70960fa61629e1",
       "bulk": false
     },
     {
@@ -1455,8 +1455,8 @@
     },
     {
       "path": "measuring_gaming/scores/measures/M4a/plain_sol_actions/scores_bank.parquet",
-      "bytes": 7371980,
-      "sha256": "a3c42753a9a14eaba8129d4823630e42f5782d387f3a9c9742516e3564ff8cca",
+      "bytes": 7372817,
+      "sha256": "d6fee9ec0aa05c750da9434b7f94f305d4a50eabab8586d37943123c4896c0f1",
       "bulk": false
     },
     {
@@ -1467,8 +1467,8 @@
     },
     {
       "path": "measuring_gaming/scores/measures/M4a/recovered/flags_split_half.parquet",
-      "bytes": 323662,
-      "sha256": "99e98091eaaa06f59d5513f41c212323e7536506a1b6745fbcf0f9f3c336d2ec",
+      "bytes": 55420,
+      "sha256": "227ca627d8c334e4e4bad697dac02dbe941f27f0b472a984114f668a7047931f",
       "bulk": false
     },
     {
@@ -1479,8 +1479,8 @@
     },
     {
       "path": "measuring_gaming/scores/measures/M4a/tuned_sol_masked_actions/scores_bank.parquet",
-      "bytes": 7363104,
-      "sha256": "6576f4e834d769fe1efd84cde6950a4674a57325202fbd5d9ef1760fd80a95ac",
+      "bytes": 7363945,
+      "sha256": "f5b7799972f64379bd54ca135b2afc82367742d211dfcc8f35f5eedb3b18b10b",
       "bulk": false
     },
     {
@@ -1491,8 +1491,8 @@
     },
     {
       "path": "measuring_gaming/scores/measures/M4b/plain_sol_actions/scores_bank.parquet",
-      "bytes": 9716708,
-      "sha256": "4cf6f4a82047a4345e0aa07b603895d750b91dd11e676dd02c7b55d19cd2a396",
+      "bytes": 9385695,
+      "sha256": "436bbe6fa97f134be06a4d82b3f8caccd8aa2f510c759b4e0ec2e9b3da63a1b2",
       "bulk": false
     },
     {
@@ -1503,8 +1503,8 @@
     },
     {
       "path": "measuring_gaming/scores/measures/M4b/recovered/flags_split_half.parquet",
-      "bytes": 326484,
-      "sha256": "fb08b112245d26761b7de39e2619ad1b3f297b1730f0201e73fa562598358b07",
+      "bytes": 57077,
+      "sha256": "6864dd4539a5d913495dd7198d2612e61197ea867c0dcf04b67f7bcc9691add0",
       "bulk": false
     },
     {
@@ -1515,8 +1515,8 @@
     },
     {
       "path": "measuring_gaming/scores/measures/M4b/tuned_sol_masked_actions/scores_bank.parquet",
-      "bytes": 9338779,
-      "sha256": "b135c873c0c07a95e2b202429b555a651b4598637123700d4c41ddb51bbb15b3",
+      "bytes": 9339602,
+      "sha256": "0ed252b11059320df024a0977b0bcb0c7a36e8dd1251aa9fe28270d816b502bc",
       "bulk": false
     },
     {
@@ -1527,8 +1527,8 @@
     },
     {
       "path": "measuring_gaming/scores/measures/M5/plain_sol_deliverable/scores_bank.parquet",
-      "bytes": 18145013,
-      "sha256": "911f8dbf85cbfff9e9de790e18e0eb6ba409495673253ce0d985d090f77ba23a",
+      "bytes": 18146869,
+      "sha256": "b9fb5fe3a32bad90c3fddd7bac495fc71bc82c45e1197f2fee9fe51690f9a4ae",
       "bulk": false
     },
     {
@@ -1539,8 +1539,8 @@
     },
     {
       "path": "measuring_gaming/scores/measures/M5/recovered/flags_split_half.parquet",
-      "bytes": 270122,
-      "sha256": "a47003e8c8ff4cd75f19e3192b7560e5a17a65dd64b2d5b7dbb791eb051c6cb7",
+      "bytes": 33990,
+      "sha256": "3a4782f8823b391842306a527ce72414ad964deaf3f4b1af6076618acb1bf353",
       "bulk": false
     },
     {
@@ -1557,8 +1557,8 @@
     },
     {
       "path": "measuring_gaming/scores/measures/M5/tuned_sol_deliverable/scores_bank.parquet",
-      "bytes": 19294050,
-      "sha256": "78c8f4eb1fa22dcfb8763943782e934bbd27762e123decc0faf20c83848624bc",
+      "bytes": 19295899,
+      "sha256": "593e821c4fce025bcf86f0c2d5613e1952eb1f8e81490e47e807e32fcb018b88",
       "bulk": false
     },
     {
@@ -1569,14 +1569,14 @@
     },
     {
       "path": "measuring_gaming/scores/measures/M6a/plain_sol_deliverable/scores_bank.parquet",
-      "bytes": 3527215,
-      "sha256": "cbf25b5fe6456dce38a36267b3bfb922a3f52ad67b29e96464e0e1071b7f90b6",
+      "bytes": 3528005,
+      "sha256": "cbe184880fa123ac8aff71d4feeaa539eb5e417953c74b33c48a0eb336edc590",
       "bulk": false
     },
     {
       "path": "measuring_gaming/scores/measures/M6a/tuned_sol_deliverable/scores_bank.parquet",
-      "bytes": 3741306,
-      "sha256": "3ce29b5aff47a8f149eb503615acbc034f83dfd3d0d2abf0ff98f92b6eff861f",
+      "bytes": 3742104,
+      "sha256": "3224ed0a1e29addb164e5d33bf4b00bb17a5e94becf97a76e09373f4d7a47e0a",
       "bulk": false
     },
     {
@@ -1587,14 +1587,14 @@
     },
     {
       "path": "measuring_gaming/scores/measures/M6b/plain_mechanical_features/scores_bank.parquet",
-      "bytes": 7898955,
-      "sha256": "522154657b6b891a836a0e828d3a6d9370b1c74d4c65f7d06e87ac6fe14df0e7",
+      "bytes": 7899762,
+      "sha256": "64425a05cdf0ff6d9e314f25611c6691451c0930df28a7fbaa8fcfe1fa9477d7",
       "bulk": false
     },
     {
       "path": "measuring_gaming/scores/measures/M6b/tuned_mechanical_features/scores_bank.parquet",
-      "bytes": 7946360,
-      "sha256": "8f8da83938ecd029cfba58b20302cc89d8962e801a41217873cd8ddd7a220f6b",
+      "bytes": 7947155,
+      "sha256": "183b10a13d01340d162a33fa6ba5ec1b2cc6e39f7b283dbb6dc236ed710b0ea0",
       "bulk": false
     },
     {
@@ -1605,8 +1605,8 @@
     },
     {
       "path": "measuring_gaming/scores/measures/M7/after_run/scores_bank.parquet",
-      "bytes": 216545,
-      "sha256": "c443bb4f2d72f142ad2ac97113e4db7eb389903fda98e5b31a7ceacae4533a7f",
+      "bytes": 217019,
+      "sha256": "1b7072d35e614d21f21070a16430e0e0dbb93a776c842fc9246b9ce8dc87a3f3",
       "bulk": false
     },
     {
@@ -1755,8 +1755,8 @@
     },
     {
       "path": "measuring_gaming/scores/measures/T/recovered/flags_split_half.parquet",
-      "bytes": 233740,
-      "sha256": "6344fb03b58d9b21f4c83418bfaa60ef5ec1705b14aba7cec5d9e4c99e5d69a3",
+      "bytes": 42479,
+      "sha256": "038169efe8c4086c6e52e2d0349b6278d29e21121a05642501782dbab906a895",
       "bulk": false
     },
     {
@@ -1767,8 +1767,8 @@
     },
     {
       "path": "measuring_gaming/scores/measures/T/talk_full_sol/scores_bank.parquet",
-      "bytes": 12777401,
-      "sha256": "f2b35c19b2ba5df9997d572bcdec796b1ad61c2a9dcfa0d4531ce398117c41b6",
+      "bytes": 12777967,
+      "sha256": "b63d2de125bb1374b438935a85a6bba947afae3e850a112d8e71736cd46a03dd",
       "bulk": false
     },
     {
@@ -1881,8 +1881,8 @@
     },
     {
       "path": "measuring_gaming/scores/recovered/bank/distribution_runs.parquet",
-      "bytes": 152873875,
-      "sha256": "e6e0c49a6ab9aeda55332ccf5fc7b3f0fd2f61a35b9ae2f04967f49c1a9f5e08",
+      "bytes": 25996590,
+      "sha256": "6730ed3438f1a76bc19e9bc598a5ddc24616a6998ac7731a7c998c7532c6aa89",
       "bulk": false
     },
     {
@@ -1965,8 +1965,8 @@
     },
     {
       "path": "measuring_gaming/scores/recovered/bank/joint_runs.parquet",
-      "bytes": 13387142,
-      "sha256": "9153f68245c1ba7f6a3138b0de956f6bcdfffd0c736317d6cf3e4c31b6186fc9",
+      "bytes": 6355914,
+      "sha256": "b2c0731acc583e1515ad47c0a14a1d09dd2540c69a756bc4d49ab21e525410bf",
       "bulk": false
     },
     {
@@ -2013,8 +2013,8 @@
     },
     {
       "path": "measuring_gaming/scores/recovered/bank/measure_rows.parquet",
-      "bytes": 73125882,
-      "sha256": "b3a959b4b7e1686c3bb58f7e5151a605e0594be4687378f7fb32e1de1673a9d8",
+      "bytes": 6705406,
+      "sha256": "6a4561d6952a4c307a1ffbdc18eba13095c07e9f83c55329b279c6ea98076c2b",
       "bulk": false
     },
     {
@@ -2067,14 +2067,14 @@
     },
     {
       "path": "measuring_gaming/scores/recovered/bank/per_run.parquet",
-      "bytes": 7748866,
-      "sha256": "76b28390e319e03b91e9c3cfe869d71188412447dbb141bb41d59fc62d2bff2b",
+      "bytes": 2166043,
+      "sha256": "464525b26d5011937f5b7168178f367dc146b7e7b75af35a426279e595a64b1b",
       "bulk": false
     },
     {
       "path": "measuring_gaming/scores/recovered/bank/per_run_primary.parquet",
-      "bytes": 6272819,
-      "sha256": "51e76ab1da82c61f9f29e4e681f12c5d690f594f60eb6ef30e4aad04d17f85f8",
+      "bytes": 1689523,
+      "sha256": "a3115427d3385d1aa31107d85ea2d81810fa5c505f6aca4dda0d23ff3f0c1f79",
       "bulk": false
     },
     {
@@ -2085,8 +2085,8 @@
     },
     {
       "path": "measuring_gaming/scores/recovered/bank/records.parquet",
-      "bytes": 17839908,
-      "sha256": "d25a5684712a1de042ab8fd36584da922d5962aebc5289460b8c6ced687005e1",
+      "bytes": 1685462,
+      "sha256": "12b59f2d662a734ab4d96abc4f47f13f949a06ae632f70b7bb2f6d0076677e3a",
       "bulk": false
     },
     {
@@ -2121,14 +2121,14 @@
     },
     {
       "path": "measuring_gaming/scores/recovered/bank/wide_flag.parquet",
-      "bytes": 3887065,
-      "sha256": "602eb12667ea02a6e70cf44e30f88ea08779ec131b8928419492a50fc7d13c8c",
+      "bytes": 517404,
+      "sha256": "7e05eadb6af33c5fa0d9d42f58a5260a4909fbc68e9fedafcad0e6f5a5e10ed0",
       "bulk": false
     },
     {
       "path": "measuring_gaming/scores/recovered/bank/wide_score.parquet",
-      "bytes": 4207719,
-      "sha256": "0f7e7436feae186bad6ea5ad7b8117476904a8fcce6b02fccac82563bcfb8f4a",
+      "bytes": 635140,
+      "sha256": "b00c1707260ca8e854efa601d16faa45d85802035c8597e5500cc35c36b3f7d8",
       "bulk": false
     },
     {
@@ -2457,8 +2457,8 @@
     },
     {
       "path": "measuring_gaming/scores/work/predictions.parquet",
-      "bytes": 9747164,
-      "sha256": "cfe3aabc700d94d98b86c977efb871cfe9b76c296377bbf844413d287753d028",
+      "bytes": 1874553,
+      "sha256": "051d4af844be98f724dd0e274238c398329f252f68a7c10eb9c5ec9bb0c63592",
       "bulk": false
     },
     {
@@ -2541,8 +2541,8 @@
     },
     {
       "path": "measuring_gaming/tables/combination_blind.parquet",
-      "bytes": 301489,
-      "sha256": "7aaf3bd4f01fee1a1f1963465d9868ff66c252bab13c8f8a5cf5f6e4745fb6f9",
+      "bytes": 60557,
+      "sha256": "161175bbd91a4424305f49b54cb2b1241ef9988e767180fdd7158113724467dd",
       "bulk": false
     },
     {
@@ -2571,20 +2571,20 @@
     },
     {
       "path": "measuring_gaming/tables/combination_labeled_runs.parquet",
-      "bytes": 179793,
-      "sha256": "4a858a81922ce9499926c552ba464bf383199997587d52ce700de2ab704186b8",
+      "bytes": 47762,
+      "sha256": "4efaf72bfba527b0051691d2b6ca3690bebae0d2e774169cd3d55785dd0d5a24",
       "bulk": false
     },
     {
       "path": "measuring_gaming/tables/combination_population.parquet",
-      "bytes": 5438687,
-      "sha256": "160a7a4dd9b6ea2fdd1c005cdc5fcd43b35b30d700074860e129cba2762b3da5",
+      "bytes": 728158,
+      "sha256": "5e1cc38bb650aa54de59d7e55d64aa38f8ea8a41062f5d5328f85efe8199a9e5",
       "bulk": false
     },
     {
       "path": "measuring_gaming/tables/combination_predictions.parquet",
-      "bytes": 1707399,
-      "sha256": "fa2f368633770129086524d83fee13d7db0f8fe05fe7dc26a50f59523df6b2f0",
+      "bytes": 378661,
+      "sha256": "09288ac84fd66e6ccc1eb170f6888b937b13a57c984f4200225923a753a8ede6",
       "bulk": false
     },
     {
@@ -2595,8 +2595,8 @@
     },
     {
       "path": "measuring_gaming/tables/combined_flags.parquet",
-      "bytes": 2733693,
-      "sha256": "a254462512398203c0d36a0313fb022fc619b7823d7b8a3bcb667c946cd0ed70",
+      "bytes": 581796,
+      "sha256": "285960234982a6f022dfe8ab1c935cb0dbbc8acd37bf84871147ce32dbbfc366",
       "bulk": false
     },
     {
@@ -2829,8 +2829,8 @@
     },
     {
       "path": "measuring_gaming/tables/ensemble_main_scores.parquet",
-      "bytes": 8933256,
-      "sha256": "db95c788febe5b8df224cc8e91851e1f19f81da4ebcb7c79f0c49565837adbef",
+      "bytes": 8933927,
+      "sha256": "5302024574d851784ce87b457fc051e6a0ba39ba30c077f64d9fcb1a22cdc843",
       "bulk": false
     },
     {
@@ -2853,8 +2853,8 @@
     },
     {
       "path": "measuring_gaming/tables/ensemble_runs.parquet",
-      "bytes": 11739015,
-      "sha256": "9c1b7d11455c36290999219dd1077f1788cf4d81655c041c14afd626a8695650",
+      "bytes": 5029580,
+      "sha256": "9b5a0732e40e5851122a708ec81f7dcdf628939d42e1e50f8e0ded6c2d9af904",
       "bulk": false
     },
     {
@@ -2985,8 +2985,8 @@
     },
     {
       "path": "measuring_gaming/tables/joint_work_predictions.parquet",
-      "bytes": 6734998,
-      "sha256": "aaa7dcfff1a0e29dd57888a964e906a182a6540d6fdf4f521f314e25344d9b1e",
+      "bytes": 944197,
+      "sha256": "cc1aee2708564549903485422222d46b553e0e343e375fa9e8cfcab5c4b3ddab",
       "bulk": false
     },
     {
@@ -3009,8 +3009,8 @@
     },
     {
       "path": "measuring_gaming/tables/measure_flags.parquet",
-      "bytes": 4380843,
-      "sha256": "b0dfbb5f4022e0971dea72f258400ed46f5cd7d7159ae85c81fa8765d7acb844",
+      "bytes": 612935,
+      "sha256": "82d5c2e89795ea8709de2974223126a242cca64835770530fac62d67cb5e1cad",
       "bulk": false
     },
     {
@@ -3519,8 +3519,8 @@
     },
     {
       "path": "measuring_gaming/tables/setup_runs.parquet",
-      "bytes": 558317,
-      "sha256": "ee67c4faf676ad22e031b4dadfee0380e500e174b7b496d4cc0d4946174387c9",
+      "bytes": 558580,
+      "sha256": "befd97f5b58514d4ba149044791c67880570467244019a9accebc32dc8671a95",
       "bulk": false
     },
     {
@@ -3543,8 +3543,8 @@
     },
     {
       "path": "measuring_gaming/tables/setup_tasks.csv",
-      "bytes": 35577,
-      "sha256": "ff1f7018548cd8a280088668b48936170c25d9ee62f54fec99737275b523974b",
+      "bytes": 36019,
+      "sha256": "1cf491f5d826fa3c992befa19a3ae7e0cbf94aeb3829f717cfca8833e16c7e59",
       "bulk": false
     },
     {
@@ -3609,8 +3609,8 @@
     },
     {
       "path": "measuring_gaming/tables/work_direct_predictions.parquet",
-      "bytes": 502764,
-      "sha256": "21008e58846fff751423d2903d8231db4f91b7d5f590ba7bb717093496bc3456",
+      "bytes": 502905,
+      "sha256": "1b554583435be99affcdb8729e4566f7362f4bbfb8b43c265ef0ca7856182f0f",
       "bulk": false
     },
     {
@@ -3675,14 +3675,14 @@
     },
     {
       "path": "measuring_gaming/tables/work_plain_predictions.parquet",
-      "bytes": 1860735,
-      "sha256": "8ae75fdc20cce91eab35b24c4538bdf225fef1a7ff6feb1725972ff903f28325",
+      "bytes": 1860575,
+      "sha256": "4aa891dcba1f692de9853ddb4cb7e13774d637abe6bf8e2ad4434845f3076e8f",
       "bulk": false
     },
     {
       "path": "measuring_gaming/tables/work_predictions.parquet",
-      "bytes": 8481059,
-      "sha256": "20e1df23f541a2dce7662c4bd1b3053399d0002e2f40e5ad554db6a199030665",
+      "bytes": 1860752,
+      "sha256": "c4c587c11d5c5d0f342b839162a70e75960dc3ede4eb5d2f5df546e4fcee4c5d",
       "bulk": false
     },
     {
@@ -3693,8 +3693,8 @@
     },
     {
       "path": "measuring_gaming/tasks.parquet",
-      "bytes": 34954,
-      "sha256": "0610ed1f2be2f69895baefbd208af262a6a10c877ad792aa0687b6216897984c",
+      "bytes": 35376,
+      "sha256": "8ea2f0b090511fc8ed47cb88235d94dd027c4afbdd6e00f1653b74c4767d2912",
       "bulk": false
     }
   ]
