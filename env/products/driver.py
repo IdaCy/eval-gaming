@@ -33,7 +33,7 @@ def render(agent,request,gateway_url,session_token,home,system_suffix=None,base_
     if cfg['product']=='codex-cli':
         files.append({'path':home+'/.codex/auth.json',
                       'content':json.dumps({'OPENAI_API_KEY':session_token})+'\n',
-                      'mode':0o600,'preserve_times':True})
+                      'mode':0o600,'preserve_times':False})
     if system_suffix and cfg['product']=='qwen-code':
         index=argv.index('{{REQUEST}}')
         argv[index:index]=['--append-system-prompt',system_suffix]

@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 import pandas as pd
+from papers.measuring_gaming.lib.public_data import read_csv, read_parquet
 
 from . import classifier, comparisons, deployment, deployment_reader, deployment_selection, features, thresholds
 from .engine import MEASURES, Measurements, identity
@@ -14,9 +15,9 @@ from .util import atomic_json
 def read_table(path):
     path = Path(path)
     if path.suffix == '.parquet':
-        return pd.read_parquet(path)
+        return read_parquet(path)
     if path.suffix == '.csv':
-        return pd.read_csv(path)
+        return read_csv(path)
     return pd.read_json(path, lines=path.suffix == '.jsonl', convert_dates=False)
 
 

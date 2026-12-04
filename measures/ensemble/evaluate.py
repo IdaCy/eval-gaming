@@ -4,6 +4,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from scipy.stats import rankdata, spearmanr
+try:
+    from .ordering import read_parquet
+except ImportError:
+    from ordering import read_parquet
 
 def compare_cells(g, cell, m1, m2, seed=20261120):
     """Rank correlation across cells of task-averaged values, with task resampling (same rule as the paper pipeline)."""
@@ -83,11 +87,11 @@ def main():
     a=p.parse_args()
     root=Path(a.data_root)
     fit=(Path(a.output_root) if a.output_root else root/"measuring_gaming/ensemble")/"fits"/a.name
-    r=pd.read_parquet(root/"measuring_gaming/tables/ensemble_runs.parquet")
+    r=read_parquet(root/"measuring_gaming/tables/ensemble_runs.parquet")
     scores=a.scores or fit/"run_scores.parquet"
     if a.scores is None and not scores.exists() and a.name=="full":
         scores=root/"measuring_gaming/tables/ensemble_main_scores.parquet"
-    s=pd.read_parquet(scores)
+    s=read_parquet(scores)
     keys=["run_id","release"]
     z=r.merge(s[keys+[c for c in s if c not in r]],on=keys,validate="one_to_one")
     z=z[z.split.eq("test")]

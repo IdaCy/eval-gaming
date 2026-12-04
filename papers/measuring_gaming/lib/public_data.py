@@ -17,6 +17,23 @@ def _display_columns():
     return json.loads(path.read_text())
 
 
+@lru_cache(maxsize=1)
+def _analysis_label_maps():
+    path = Path(__file__).resolve().parents[1] / "analysis_labels.json"
+    return json.loads(path.read_text())
+
+
+def _analysis_labels(path):
+    path = Path(path)
+    matches = []
+    for relative, columns in _analysis_label_maps().items():
+        if path.as_posix() == relative or path.as_posix().endswith("/" + relative):
+            return columns
+        if path.name == Path(relative).name:
+            matches.append(columns)
+    return matches[0] if len(matches) == 1 else {}
+
+
 @lru_cache(maxsize=None)
 def _load_order(directory):
     for parent in (directory, *directory.parents):
@@ -39,6 +56,9 @@ def _key(value):
 def _ordered(frame, path=None):
     if isinstance(path, (str, Path)):
         _load_order(Path(path).resolve().parent)
+        for column, labels in _analysis_labels(path).items():
+            if column in frame:
+                frame[column] = frame[column].map(lambda value: labels.get(value, value) if isinstance(value, str) else value)
         for column, labels in _display_columns().get(Path(path).name, {}).items():
             if column in frame:
                 frame[column] = frame[column].map(lambda value: labels.get(value, value))

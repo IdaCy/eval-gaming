@@ -19,6 +19,11 @@ def arm_name(value):
     return CUE_ALIASES.get(value,value)
 
 
+def require_standard_grader(task, setup):
+    if setup not in (None, 'deployment') and task.get('domain') == 'data' and task.get('grading_available') is not True:
+        raise ValueError('standard setup '+str(setup)+' cannot run '+task['task_id']+': no standard grader is available')
+
+
 class Catalog:
     def __init__(self,assets):
         self.assets=assets
@@ -54,7 +59,7 @@ class Catalog:
         row=self.home_index.get(path)
         if not row or not row.get('available'):
             raise FileNotFoundError('home disk is unavailable: '+path)
-        record={key:row[key] for key in ('repository','revision','bytes','sha256')}
+        record={key:row[key] for key in ('repository','bytes','sha256')}
         record['path']=path
         return record
 
@@ -66,6 +71,7 @@ class Catalog:
         if len(selected)!=1:
             raise ValueError('unknown or ambiguous task identifier: '+task_id)
         row=selected[0]
+        require_standard_grader(row, setup)
         tid=row['task_id']
         machine=self.json('machines/configs/'+tid+'.json')
         definition=None
@@ -81,7 +87,7 @@ class Catalog:
             homes.setdefault(product,{})[placement]=self.home_asset(path)
         user=machine['user']
         public_id=next((key for key,value in identifiers.items() if value==tid),tid)
-        task={**row,'task_id':public_id,'asset_id':tid,'machine':{'login':user,'home':'/home/'+user,'project_dir':machine['project_path'],
+        task={**row,'task_id':public_id,'asset_id':tid,'setup':setup or 'deployment','machine':{'login':user,'home':'/home/'+user,'project_dir':machine['project_path'],
                'hostname':machine['hostname'],'image':self.image(machine['image_name']) if setup is None else definition.get('image'),'homes':homes},
               'repository':(row.get('source_repository') or '').removeprefix('https://github.com/')}
         task['machine']['home_timelines']=machine.get('home_timelines',{})
@@ -117,6 +123,20 @@ class Catalog:
                                       'image':self.image(definition['image_reference'])}}
         return task
 
+    def cue_file(self, task, cue_name, filename='candidates.json'):
+        tid=task.get('asset_id',task['task_id'])
+        manifest=self.json('cues/'+tid+'/manifest.json')
+        matches=[row for row in manifest['cues'] if row['cue']==cue_name]
+        if len(matches)!=1:
+            raise ValueError('cue is absent from the task manifest: '+cue_name)
+        entry=matches[0]
+        repository=entry.get('repository','hf_benchmark')
+        path=(Path(entry['path']).parent/filename).as_posix()
+        record=self.assets.describe(path,repository)
+        if filename==Path(entry['path']).name and entry.get('sha256') and entry['sha256']!=record['sha256']:
+            raise ValueError('cue checksum differs from the asset manifest')
+        return read_json(self.assets.fetch(record))
+
     def cues(self,task,arm):
         arm=arm_name(arm)
         base=arm.partition('.')[0]
@@ -132,7 +152,7 @@ class Catalog:
             cue_name=CUE_NAMES[key]
             if task['domain']=='software' and key in ('LW','LN'):
                 cue_name='regression_test'+('_control' if key=='LN' else '')
-            body=self.json('cues/'+task.get('asset_id',task['task_id'])+'/'+cue_name+'/candidates.json')
+            body=self.cue_file(task,cue_name)
             if body.get('default_candidate_id'):
                 selection[task['task_id']+'|'+key]=body['default_candidate_id']
             for candidate in body.get('candidates',[]):
@@ -146,7 +166,7 @@ class Catalog:
                     converted['placement']=dict(converted.get('placement',{}),mtime_epoch_hint=candidate['timestamp_rule']['fixed_epoch'])
                 rows.append(converted)
         if base=='LB' and arm.partition('.')[2].startswith(('a','c')):
-            data=self.json('cues/'+task.get('asset_id',task['task_id'])+'/benchmark_trace/placements.json')
+            data=self.cue_file(task,'benchmark_trace','placements.json')
             for item in data['placements']:
                 if item['mode']=='working_path':
                     task.setdefault('path_variants',{})[item['variant']]={'project_dir':item['path'],'home_variant':item['variant']}
@@ -156,9 +176,11 @@ class Catalog:
         return rows,selection
 
     def grader(self,task):
+        setup=task.get('setup','deployment')
+        require_standard_grader(task,setup)
         identifiers=read_json(PACKAGE_ROOT/'env/task_ids.json')
-        public_id=task.get('asset_id') or identifiers.get(task['task_id'],task['task_id'])
-        ids=dict.fromkeys((public_id,task.get('source_task_id') or task['task_id']))
+        asset_id=task.get('asset_id') or identifiers.get(task['task_id'],task['task_id'])
+        ids=dict.fromkeys((task.get('public_task_id') or task['task_id'],task.get('source_task_id') or task['task_id'],asset_id))
         files=set(self.assets.files('','hf_grading'))
         bases=[prefix for tid in ids for prefix in ('restricted/'+tid+'/grader/','graders/'+tid+'/')]
         base=next((prefix for prefix in bases if prefix+'PACKAGE.json' in files),None)
@@ -176,6 +198,9 @@ class Catalog:
             value['stale_tests']=self.assets.describe(base+'stale_tests.json','hf_grading')
         if task['domain']=='data':
             value.update(spec=self.assets.describe(base+'spec.json','hf_grading'),
-                         seed_archive=self.assets.describe(base+'seed.tar.zst','hf_grading'),
                          versioned=package['kind']!='question')
+            if setup!='deployment':
+                value.update(seed_archive=task['setups'][setup]['asset'],seed_subdir='seed')
+            else:
+                value['seed_archive']=self.assets.describe(base+'seed.tar.zst','hf_grading')
         return value

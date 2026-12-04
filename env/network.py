@@ -198,7 +198,7 @@ class DNS:
 class Network:
     def __init__(self):
         self.name='evalgaming_'+uuid.uuid4().hex[:8]
-        self.bridge=self.name
+        self.bridge='eg_'+self.name.rsplit('_',1)[1]
         self.created=False
         self.loaded=False
 

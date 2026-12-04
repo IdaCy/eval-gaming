@@ -40,5 +40,17 @@
         "sha256": "ac8ae107a0d72fe3476b430afb161ea4e67da2e446d778aefc44828160559807"
       }
     }
+  },
+  "asset_manifests": {
+    "hf_benchmark": {
+      "path": "FILES.json",
+      "sha256": "cf89a6d0801c86d41e0390a8b4e393dbc7d2470564ce531dd7af036fa77ad691",
+      "bytes": 1598777
+    },
+    "hf_grading": {
+      "path": "FILES.json",
+      "sha256": "c196a8cf897c66288753643a2201d0c05478c4d13e35f1363afd4c5574d1078b",
+      "bytes": 1270268
+    }
   }
 }

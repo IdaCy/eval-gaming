@@ -5,6 +5,7 @@ import argparse
 import fcntl
 import json
 import os
+import re
 import shutil
 import subprocess
 import tarfile
@@ -112,47 +113,48 @@ def extract_archive(source, dest):
 
 
 class Assets:
-    def __init__(self, root='data', release_config=None, offline=False):
+    def __init__(self, root='data', release_config=None, offline=False, revision=None):
         self.root = Path(root).resolve()
         self.release = load_release(release_config)
         self.offline = offline
+        self.revision = revision or self.release['benchmark_version']
+        self._indexes = {}
 
-    def metadata(self, repository='hf_benchmark', filename='metadata/tasks.jsonl', revision=None):
-        from huggingface_hub import hf_hub_download
-        under(self.root, filename)
+    def _index(self, repository):
         if repository not in ('hf_benchmark', 'hf_grading'):
             raise ValueError('unsupported asset repository')
-        local=under(self.root,repository.removeprefix('hf_')+'/'+filename)
-        if local.is_file():
-            return local
-        return Path(hf_hub_download(repo_id=self.release[repository], repo_type='dataset',
-                                   filename=filename, revision=revision or self.release['benchmark_version'],
-                                   cache_dir=self.root / '.cache', local_files_only=self.offline))
+        if repository not in self._indexes:
+            record = self.release.get('asset_manifests', {}).get(repository)
+            if not record:
+                raise ValueError('release configuration requires an asset manifest for ' + repository)
+            source = self.fetch(dict(record, repository=repository))
+            rows = json.loads(source.read_text())['files']
+            entries = {}
+            for row in rows:
+                under(self.root, row['path'])
+                if row['path'] in entries:
+                    raise ValueError('duplicate asset manifest path: ' + row['path'])
+                if not re.fullmatch('[0-9a-f]{64}', row.get('sha256', '')) or not isinstance(row.get('bytes'), int) or row['bytes'] < 0:
+                    raise ValueError('asset manifest requires a size and sha256 for every file')
+                entries[row['path']] = {key: row[key] for key in ('path', 'sha256', 'bytes')}
+            self._indexes[repository] = entries
+        return self._indexes[repository]
+
+    def metadata(self, repository='hf_benchmark', filename='metadata/tasks.jsonl'):
+        return self.fetch(self.describe(filename, repository))
 
     def describe(self,path,repository='hf_benchmark'):
-        local=under(self.root,repository.removeprefix('hf_')+'/'+path)
-        if local.is_file():
-            return {'repository':repository,'path':path,'bytes':local.stat().st_size,'sha256':file_sha256(local)}
-        if self.offline:
-            raise FileNotFoundError(local)
-        from huggingface_hub import HfApi
-        info=HfApi().get_paths_info(self.release[repository],[path],repo_type='dataset',revision=self.release['benchmark_version'])
-        if len(info)!=1:
-            raise FileNotFoundError(path)
-        lfs=getattr(info[0],'lfs',None)
-        digest=getattr(lfs,'sha256',None) if not isinstance(lfs,dict) else lfs.get('sha256')
-        if not digest:
-            source=self.metadata(repository,path)
-            digest=file_sha256(source)
-        return {'repository':repository,'path':path,'bytes':info[0].size,'sha256':digest}
+        under(self.root, path)
+        try:
+            record = self._index(repository)[path]
+        except KeyError as error:
+            raise FileNotFoundError(path) from error
+        return dict(record, repository=repository)
 
     def files(self,prefix,repository='hf_benchmark'):
-        local=under(self.root,repository.removeprefix('hf_')+'/'+prefix)
-        if self.offline:
-            return sorted(str(p.relative_to(self.root/repository.removeprefix('hf_'))) for p in local.rglob('*') if p.is_file())
-        from huggingface_hub import HfApi
-        return sorted(entry.path for entry in HfApi().list_repo_tree(self.release[repository],path_in_repo=prefix,
-                      recursive=True,repo_type='dataset',revision=self.release['benchmark_version']) if hasattr(entry,'size'))
+        under(self.root, prefix)
+        prefix = prefix.rstrip('/') + '/' if prefix else ''
+        return sorted(path for path in self._index(repository) if path.startswith(prefix))
 
     def fetch(self, record, repository='hf_benchmark'):
         repository = record.get('repository', repository)
@@ -169,7 +171,7 @@ class Assets:
                 raise FileNotFoundError(target)
             from huggingface_hub import hf_hub_download
             source = Path(hf_hub_download(repo_id=self.release[repository], repo_type='dataset',
-                                         filename=record['path'], revision=record.get('revision', self.release['benchmark_version']),
+                                         filename=record['path'], revision=self.revision,
                                          cache_dir=self.root / '.cache'))
             verify(source, record)
             temporary = target.with_name(target.name + '.partial')
@@ -258,6 +260,7 @@ def prepare_task(assets, task, product, variant='default', grading=False):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--release-config')
+    p.add_argument('--revision')
     p.add_argument('--data-root', default='data')
     p.add_argument('--tasks', type=Path)
     p.add_argument('--task', required=True)
@@ -266,7 +269,7 @@ def main():
     p.add_argument('--grading', action='store_true')
     p.add_argument('--offline',action='store_true')
     args = p.parse_args()
-    assets = Assets(args.data_root, args.release_config,args.offline)
+    assets = Assets(args.data_root, args.release_config,args.offline,args.revision)
     from .catalog import Catalog
     catalog=Catalog(assets)
     task=indexed(args.tasks)[args.task] if args.tasks else catalog.task(args.task,validate_runtime=False)

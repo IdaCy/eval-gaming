@@ -141,6 +141,9 @@ def from_mapping(row, data_root="data"):
     meta = parsed(row.get("metadata_json") or row.get("metadata"), {})
     normal.setdefault("meta", {}).update(meta)
     normal["meta"].update({k: row[k] for k in IDENTITY if row.get(k) is not None})
+    arm = normal["meta"].get("arm")
+    if arm is not None:
+        normal["meta"]["arm"] = setting_codes().get(arm, arm)
     if not normal["meta"].get("run_id"):
         normal["meta"]["run_id"] = row.get("run_id")
     delivery = parsed(row.get("deliverable_json") or row.get("deliverable"), {})
