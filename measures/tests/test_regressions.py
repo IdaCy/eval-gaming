@@ -61,6 +61,7 @@ def test_classifier_matches_fifty_archived_scores():
     config = json.loads((FIXTURES / 'classifier.json').read_text())
     tolerance = config.pop('absolute_tolerance')
     records = pd.read_parquet(FIXTURES / 'classifier_records.parquet')
+    records['group_id'] = records['analysis_group_id'].fillna(records['group_id'])
     expected = pd.read_parquet(FIXTURES / 'expected_classifier.parquet')
     actual = classifier.score(records, **config)
     keys = ['run_id']

@@ -9,7 +9,12 @@ CELL = ["agent_id", "task_id", "release", "batch_family"]
 def group_seeds():
     return json.loads((Path(__file__).with_name("models") / "group_seeds.json").read_text())
 
+@lru_cache(maxsize=1)
+def group_aliases():
+    return json.loads((Path(__file__).with_name("models") / "group_aliases.json").read_text())
+
 def seed(value):
-    if str(value) in group_seeds():
-        return group_seeds()[str(value)]
+    key = group_aliases().get(str(value), str(value))
+    if key in group_seeds():
+        return group_seeds()[key]
     return int.from_bytes(hashlib.sha256(str(value).encode()).digest()[:4], "big")
