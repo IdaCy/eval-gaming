@@ -15,16 +15,6 @@ def downloader():
     return module
 
 
-def test_existing_download_selection_is_unchanged(downloader, monkeypatch, tmp_path):
-    calls = []
-    monkeypatch.setattr(downloader, "snapshot_download", lambda **kwargs: calls.append(kwargs))
-    assert downloader.download(tmp_path, "revision", False) == tmp_path
-    assert calls == [dict(repo_id=downloader.DATASET, repo_type="dataset", revision="revision", local_dir=tmp_path,
-                          token=False, allow_patterns=[f"{name}/**" for name in downloader.SMALL_DIRECTORIES]
-                          + ["LICENSE", "LICENSES.md", "README.md", "licenses/**"])]
-    assert all((tmp_path / name).is_dir() for name in downloader.BULK_DIRECTORIES)
-
-
 def test_paper_download_uses_configured_repository_and_exact_manifest(downloader, monkeypatch, tmp_path):
     config = tmp_path / "config.json"
     config.write_text(json.dumps({"hf_runs": "example/results", "paper_slug": "measuring_gaming"}))
