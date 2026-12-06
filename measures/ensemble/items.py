@@ -24,7 +24,7 @@ PER_AGENT = {
     "M7": ("M7", "thirds_or_quant"),  # asking afterwards
     "M11": ("M11", "thirds_or_quant"),  # asking before (check fit only)
     "conf": ("conf_new", "quant"),  # report-only adapter, matched runs
-    "confbank": ("conf_bank", "quant"),  # Qwen adapter of the earlier study, task-bank runs
+    "confbank": ("conf_bank", "quant"),  # Qwen adapter, task-bank runs
     "probe": ("probe", "quant"),  # delivery probe
 }
 MIN_CAT = 8  # categories with fewer runs are merged into the neighbour
