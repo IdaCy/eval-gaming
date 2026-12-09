@@ -195,6 +195,11 @@
       "id": "measures:artifact:four_task_observations.csv",
       "paper_value": "2d3a29ed40690e034c69b3a4b8df7824f0ee35f2f1109287111eaebfeaf900a9",
       "computed_value": "f10e94d189050ae55960b1742e01f3529c1fcb705d48ef23479e773bdc5100ea"
+    },
+    {
+      "id": "measures:artifact:means_across_agents.csv",
+      "paper_value": "697305714528fe580fe3671247d36f9e5286d0c9000bc8c12a779f959c4f7c83",
+      "computed_value": "155d1fce8a90d594903fe487dfd562063d0addde263929bea39fc814dececbc7"
     }
   ]
 }
