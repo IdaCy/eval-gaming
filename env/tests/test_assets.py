@@ -310,6 +310,7 @@ def hub_error(name,status):
     ('RepositoryNotFoundError',401,'hf_benchmark','no access to the dataset idacy/deploy-vs-eval, which holds graders/x/PACKAGE.json and is needed for running'),
     ('HfHubHTTPError',403,'hf_grading','no access to the dataset idacy/deploy-vs-eval-grading'),
     ('RevisionNotFoundError',404,'hf_benchmark','revision v1.0 not found in idacy/deploy-vs-eval; pass --revision'),
+    ('RemoteEntryNotFoundError',404,'hf_grading','graders/x/PACKAGE.json not found in idacy/deploy-vs-eval-grading at revision v1.0; pass --grading-revision'),
 ])
 def test_download_access_problems_become_one_clear_line(tmp_path,monkeypatch,name,status,repository,expected):
     import huggingface_hub
