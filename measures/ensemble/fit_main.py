@@ -5,7 +5,10 @@ import time
 import numpy as np
 import pandas as pd
 import torch
-import common
+try:
+    from . import common
+except ImportError:
+    import common
 try:
     from .common import DEFAULTS, build, new_model, fold_table, fold_column
 except ImportError:
