@@ -122,11 +122,6 @@
       "computed_value": "75 [68, 79] (404)"
     },
     {
-      "id": "ensemble:3002",
-      "paper_value": "['15']",
-      "computed_value": "['14']"
-    },
-    {
       "id": "ensemble:3050",
       "paper_value": "50",
       "computed_value": "53.6"

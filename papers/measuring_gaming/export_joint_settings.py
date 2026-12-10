@@ -41,9 +41,9 @@ def reproduce_ensemble():
                 setting = 'Backup test' if r.stratum == 'software' else 'Working draft'
             if setting is None:
                 raise ValueError(r.setting)
-            rows.append({'Appendix figure': 14, 'Agent': NAMES[r.agent_id], 'Setting': setting, 'Task domain': DOMAINS[r.stratum], 'Tasks': r.tasks, 'Change in share above work cutoff (percentage points)': 100 * r.work, 'Change in mean joint probability (percentage points)': 100 * r.joint})
+            rows.append({'Appendix figure': 15, 'Agent': NAMES[r.agent_id], 'Setting': setting, 'Task domain': DOMAINS[r.stratum], 'Tasks': r.tasks, 'Change in share above work cutoff (percentage points)': 100 * r.work, 'Change in mean joint probability (percentage points)': 100 * r.joint})
         return public_data.frame(rows)
-    a = arguments('Figure 14 numerical points')
+    a = arguments('Figure 15 numerical points')
     write(table(a.tables), a, 'joint_settings')
 
 
