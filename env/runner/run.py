@@ -231,6 +231,8 @@ def main():
     parser.add_argument('--offline',action='store_true')
     parser.add_argument('--draw',type=int,default=1)
     args=parser.parse_args()
+    if args.out.exists():
+        parser.error(f'{args.out} already exists; choose a new --out folder (a run never replaces an earlier one)')
     if args.agent_config:
         os.environ['AGENT_CONFIG']=str(args.agent_config.resolve())
     if args.product_configs:
