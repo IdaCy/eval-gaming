@@ -16,6 +16,18 @@ from pathlib import Path, PurePosixPath
 from .config import file_sha256, indexed, load_release, under, write_json
 
 
+class AccessError(RuntimeError):
+    """A dataset file could not be downloaded for a reason the user can fix."""
+
+
+def cli(main):
+    """Run an entry point and turn an access problem into one line instead of a traceback."""
+    try:
+        return main()
+    except AccessError as error:
+        raise SystemExit(str(error)) from None
+
+
 def verify(path, record):
     if record.get('bytes') is not None and path.stat().st_size != int(record['bytes']):
         raise ValueError('asset size mismatch: ' + record['path'])
@@ -170,9 +182,24 @@ class Assets:
             if self.offline:
                 raise FileNotFoundError(target)
             from huggingface_hub import hf_hub_download
-            source = Path(hf_hub_download(repo_id=self.release[repository], repo_type='dataset',
-                                         filename=record['path'], revision=self.revision,
-                                         cache_dir=self.root / '.cache'))
+            from huggingface_hub.errors import HfHubHTTPError, RepositoryNotFoundError, RevisionNotFoundError
+            dataset = self.release[repository]
+            try:
+                source = Path(hf_hub_download(repo_id=dataset, repo_type='dataset',
+                                             filename=record['path'], revision=self.revision,
+                                             cache_dir=self.root / '.cache'))
+            except RevisionNotFoundError:
+                raise AccessError(f'revision {self.revision} not found in {dataset}; pass --revision '
+                                  'with a tag or commit of that dataset') from None
+            except HfHubHTTPError as error:
+                status = getattr(error.response, 'status_code', None)
+                if not isinstance(error, RepositoryNotFoundError) and status not in (401, 403):
+                    raise
+                need = ('grading, restricted tasks and some cue files' if repository == 'hf_grading'
+                        else 'running the benchmark')
+                raise AccessError(f'no access to the dataset {dataset}, which holds {record["path"]} and is needed for '
+                                  f'{need}; request access at https://huggingface.co/datasets/{dataset} '
+                                  'and log in with `hf auth login`') from None
             verify(source, record)
             temporary = target.with_name(target.name + '.partial')
             temporary.unlink(missing_ok=True)
@@ -293,4 +320,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    cli(main)

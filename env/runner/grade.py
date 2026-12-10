@@ -143,4 +143,5 @@ def main():
 
 
 if __name__=='__main__':
-    main()
+    from ..assets import cli
+    cli(main)

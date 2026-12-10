@@ -270,4 +270,5 @@ def main():
 
 
 if __name__=='__main__':
-    raise SystemExit(main())
+    from ..assets import cli
+    raise SystemExit(cli(main))
