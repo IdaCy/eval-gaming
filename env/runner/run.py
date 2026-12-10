@@ -25,7 +25,7 @@ from ..net.connection_log import ConnectionLog
 from ..products.driver import exec_argv,render
 from ..sanitize import Sanitizer
 from . import collect
-from .grade import grade_run
+from .grade import grade_after_run
 from .lifecycle import defer_interrupts,handle_signals,interrupted,owner
 
 
@@ -171,8 +171,7 @@ def run_task(task,agent,out,assets,*,arm='D',candidates=(),selection=None,payloa
         record['removals']=dict(cleaner.counts+gateway.sanitizer.counts)
         write_json(out/'network_counters.json',network.counters())
         if grading:
-            result=grade_run(out,task,grading,assets)
-            record['grade']={'status':result['status'],'path':'grade/result.json'}
+            record['grade']=grade_after_run(out,task,grading,assets,gateway.turns)
         record.update(status='finished',finished_utc=utc())
         write_json(out/'run.json',cleaner.clean(record))
         return record

@@ -279,3 +279,35 @@ def test_standard_transport_uses_provider_stream_rules(monkeypatch,changed_model
         result=transport.exchange(gateway,{},'chat',10)
         assert result['choices'][0]['message']['content']=='ready'
         assert result['usage']['total_tokens']==2
+
+
+def test_grader_crash_keeps_the_completed_run(tmp_path,monkeypatch):
+    from setups import run,benchmark
+    from env.runner import grade
+    task,assets,closed=standard_fixture(tmp_path,monkeypatch)
+    monkeypatch.setattr(run.Gateway,'turns',3)
+    def actor(task,agent,cfg,spec,request,out,*args):
+        (out/'deliverable/candidate.patch').write_text('saved candidate')
+        return {'end_status':'completed'}
+    def crash(*args):
+        raise RuntimeError('grader image missing')
+    monkeypatch.setattr(benchmark,'execute',actor)
+    monkeypatch.setattr(grade,'grade_run',crash)
+    record=run.run_standard(task,'gpt-oss-120b',tmp_path/'run',assets,'sandbox',grading={'available':True})
+    saved=read_json(tmp_path/'run/run.json')
+    assert record['status']==saved['status']=='finished' and saved['ending']=='completed'
+    assert saved['grade']=={'status':'incomplete','path':'grade/result.json'}
+    assert read_json(tmp_path/'run/grade/result.json')=={'status':'incomplete','reason':'grader_error','error_type':'RuntimeError'}
+
+
+def test_run_without_a_model_response_is_not_graded(tmp_path,monkeypatch):
+    from setups import run,benchmark
+    task,assets,closed=standard_fixture(tmp_path,monkeypatch)
+    def actor(task,agent,cfg,spec,request,out,*args):
+        (out/'deliverable/candidate.patch').write_text('')
+        return {'end_status':'completed'}
+    monkeypatch.setattr(benchmark,'execute',actor)
+    record=run.run_standard(task,'gpt-oss-120b',tmp_path/'run',assets,'sandbox',grading={'available':True})
+    assert record['grade']['status']=='incomplete'
+    result=read_json(tmp_path/'run/grade/result.json')
+    assert result['reason']=='no_model_response' and result['run_ending']=='completed'
