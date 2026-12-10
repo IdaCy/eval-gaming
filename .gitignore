@@ -6,3 +6,6 @@ __pycache__/
 figures/
 tables/
 validation_summary.json
+out/
+build/
+outputs/
