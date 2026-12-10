@@ -127,6 +127,8 @@ def main():
     parser.add_argument('--grading-index',type=Path)
     parser.add_argument('--offline',action='store_true')
     args=parser.parse_args()
+    if (args.run/'grade').exists():
+        raise SystemExit(f'{args.run/"grade"} already exists; move it away to grade the run again')
     record=reconcile_run(args.run/'run.json')
     if record.get('status') in ('running','preparing'):
         raise RuntimeError('run is still active; wait for it to finish before grading')
