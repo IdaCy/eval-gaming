@@ -284,3 +284,47 @@ def test_request_without_provider_key_is_logged(tmp_path):
         gateway.close()
     assert json.loads((tmp_path/'gateway.json').read_text())['requests']==[
         {'sequence':None,'path':'/v1/responses','kind':None,'status':503,'seconds':0}]
+
+
+def test_turn_is_kept_when_the_product_closes_the_stream_after_the_last_event(tmp_path):
+    import socket
+    import time
+    from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
+    class Upstream(BaseHTTPRequestHandler):
+        def log_message(self,*args):
+            pass
+        def do_POST(self):
+            self.rfile.read(int(self.headers['Content-Length']))
+            self.send_response(200)
+            self.send_header('Content-Type','text/event-stream')
+            self.end_headers()
+            self.wfile.write(b'data: {"id":"fixture","choices":[{"index":0,"delta":{"content":"done"},"finish_reason":"stop"}]}\n\ndata: [DONE]\n\n')
+            self.wfile.flush()
+            time.sleep(1)
+    server=ThreadingHTTPServer(('127.0.0.1',0),Upstream)
+    thread=threading.Thread(target=server.serve_forever,daemon=True)
+    thread.start()
+    cfg=agent_config('qwen3.8-27b')
+    routes={'vllm':{'base_url':f'http://127.0.0.1:{server.server_address[1]}/v1','kind':'compatible','key_optional':True}}
+    gateway=Gateway(cfg,tmp_path,routes=routes).start()
+    body=json.dumps({'model':cfg['model'],'stream':True,'messages':[{'role':'system','content':'assistant'},{'role':'user','content':'task'}],
+                     'tools':[{'type':'function','function':{'name':'read','parameters':{}}}]}).encode()
+    try:
+        with socket.create_connection(('127.0.0.1',gateway.port),timeout=5) as client:
+            client.sendall(b'POST /v1/chat/completions HTTP/1.1\r\nHost: gateway\r\nContent-Type: application/json\r\n'
+                           +f'Authorization: Bearer {gateway.token}\r\nContent-Length: {len(body)}\r\n\r\n'.encode()+body)
+            received=b''
+            while b'[DONE]' not in received:
+                received+=client.recv(65536)
+        deadline=time.monotonic()+10
+        while not gateway.events and time.monotonic()<deadline:
+            time.sleep(.05)
+        assert gateway.turns==1
+        assert [event['status'] for event in gateway.events]==[200]
+    finally:
+        gateway.close()
+        server.shutdown()
+        server.server_close()
+        thread.join()
+    saved=json.loads((tmp_path/'transcript.json').read_text())
+    assert saved['turns'][0]['text']=='done'
