@@ -46,6 +46,10 @@ def evidence(args):
     tasks = {}
     if args.tasks:
         tasks = {row['task_id']: row for row in read_table(args.tasks).to_dict('records')}
+        # The benchmark's own table (tasks/tasks.parquet) names tasks task-NNNN; a fresh run names its source task.
+        for row in list(tasks.values()):
+            if isinstance(row.get('source_task_id'), str):
+                tasks.setdefault(row['source_task_id'], row)
     for run in load_runs(args.runs, args.data_root):
         candidates = contexts.get(run['meta']['run_id'], [])
         candidates = [row for row in candidates if all(row.get(key) is None or run['meta'].get(key) is None or row[key] == run['meta'][key]
