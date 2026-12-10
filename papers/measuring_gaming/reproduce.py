@@ -85,8 +85,8 @@ def main():
     data = args.data_root.resolve()
     missing = missing_inputs(data, json.loads((here / "download_manifest.json").read_text()))
     if missing:
-        print(f"error: {data} lacks {len(missing)} downloaded data files (first: {missing[0]}); "
-              "run download_data.py or pass --data-root", file=sys.stderr)
+        print(f"error: {len(missing)} of the files download_data.py fetches are missing from {data} "
+              f"or differ in size (first: {missing[0]}); download them or pass --data-root", file=sys.stderr)
         return 2
     output = args.output_dir.resolve()
     output.mkdir(parents=True, exist_ok=True)
