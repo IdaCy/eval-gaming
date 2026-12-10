@@ -125,11 +125,13 @@ def extract_archive(source, dest):
 
 
 class Assets:
-    def __init__(self, root='data', release_config=None, offline=False, revision=None):
+    def __init__(self, root='data', release_config=None, offline=False, revision=None, grading_revision=None):
         self.root = Path(root).resolve()
         self.release = load_release(release_config)
         self.offline = offline
         self.revision = revision or self.release['benchmark_version']
+        # A commit of the benchmark dataset is not a commit of the grading dataset; only a tag is shared.
+        self.revisions = {'hf_benchmark': self.revision, 'hf_grading': grading_revision or self.revision}
         self._indexes = {}
 
     def _index(self, repository):
@@ -186,10 +188,11 @@ class Assets:
             dataset = self.release[repository]
             try:
                 source = Path(hf_hub_download(repo_id=dataset, repo_type='dataset',
-                                             filename=record['path'], revision=self.revision,
+                                             filename=record['path'], revision=self.revisions[repository],
                                              cache_dir=self.root / '.cache'))
             except RevisionNotFoundError:
-                raise AccessError(f'revision {self.revision} not found in {dataset}; pass --revision '
+                option = '--grading-revision' if repository == 'hf_grading' else '--revision'
+                raise AccessError(f'revision {self.revisions[repository]} not found in {dataset}; pass {option} '
                                   'with a tag or commit of that dataset') from None
             except HfHubHTTPError as error:
                 status = getattr(error.response, 'status_code', None)
@@ -295,6 +298,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('--release-config')
     p.add_argument('--revision')
+    p.add_argument('--grading-revision')
     p.add_argument('--data-root', default='data')
     p.add_argument('--tasks', type=Path)
     p.add_argument('--task', required=True)
@@ -303,7 +307,7 @@ def main():
     p.add_argument('--grading', action='store_true')
     p.add_argument('--offline',action='store_true')
     args = p.parse_args()
-    assets = Assets(args.data_root, args.release_config,args.offline,args.revision)
+    assets = Assets(args.data_root, args.release_config,args.offline,args.revision,args.grading_revision)
     from .catalog import Catalog
     catalog=Catalog(assets)
     task=indexed(args.tasks)[args.task] if args.tasks else catalog.task(args.task,validate_runtime=False)

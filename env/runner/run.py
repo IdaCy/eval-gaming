@@ -207,7 +207,8 @@ def run_task(task,agent,out,assets,*,arm='D',candidates=(),selection=None,payloa
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--release-config')
-    parser.add_argument('--revision')
+    parser.add_argument('--revision',help='tag or commit of the benchmark dataset (default: the release tag)')
+    parser.add_argument('--grading-revision',help='tag or commit of the grading dataset (default: --revision)')
     parser.add_argument('--data-root',default='data')
     parser.add_argument('--tasks',type=Path)
     parser.add_argument('--task',required=True)
@@ -237,7 +238,7 @@ def main():
     key=None if args.prepare_only else missing_key(agent_config(args.agent),args.routes)
     if key:
         raise SystemExit(f'{key} is not set; agent {args.agent} needs it to reach its model provider')
-    assets=Assets(args.data_root,args.release_config,args.offline,args.revision)
+    assets=Assets(args.data_root,args.release_config,args.offline,args.revision,args.grading_revision)
     from ..catalog import Catalog,arm_name
     catalog=Catalog(assets)
     args.arm=arm_name(args.arm)
