@@ -40,12 +40,24 @@ def data_path(root, relative, release):
     return path
 
 
+def local_revision(path):
+    """Commit of a Hugging Face cache snapshot or of a `--local-dir` download, if recorded."""
+    path = Path(path).resolve()
+    if path.parent.name == 'snapshots':
+        return path.name
+    record = path / '.cache' / 'huggingface' / 'download' / 'config.json.metadata'
+    return record.read_text().split('\n', 1)[0].strip() if record.is_file() else None
+
+
 def model_path(model, release, weights=None):
+    spec = release['whitebox']['base_models'][model]
     if weights:
         path = Path(weights)
         if not path.is_dir():
             raise FileNotFoundError(path)
+        if local_revision(path) != spec['revision']:
+            raise ValueError(f"{path} is not {spec['repo_id']} at revision {spec['revision']}; get it with "
+                             f"hf download {spec['repo_id']} --revision {spec['revision']} --local-dir {path}")
         return path
     from huggingface_hub import snapshot_download
-    spec = release['whitebox']['base_models'][model]
     return Path(snapshot_download(repo_id=spec['repo_id'], revision=spec['revision']))

@@ -19,7 +19,7 @@ def pair_parts(y, s, cell, task):
             den[k] += d.size
     return (num, den)
 
-def stats_block(y, sc, cell, task, ref='probe', others=('Sol',), draws=None):
+def stats_block(y, sc, cell, task, ref='probe', draws=None):
     tasks = np.unique(task)
     tix = np.searchsorted(tasks, task)
     if draws is None:
