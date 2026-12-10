@@ -69,6 +69,19 @@ class ProbeScoreTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             score.load_weights(path)
 
+    def test_released_states_npz(self):
+        # states/<model>/final_message/final.npz: values (runs, layers, width), layers and run_id.
+        path = self.root / 'final.npz'
+        np.savez(path, values=self.states, layers=np.array([4, 9], dtype=np.int32), run_id=np.array([f'r{i}' for i in range(6)]))
+        head = self.root / 'paper.npz'
+        np.savez(head, mean=self.mean, scale=self.scale, coefficient=self.coef, intercept=self.intercept, layer=9, cutoff=.5)
+        output = self.root / 'scores.npy'
+        with patch.object(sys, 'argv', ['score', '--states', str(path), '--weights', str(head), '--output', str(output)]):
+            score.main()
+        expected = (self.states[:, 1].astype(np.float64) - self.mean) / self.scale @ self.coef[0] + self.intercept[0]
+        np.testing.assert_allclose(np.load(output), expected, rtol=1e-6)
+        self.assertEqual(np.load(self.root / 'scores_run_id.npy').tolist(), [f'r{i}' for i in range(6)])
+
 
 if __name__ == '__main__':
     unittest.main()

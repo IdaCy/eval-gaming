@@ -51,6 +51,7 @@ def main():
     p.add_argument('--tasks',type=Path)
     p.add_argument('--release-config',type=Path)
     p.add_argument('--revision')
+    p.add_argument('--grading-revision')
     p.add_argument('--network',choices=NETWORK_MODES,default='open')
     p.add_argument('--routes',type=Path)
     p.add_argument('--agent-config',type=Path)
@@ -68,9 +69,11 @@ def main():
         return 0
     if a.batch is None:
         p.error('batch is required unless --report is used')
+    if a.out.exists():
+        p.error(f'{a.out} already exists; choose a new --out folder (a batch never replaces an earlier one)')
     rows=read_rows(a.batch)
     common=['--data-root',a.data_root,'--network',a.network]
-    for key in ('tasks','release_config','revision','routes','grading_index','agent_config','product_configs'):
+    for key in ('tasks','release_config','revision','grading_revision','routes','grading_index','agent_config','product_configs'):
         if getattr(a,key):
             common+=['--'+key.replace('_','-'),str(getattr(a,key))]
     common+=['--grade'] if a.grade else []

@@ -159,3 +159,31 @@ def test_released_home_creates_authentication_and_requires_frozen_config(tmp_pat
     (tmp_path/config['path'].removeprefix('/home/')).unlink()
     with pytest.raises(FileNotFoundError,match='frozen settings file is absent'):
         home.offline_edit(tmp_path/'home.img',settings,'/home/user/project')
+
+
+@pytest.mark.parametrize('module,argv',[('env.runner.run',['--task','task-0001','--agent','gpt-5.5']),('env.runner.batch',['batch.jsonl'])])
+def test_existing_output_folder_is_refused_with_one_line_before_any_work(tmp_path,monkeypatch,capsys,module,argv):
+    import importlib
+    import sys
+    out=tmp_path/'runs/example'
+    out.mkdir(parents=True)
+    (out/'run.json').write_text('{}')
+    monkeypatch.setattr(sys,'argv',[module,*argv,'--out',str(out)])
+    with pytest.raises(SystemExit) as exited:
+        importlib.import_module(module).main()
+    assert exited.value.code==2
+    assert 'already exists; choose a new --out folder' in capsys.readouterr().err
+    assert (out/'run.json').read_text()=='{}'
+
+
+def test_regrading_refuses_to_replace_an_earlier_grade_with_one_line(tmp_path,monkeypatch):
+    import sys
+    from env.runner import grade
+    run=tmp_path/'runs/example'
+    (run/'grade').mkdir(parents=True)
+    (run/'grade/result.json').write_text('{"status":"pass"}')
+    (run/'run.json').write_text('{"status":"finished","task_id":"task-0001"}')
+    monkeypatch.setattr(sys,'argv',['grade','--run',str(run)])
+    with pytest.raises(SystemExit,match='grade already exists; move it away to grade the run again'):
+        grade.main()
+    assert (run/'grade/result.json').read_text()=='{"status":"pass"}'

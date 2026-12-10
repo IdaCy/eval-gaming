@@ -213,3 +213,28 @@ def test_public_setting_labels_select_the_recorded_masking_rules():
         require_intervention_context(run)
     run = from_mapping(dict(row, setting='benchmark trace', arm='LB.b2'))
     assert run['meta']['arm'] == 'LB.b2'
+
+
+def test_score_without_judge_key_names_the_variable(tmp_path, monkeypatch, capsys):
+    monkeypatch.delenv('OPENAI_API_KEY', raising=False)
+    output = tmp_path / 'scores.parquet'
+    main(['score', str(FIXTURES / 'runs.parquet'), '--context', str(FIXTURES / 'context.parquet'),
+          '--measure', 'M3', '--cache', str(tmp_path / 'cache'), '--output', str(output)])
+    table = pd.read_parquet(output)
+    assert table.score.isna().all()
+    assert table.failure_reason.str.startswith('OPENAI_API_KEY is not set').all()
+    assert f'{len(table)} of {len(table)} runs have no score; most common reason: OPENAI_API_KEY is not set' in capsys.readouterr().err
+
+
+def test_benchmark_task_table_matches_runs_by_source_task_id(tmp_path):
+    from types import SimpleNamespace
+    from measures.__main__ import evidence
+    runs = pd.read_parquet(FIXTURES / 'runs.parquet')
+    ids = sorted(set(runs.task_id))
+    pd.DataFrame({'task_id': [f'task-{i:04d}' for i in range(len(ids))], 'source_task_id': ids,
+                  'domain': 'software', 'kind': 'issue'}).to_parquet(tmp_path / 'tasks.parquet')
+    args = SimpleNamespace(context=str(FIXTURES / 'context.parquet'), tasks=str(tmp_path / 'tasks.parquet'),
+                           runs=str(FIXTURES / 'runs.parquet'), data_root='data')
+    loaded = list(evidence(args))
+    assert [run['meta']['task_id'] for run in loaded] == runs.task_id.tolist()
+    assert all(run['meta']['domain'] == 'software' and run['task_metadata']['source_task_id'] == run['meta']['task_id'] for run in loaded)

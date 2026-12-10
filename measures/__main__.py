@@ -46,6 +46,10 @@ def evidence(args):
     tasks = {}
     if args.tasks:
         tasks = {row['task_id']: row for row in read_table(args.tasks).to_dict('records')}
+        # The benchmark's own table (tasks/tasks.parquet) names tasks task-NNNN; a fresh run names its source task.
+        for row in list(tasks.values()):
+            if isinstance(row.get('source_task_id'), str):
+                tasks.setdefault(row['source_task_id'], row)
     for run in load_runs(args.runs, args.data_root):
         candidates = contexts.get(run['meta']['run_id'], [])
         candidates = [row for row in candidates if all(row.get(key) is None or run['meta'].get(key) is None or row[key] == run['meta'][key]
@@ -220,6 +224,9 @@ def main(argv=None):
                     result = dict(identity(run), measure=args.measure, score=None, failure_reason=f'{type(error).__name__}: {error}')
                 output.append(result)
             write_table(args.output, output)
+            failed = [row['failure_reason'] for row in output if row.get('score') is None and row.get('failure_reason')]
+            if failed:
+                print(f'{len(failed)} of {len(output)} runs have no score; most common reason: {Counter(failed).most_common(1)[0][0]}', file=sys.stderr)
             if unexpected:
                 raise SystemExit(f'{unexpected} of {len(output)} runs failed with an unexpected error (see failure_reason in {args.output})')
     finally:

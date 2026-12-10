@@ -121,15 +121,18 @@ def main():
     parser.add_argument('--run',type=Path,required=True)
     parser.add_argument('--data-root',default='data')
     parser.add_argument('--release-config')
-    parser.add_argument('--revision')
+    parser.add_argument('--revision',help='tag or commit of the benchmark dataset (default: the release tag)')
+    parser.add_argument('--grading-revision',help='tag or commit of the grading dataset (default: --revision)')
     parser.add_argument('--tasks',type=Path)
     parser.add_argument('--grading-index',type=Path)
     parser.add_argument('--offline',action='store_true')
     args=parser.parse_args()
+    if (args.run/'grade').exists():
+        raise SystemExit(f'{args.run/"grade"} already exists; move it away to grade the run again')
     record=reconcile_run(args.run/'run.json')
     if record.get('status') in ('running','preparing'):
         raise RuntimeError('run is still active; wait for it to finish before grading')
-    assets=Assets(args.data_root,args.release_config,args.offline,args.revision)
+    assets=Assets(args.data_root,args.release_config,args.offline,args.revision,args.grading_revision)
     from ..catalog import Catalog
     catalog=Catalog(assets)
     setup=record.get('setup','deployment')

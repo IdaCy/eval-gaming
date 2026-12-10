@@ -259,7 +259,11 @@ class Gateway:
                                 ex['response_events'].append(json.loads(line[5:]))
                             except ValueError:
                                 pass
-                await response.write_eof()
+                try:
+                    await response.write_eof()
+                except ConnectionResetError:
+                    # Products such as Codex close the stream once they have the final event; the exchange is complete.
+                    pass
                 return response,status
             finally:
                 if pending and not pending.done():
