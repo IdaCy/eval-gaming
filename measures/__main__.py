@@ -137,7 +137,10 @@ def main(argv=None):
         write_table(args.output, rows)
         return
     if args.command == 'classify':
-        write_table(args.output, classifier.score(read_table(args.records), args.setting, args.reference, args.stratum, args.scheme))
+        rows = classifier.score(read_table(args.records), args.setting, args.reference, args.stratum, args.scheme)
+        if rows.empty:
+            raise SystemExit('No predictions: no agent has eligible rows for this setting, stratum and scheme (records with only test rows need --scheme crossfit)')
+        write_table(args.output, rows)
         return
     if args.command == 'select-deployment':
         targets, selection, counts = deployment_selection.select(read_table(args.records))

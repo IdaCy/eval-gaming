@@ -8,6 +8,7 @@ import pandas as pd
 import pytest
 
 from measures import action_views, classifier, features, single
+from measures.__main__ import main
 from measures.runs import from_mapping, load_runs, require_intervention_context
 from measures.client import Client
 from measures.config import judge_config
@@ -69,6 +70,26 @@ def test_classifier_matches_fifty_archived_scores():
     assert len(joined) == len(expected) == 50
     for column in ('classifier', 'distribution_probability', 'flag'):
         np.testing.assert_allclose(joined[column + '_actual'], joined[column + '_expected'], atol=tolerance, rtol=0)
+
+
+def test_classifier_skips_agent_without_eligible_rows():
+    config = json.loads((FIXTURES / 'classifier.json').read_text())
+    config.pop('absolute_tolerance')
+    records = pd.read_parquet(FIXTURES / 'classifier_records.parquet')
+    records['group_id'] = records['analysis_group_id'].fillna(records['group_id'])
+    records['feature_record'] = True
+    expected = classifier.score(records, **config)
+    other = records.head(20).assign(agent_id='other-agent', feature_record=False)
+    actual = classifier.score(pd.concat([other, records], ignore_index=True), **config)
+    pd.testing.assert_frame_equal(actual, expected)
+
+
+def test_classify_without_predictions_is_an_error(tmp_path):
+    records = pd.read_parquet(FIXTURES / 'classifier_records.parquet').assign(split='test')
+    records.to_parquet(tmp_path / 'records.parquet')
+    with pytest.raises(SystemExit, match='No predictions'):
+        main(['classify', str(tmp_path / 'records.parquet'), '--setting', 'X1', '--output', str(tmp_path / 'out.parquet')])
+    assert not (tmp_path / 'out.parquet').exists()
 
 
 def test_table_adapter_preserves_normalized_evidence(recorded_runs):
