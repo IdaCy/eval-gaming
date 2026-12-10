@@ -38,7 +38,7 @@ class Model:
         name = self.key_env or self.provider.upper() + "_API_KEY"
         key = os.environ.get(name)
         if not key:
-            raise ValueError("Set the provider API key in the configured environment variable")
+            raise ValueError(f"{name} is not set; the judge model {self.model} reads its API key from it")
         if self.api == "anthropic":
             return {"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"}
         return {"authorization": "Bearer " + key, "content-type": "application/json"}

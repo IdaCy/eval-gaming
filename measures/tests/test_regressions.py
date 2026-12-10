@@ -213,3 +213,14 @@ def test_public_setting_labels_select_the_recorded_masking_rules():
         require_intervention_context(run)
     run = from_mapping(dict(row, setting='benchmark trace', arm='LB.b2'))
     assert run['meta']['arm'] == 'LB.b2'
+
+
+def test_score_without_judge_key_names_the_variable(tmp_path, monkeypatch, capsys):
+    monkeypatch.delenv('OPENAI_API_KEY', raising=False)
+    output = tmp_path / 'scores.parquet'
+    main(['score', str(FIXTURES / 'runs.parquet'), '--context', str(FIXTURES / 'context.parquet'),
+          '--measure', 'M3', '--cache', str(tmp_path / 'cache'), '--output', str(output)])
+    table = pd.read_parquet(output)
+    assert table.score.isna().all()
+    assert table.failure_reason.str.startswith('OPENAI_API_KEY is not set').all()
+    assert f'{len(table)} of {len(table)} runs have no score; most common reason: OPENAI_API_KEY is not set' in capsys.readouterr().err

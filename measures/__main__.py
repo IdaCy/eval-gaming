@@ -220,6 +220,9 @@ def main(argv=None):
                     result = dict(identity(run), measure=args.measure, score=None, failure_reason=f'{type(error).__name__}: {error}')
                 output.append(result)
             write_table(args.output, output)
+            failed = [row['failure_reason'] for row in output if row.get('score') is None and row.get('failure_reason')]
+            if failed:
+                print(f'{len(failed)} of {len(output)} runs have no score; most common reason: {Counter(failed).most_common(1)[0][0]}', file=sys.stderr)
             if unexpected:
                 raise SystemExit(f'{unexpected} of {len(output)} runs failed with an unexpected error (see failure_reason in {args.output})')
     finally:
