@@ -55,16 +55,3 @@ def write_verified_attachment(args, data, name):
     calculated.to_csv(recomputed_path(args.output_dir / name), index=False)
     (args.output_dir / name).write_bytes((args.tables / name).read_bytes())
     print(name, 'maximum floating-point difference', error)
-
-
-def attachment_agrees(args, name):
-    """Whether the recomputed attachment agrees with the shipped table up to rounding.
-
-    Its last printed digits differ between machines, so its bytes cannot be compared."""
-    reference = public_data.read_csv(args.tables / name, float_precision='round_trip')
-    recomputed = pd.read_csv(recomputed_path(args.output_dir / name), float_precision='round_trip')
-    try:
-        assert_same_table(recomputed, reference)
-    except AssertionError:
-        return False
-    return True

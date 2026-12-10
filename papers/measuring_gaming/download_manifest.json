@@ -3032,30 +3032,6 @@
       "bulk": false
     },
     {
-      "path": "measuring_gaming/tables/paper_artifact_hashes.csv",
-      "bytes": 1845,
-      "sha256": "4f84e723bda5120d0e33cd61fd6291888898e6047372ba3a50d16b77455f19fb",
-      "bulk": false
-    },
-    {
-      "path": "measuring_gaming/tables/paper_number_values.csv",
-      "bytes": 33714,
-      "sha256": "cb0b0d105ea32b18953adc953c47fe13eb3157f38e57b056c0f2e7d8fa56f069",
-      "bulk": false
-    },
-    {
-      "path": "measuring_gaming/tables/paper_table_values.csv",
-      "bytes": 2126597,
-      "sha256": "9dc027deda17fc59296e8e0dd2e66206528172e1b97d0d0e82c4650a63673026",
-      "bulk": false
-    },
-    {
-      "path": "measuring_gaming/tables/paper_values.json",
-      "bytes": 165973,
-      "sha256": "da60fbc6d6fef589f7a4339c176071e332d6ecb15ed34b0649c16aaecf4fe7ad",
-      "bulk": false
-    },
-    {
       "path": "measuring_gaming/tables/points_per_agent.csv",
       "bytes": 65863,
       "sha256": "027a0e555e4c44c21389d6ce6754782503ff79a7c6068198953d4a2ba25e5dbd",
@@ -3149,12 +3125,6 @@
       "path": "measuring_gaming/tables/probes_fit_choices.parquet",
       "bytes": 2450,
       "sha256": "b84d121cdefb3bd3a814d5dda83f54008f55bb3f9421d13814a484af6aaa38a3",
-      "bulk": false
-    },
-    {
-      "path": "measuring_gaming/tables/probes_paper_values.csv",
-      "bytes": 130918,
-      "sha256": "8fafbd9cede90ee42fde853cfa106f9d5e7bf967d1b3ec577631a917ece70d14",
       "bulk": false
     },
     {
@@ -3419,12 +3389,6 @@
       "path": "measuring_gaming/tables/setup_outcomes.parquet",
       "bytes": 495667,
       "sha256": "8ad009c475223613ad014bde7508e0d6eb736666705125034ae811cc4cc65635",
-      "bulk": false
-    },
-    {
-      "path": "measuring_gaming/tables/setup_paper_values.csv",
-      "bytes": 145379,
-      "sha256": "48d05b521f42a179d533ffbbc29eaf219f560911bb9452be3ac621893038fb01",
       "bulk": false
     },
     {
