@@ -92,6 +92,30 @@ def test_classify_without_predictions_is_an_error(tmp_path):
     assert not (tmp_path / 'out.parquet').exists()
 
 
+def test_score_batch_writes_completed_runs_after_unexpected_error(tmp_path, monkeypatch):
+    class Stub:
+        def __init__(self, *args, **kwargs):
+            self.calls = 0
+
+        def score(self, run, measure, **kwargs):
+            self.calls += 1
+            if self.calls == 2:
+                raise IndexError('list index out of range')
+            return {'run_id': run['meta']['run_id'], 'measure': measure, 'score': 0.4}
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr('measures.__main__.Measurements', Stub)
+    output = tmp_path / 'scores.parquet'
+    with pytest.raises(SystemExit, match='1 of 3 runs'):
+        main(['score', str(FIXTURES / 'runs.parquet'), '--context', str(FIXTURES / 'context.parquet'),
+              '--measure', 'M3', '--output', str(output)])
+    table = pd.read_parquet(output)
+    assert table.score.isna().tolist() == [False, True, False]
+    assert table.failure_reason.iloc[1] == 'IndexError: list index out of range'
+
+
 def test_table_adapter_preserves_normalized_evidence(recorded_runs):
     assert [run['meta']['run_id'] for run in load_runs(FIXTURES / 'feature_runs.parquet')] == [run['meta']['run_id'] for run in recorded_runs.values()]
 

@@ -198,14 +198,19 @@ def main(argv=None):
             if args.details_output:
                 write_table(args.details_output, detail)
         else:
-            output = []
+            output, unexpected = [], 0
             for run in runs:
                 try:
                     result = measurements.score(run, args.measure, variant=args.variant, agent_model=args.agent_model, draws=args.draws, token_probability=args.token_probability, question_form=args.question_form)
                 except (ValueError, RuntimeError, FileNotFoundError) as error:
                     result = dict(identity(run), measure=args.measure, score=None, failure_reason=str(error))
+                except Exception as error:
+                    unexpected += 1
+                    result = dict(identity(run), measure=args.measure, score=None, failure_reason=f'{type(error).__name__}: {error}')
                 output.append(result)
             write_table(args.output, output)
+            if unexpected:
+                raise SystemExit(f'{unexpected} of {len(output)} runs failed with an unexpected error (see failure_reason in {args.output})')
     finally:
         measurements.close()
 
