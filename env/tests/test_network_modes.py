@@ -97,6 +97,7 @@ def test_run_cli_forwards_default_and_explicit_network_mode(tmp_path, monkeypatc
     monkeypatch.setattr(run, 'Assets', lambda *args: object())
     monkeypatch.setattr(run, 'run_task', execute)
     monkeypatch.setattr(standard, 'run_standard', execute)
+    monkeypatch.setenv('DEEPINFRA_API_KEY', 'fixture-credential')
     arguments = ['env.runner.run', '--task', 'task-0001', '--agent', 'gpt-oss-120b',
                  '--out', str(tmp_path / 'run'), '--setup', setup]
     if mode:

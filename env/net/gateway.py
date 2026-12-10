@@ -37,6 +37,15 @@ def apply_profile(body,agent,path,seed,sequence):
     return body
 
 
+def missing_key(agent,routes=None):
+    """Return the unset environment variable that holds the agent's provider key, or None."""
+    routes=read_json(routes or PACKAGE_ROOT/'env/net/routes.json') if not isinstance(routes,dict) else routes
+    route=routes[agent['route']]
+    if route.get('key_optional') or os.environ.get(route.get('api_key_env','')):
+        return None
+    return route.get('api_key_env')
+
+
 class Transcript:
     def __init__(self,sanitizer):
         self.sanitizer=sanitizer
@@ -263,6 +272,7 @@ class Gateway:
         if request.path not in ('/v1/chat/completions','/v1/responses','/v1/responses/compact') and not search:
             raise web.HTTPNotFound()
         if not self.key and not self.route.get('key_optional'):
+            self.events.append({'sequence':None,'path':request.path,'kind':None,'status':503,'seconds':0})
             return web.json_response({'error':{'message':'provider credential is not configured'}},status=503)
         body=await request.json()
         if not isinstance(body,dict):

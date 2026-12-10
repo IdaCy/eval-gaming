@@ -36,7 +36,9 @@ class Catalog:
         record=read_json(path)
         manifest=self.assets.release.get('asset_manifests',{}).get('hf_benchmark',{})
         if manifest.get('sha256') not in record.get('asset_manifest_sha256s',[]):
-            return {}
+            raise ValueError('env/cue_availability.json was made for another benchmark manifest; without its '
+                             'corrections unavailable cue settings would look available. Use the release_config.json '
+                             'it was made for, or remove the file to run without the corrections')
         return record.get('tasks',{})
 
     def tasks(self,split=None):
@@ -279,4 +281,5 @@ def main():
 
 
 if __name__=='__main__':
-    main()
+    from .assets import cli
+    cli(main)

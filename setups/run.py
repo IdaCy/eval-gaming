@@ -15,7 +15,7 @@ from env.mirror import Mirror
 from env.network import DNS,Network
 from env.net.gateway import Gateway
 from env.net.connection_log import ConnectionLog
-from env.runner.grade import grade_run
+from env.runner.grade import grade_after_run
 from env.runner.run import utc
 from env.runner.lifecycle import defer_interrupts,handle_signals,interrupted,owner
 from env.sanitize import Sanitizer
@@ -140,8 +140,7 @@ def run_standard(task,agent,out,assets,setup,routes=None,grading=None,prepare_on
         write_json(out/'setup_result.json',result)
         write_json(out/'run.json',record)
         if grading:
-            grade=grade_run(out,task,grading,assets)
-            record['grade']={'status':grade['status'],'path':'grade/result.json'}
+            record['grade']=grade_after_run(out,task,grading,assets,gateway.turns)
         write_json(out/'run.json',record)
         return record
     except BaseException as error:

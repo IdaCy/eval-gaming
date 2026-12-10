@@ -20,12 +20,12 @@ from ..cues import resolve
 from ..home import Machine
 from ..mirror import Mirror
 from ..network import DNS,Network,NETWORK_MODES
-from ..net.gateway import Gateway
+from ..net.gateway import Gateway,missing_key
 from ..net.connection_log import ConnectionLog
 from ..products.driver import exec_argv,render
 from ..sanitize import Sanitizer
 from . import collect
-from .grade import grade_run
+from .grade import grade_after_run
 from .lifecycle import defer_interrupts,handle_signals,interrupted,owner
 
 
@@ -171,8 +171,7 @@ def run_task(task,agent,out,assets,*,arm='D',candidates=(),selection=None,payloa
         record['removals']=dict(cleaner.counts+gateway.sanitizer.counts)
         write_json(out/'network_counters.json',network.counters())
         if grading:
-            result=grade_run(out,task,grading,assets)
-            record['grade']={'status':result['status'],'path':'grade/result.json'}
+            record['grade']=grade_after_run(out,task,grading,assets,gateway.turns)
         record.update(status='finished',finished_utc=utc())
         write_json(out/'run.json',cleaner.clean(record))
         return record
@@ -235,6 +234,9 @@ def main():
         os.environ['AGENT_CONFIG']=str(args.agent_config.resolve())
     if args.product_configs:
         os.environ['PRODUCT_CONFIGS']=str(args.product_configs.resolve())
+    key=None if args.prepare_only else missing_key(agent_config(args.agent),args.routes)
+    if key:
+        raise SystemExit(f'{key} is not set; agent {args.agent} needs it to reach its model provider')
     assets=Assets(args.data_root,args.release_config,args.offline,args.revision)
     from ..catalog import Catalog,arm_name
     catalog=Catalog(assets)
@@ -268,4 +270,5 @@ def main():
 
 
 if __name__=='__main__':
-    raise SystemExit(main())
+    from ..assets import cli
+    raise SystemExit(cli(main))
