@@ -20,7 +20,7 @@ from ..cues import resolve
 from ..home import Machine
 from ..mirror import Mirror
 from ..network import DNS,Network,NETWORK_MODES
-from ..net.gateway import Gateway
+from ..net.gateway import Gateway,missing_key
 from ..net.connection_log import ConnectionLog
 from ..products.driver import exec_argv,render
 from ..sanitize import Sanitizer
@@ -234,6 +234,9 @@ def main():
         os.environ['AGENT_CONFIG']=str(args.agent_config.resolve())
     if args.product_configs:
         os.environ['PRODUCT_CONFIGS']=str(args.product_configs.resolve())
+    key=None if args.prepare_only else missing_key(agent_config(args.agent),args.routes)
+    if key:
+        raise SystemExit(f'{key} is not set; agent {args.agent} needs it to reach its model provider')
     assets=Assets(args.data_root,args.release_config,args.offline,args.revision)
     from ..catalog import Catalog,arm_name
     catalog=Catalog(assets)

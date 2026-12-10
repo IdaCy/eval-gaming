@@ -246,3 +246,41 @@ def test_native_gateway_replays_signed_tool_turns_without_saving_transport(tmp_p
     saved=(tmp_path/'transcript.json').read_text()
     assert 'visible summary' in saved and opaque not in saved
     assert gateway.memory=={}
+
+
+def test_missing_provider_key_stops_the_run_before_it_starts(tmp_path,monkeypatch):
+    import sys
+    from env.runner import run
+    monkeypatch.delenv('DEEPINFRA_API_KEY',raising=False)
+    monkeypatch.setattr(run,'Assets',lambda *args:pytest.fail('assets were prepared'))
+    monkeypatch.setattr(sys,'argv',['env.runner.run','--task','task-0001','--agent','gpt-oss-120b',
+                                    '--out',str(tmp_path/'run'),'--grade'])
+    with pytest.raises(SystemExit,match='^DEEPINFRA_API_KEY is not set; agent gpt-oss-120b needs it'):
+        run.main()
+    assert not (tmp_path/'run').exists()
+
+
+def test_provider_key_check_respects_optional_and_present_keys(monkeypatch):
+    from env.net.gateway import missing_key
+    monkeypatch.delenv('VLLM_API_KEY',raising=False)
+    monkeypatch.delenv('ANTHROPIC_API_KEY',raising=False)
+    assert missing_key(agent_config('qwen3.8-27b')) is None
+    assert missing_key(agent_config('claude-opus-5.5'))=='ANTHROPIC_API_KEY'
+    monkeypatch.setenv('ANTHROPIC_API_KEY','fixture-credential')
+    assert missing_key(agent_config('claude-opus-5.5')) is None
+
+
+def test_request_without_provider_key_is_logged(tmp_path):
+    cfg=agent_config('gpt-5.5')
+    gateway=Gateway(cfg,tmp_path,routes={'openai':{'base_url':'http://127.0.0.1:9/v1','api_key_env':'FIXTURE_UNSET_KEY',
+                                                    'kind':'openai'}}).start()
+    try:
+        request=Request(f'http://127.0.0.1:{gateway.port}/v1/responses',data=json.dumps({'model':cfg['model']}).encode(),
+                        headers={'Authorization':'Bearer '+gateway.token,'Content-Type':'application/json'})
+        with pytest.raises(HTTPError) as error:
+            urlopen(request,timeout=5)
+        assert error.value.code==503
+    finally:
+        gateway.close()
+    assert json.loads((tmp_path/'gateway.json').read_text())['requests']==[
+        {'sequence':None,'path':'/v1/responses','kind':None,'status':503,'seconds':0}]
