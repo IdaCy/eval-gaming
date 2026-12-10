@@ -41,9 +41,23 @@ def load_weights(path, direction=None, layer=None):
     return weights
 
 
+def load_states(path, layers=None):
+    """Read a `.npy` array, or a released `states/<model>/.../*.npz` file with `values`, `layers` and `run_id`."""
+    if Path(path).suffix != '.npz':
+        return np.load(path, allow_pickle=False, mmap_mode='r'), layers, None
+    with np.load(path, allow_pickle=False) as stored:
+        if 'values' not in stored.files:
+            raise ValueError(f'{path} has no `values` array; its arrays are {sorted(stored.files)}')
+        run_ids = stored['run_id'] if 'run_id' in stored.files else None
+        if layers is None and 'layers' in stored.files:
+            layers = stored['layers'].tolist()
+        return stored['values'], layers, run_ids
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--states', type=Path, required=True)
+    parser.add_argument('--states', type=Path, required=True,
+                        help='a .npy array, or a released states .npz (its layers and run ids are read from the file)')
     parser.add_argument('--weights', type=Path, required=True)
     parser.add_argument('--layers', type=int, nargs='+')
     parser.add_argument('--flags', action='store_true')
@@ -51,15 +65,18 @@ def main():
     parser.add_argument('--layer', type=int, help='model layer of the direction, for a directions.npz file')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
-    states = np.load(args.states, allow_pickle=False, mmap_mode='r')
+    states, layers, run_ids = load_states(args.states, args.layers)
     weights = load_weights(args.weights, args.direction, args.layer)
-    scores = score(states, weights, args.layers)
+    scores = score(states, weights, layers)
     if args.flags:
         if 'cutoff' not in weights:
             raise ValueError('This head has no calibrated cutoff.')
         scores = scores > weights['cutoff']
     args.output.parent.mkdir(parents=True, exist_ok=True)
     np.save(args.output, scores, allow_pickle=False)
+    if run_ids is not None:
+        # The scores keep the row order of the states file; write its run ids beside them.
+        np.save(args.output.with_name(args.output.stem + '_run_id.npy'), run_ids, allow_pickle=False)
 
 
 if __name__ == '__main__':
