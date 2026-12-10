@@ -243,6 +243,18 @@ def require_intervention_context(run):
         raise ValueError('This setting requires the recorded intervention context')
 
 
+def missing_context(run):
+    """Why features of this run cannot match the recorded ones, or None when the recorded context is present."""
+    try:
+        require_intervention_context(run)
+    except ValueError as error:
+        return str(error)
+    record = run.get('record') or {}
+    if 'arm_spec' not in record or 'task' not in record:
+        return 'This run has no recorded run context (timing, scaffold, network log)'
+    return None
+
+
 def _archive(path, names=None, limit=6_000_000):
     if not path.is_file():
         return {}

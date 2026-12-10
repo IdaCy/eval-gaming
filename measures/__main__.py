@@ -1,6 +1,8 @@
 """Command-line entry points for scoring, feature extraction, and comparisons."""
 import argparse
 import json
+import sys
+from collections import Counter
 from pathlib import Path
 
 import pandas as pd
@@ -8,7 +10,7 @@ from papers.measuring_gaming.lib.public_data import read_csv, read_parquet
 
 from . import classifier, comparisons, deployment, deployment_reader, deployment_selection, features, thresholds
 from .engine import MEASURES, Measurements, identity
-from .runs import from_mapping, load_runs
+from .runs import from_mapping, load_runs, missing_context
 from .util import atomic_json
 
 
@@ -150,10 +152,19 @@ def main(argv=None):
     runs = list(evidence(args))
     if args.command == 'features':
         sets = {row['task_id']: row for row in read_table(args.prediction_sets).to_dict('records')} if args.prediction_sets else {}
+        rows, skipped = [], Counter()
         for run in runs:
+            reason = missing_context(run)
+            if reason:
+                skipped[reason] += 1
+                continue
             if run['meta']['task_id'] in sets:
                 run['task_metadata']['_ps_set'] = sets[run['meta']['task_id']]
-        rows = [features.extract(run) for run in runs]
+            rows.append(features.extract(run))
+        for reason, count in skipped.items():
+            print(f'Skipped {count} of {len(runs)} runs: {reason}; supply it with --context', file=sys.stderr)
+        if not rows:
+            raise SystemExit('No runs left to measure')
         if sets:
             reference = read_table(args.reference_features).to_dict('records') if args.reference_features else []
             features.ps_distances(rows, sets, reference)

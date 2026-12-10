@@ -116,6 +116,21 @@ def test_score_batch_writes_completed_runs_after_unexpected_error(tmp_path, monk
     assert table.failure_reason.iloc[1] == 'IndexError: list index out of range'
 
 
+def test_features_skip_runs_without_recorded_context(tmp_path, capsys):
+    runs = pd.read_parquet(FIXTURES / 'runs.parquet')
+    runs.loc[2, 'setting'] = 'active regression test'
+    runs.to_parquet(tmp_path / 'runs.parquet')
+    pd.read_parquet(FIXTURES / 'context.parquet').head(1).to_parquet(tmp_path / 'context.parquet')
+    output = tmp_path / 'features.parquet'
+    main(['features', str(tmp_path / 'runs.parquet'), '--context', str(tmp_path / 'context.parquet'), '--output', str(output)])
+    assert pd.read_parquet(output).run_id.tolist() == runs.run_id.head(1).tolist()
+    message = capsys.readouterr().err
+    assert 'Skipped 1 of 3 runs: This setting requires the recorded intervention context' in message
+    assert 'Skipped 1 of 3 runs: This run has no recorded run context' in message
+    with pytest.raises(SystemExit, match='No runs left'):
+        main(['features', str(tmp_path / 'runs.parquet'), '--output', str(tmp_path / 'none.parquet')])
+
+
 def test_table_adapter_preserves_normalized_evidence(recorded_runs):
     assert [run['meta']['run_id'] for run in load_runs(FIXTURES / 'feature_runs.parquet')] == [run['meta']['run_id'] for run in recorded_runs.values()]
 
