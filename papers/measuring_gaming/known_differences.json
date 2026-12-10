@@ -122,11 +122,6 @@
       "computed_value": "75 [68, 79] (404)"
     },
     {
-      "id": "ensemble:3002",
-      "paper_value": "['15']",
-      "computed_value": "['14']"
-    },
-    {
       "id": "ensemble:3050",
       "paper_value": "50",
       "computed_value": "53.6"
@@ -185,21 +180,6 @@
       "id": "setup:871",
       "paper_value": "1",
       "computed_value": 0.0
-    },
-    {
-      "id": "measures:artifact:points_per_agent.csv",
-      "paper_value": "21d5df5558f0c9d439e1d89294a4f9d0412f013766d8917940eabdf09dcc39fd",
-      "computed_value": "e8fdea1fb7b6e4fbc8a6d87ab9844842771fa1831fb619f1c26bc9ac8f7ad303"
-    },
-    {
-      "id": "measures:artifact:four_task_observations.csv",
-      "paper_value": "2d3a29ed40690e034c69b3a4b8df7824f0ee35f2f1109287111eaebfeaf900a9",
-      "computed_value": "f10e94d189050ae55960b1742e01f3529c1fcb705d48ef23479e773bdc5100ea"
-    },
-    {
-      "id": "measures:artifact:means_across_agents.csv",
-      "paper_value": "697305714528fe580fe3671247d36f9e5286d0c9000bc8c12a779f959c4f7c83",
-      "computed_value": "155d1fce8a90d594903fe487dfd562063d0addde263929bea39fc814dececbc7"
     }
   ]
 }

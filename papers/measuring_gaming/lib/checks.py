@@ -17,6 +17,11 @@ REPORTS = {
     "confessions": "confessions_paper_checks.json",
     "probes": "check_probes.csv",
 }
+# Further files that read_actual takes values from.
+ARTIFACTS = {
+    "setup": "fig_1_measuring_gaming_compact.pdf",
+    "measures": "measure_artifact_checks.csv",
+}
 
 
 def identifier(area, index, field=None):
@@ -32,10 +37,10 @@ def read_actual(area, directory):
     frame = pd.read_csv(path, keep_default_na=False, float_precision="round_trip")
     values = {identifier(area, i): row["reproduced_value"] for i, row in enumerate(frame.to_dict("records"))}
     if area == "setup":
-        name = "fig_1_measuring_gaming_compact.pdf"
+        name = ARTIFACTS["setup"]
         values[f"setup:artifact:{name}"] = hashlib.sha256((Path(directory) / name).read_bytes()).hexdigest()
     if area == "measures":
-        artifacts = pd.read_csv(Path(directory) / "measure_artifact_checks.csv", keep_default_na=False)
+        artifacts = pd.read_csv(Path(directory) / ARTIFACTS["measures"], keep_default_na=False)
         values.update({f"measures:artifact:{row.output}": row.reproduced_sha256 for row in artifacts.itertuples()})
     return values
 

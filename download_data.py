@@ -1,8 +1,15 @@
 """Download the public inputs for the paper analyses."""
 import argparse
+import sys
 from pathlib import Path
 
 from huggingface_hub import snapshot_download
+from huggingface_hub.errors import HfHubHTTPError, RepositoryNotFoundError, RevisionNotFoundError
+
+
+class DownloadError(ValueError):
+    """A download that cannot be used, with advice on what to do."""
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -11,7 +18,10 @@ def main():
     parser.add_argument("--include-bulk", action="store_true", help="Also download the files marked as bulk.")
     parser.add_argument("--paper", choices=("measuring_gaming",), default="measuring_gaming")
     args = parser.parse_args()
-    print(download_measuring_gaming(args.data, args.revision, args.include_bulk))
+    try:
+        print(download_measuring_gaming(args.data, args.revision, args.include_bulk))
+    except DownloadError as error:
+        sys.exit(f"error: {error}")
 
 
 def download_measuring_gaming(destination, revision="main", include_bulk=False, *, config_path=None, manifest_path=None):
@@ -28,18 +38,31 @@ def download_measuring_gaming(destination, revision="main", include_bulk=False, 
         path = Path(record["path"])
         if path.is_absolute() or ".." in path.parts or not path.parts or path.parts[0] != config["paper_slug"]:
             raise ValueError("Invalid paper manifest path")
-    snapshot_download(repo_id=config[manifest["repo_key"]], repo_type="dataset", revision=revision,
-                      local_dir=destination, allow_patterns=[record["path"] for record in selected])
+    repo = config[manifest["repo_key"]]
+    access = (f"if you have not yet, accept the dataset terms at https://huggingface.co/datasets/{repo} "
+              "and log in with `hf auth login` or set HF_TOKEN")
+    changed = f"the files at revision {revision!r} are not the ones this code expects; pass the matching dataset revision with --revision"
+    try:
+        snapshot_download(repo_id=repo, repo_type="dataset", revision=revision,
+                          local_dir=destination, allow_patterns=[record["path"] for record in selected])
+    except RevisionNotFoundError as error:
+        raise DownloadError(f"{repo} has no revision {revision!r}; pass an existing branch, tag or commit with --revision") from error
+    except HfHubHTTPError as error:
+        if isinstance(error, RepositoryNotFoundError) or getattr(error.response, "status_code", None) in (401, 403):
+            raise DownloadError(f"cannot download {repo}; {access}") from error
+        raise
     for record in selected:
         path = destination / record["path"]
+        if not path.is_file():
+            raise DownloadError(f"{record['path']} was not downloaded; {access}, or pass a revision that has it with --revision")
         if path.stat().st_size != record["bytes"]:
-            raise ValueError("Downloaded size differs: " + record["path"])
+            raise DownloadError(f"Downloaded size differs: {record['path']}; {changed}")
         digest = hashlib.sha256()
         with path.open("rb") as stream:
             for chunk in iter(lambda: stream.read(8 * 1024 * 1024), b""):
                 digest.update(chunk)
         if digest.hexdigest() != record["sha256"]:
-            raise ValueError("Downloaded checksum differs: " + record["path"])
+            raise DownloadError(f"Downloaded checksum differs: {record['path']}; {changed}")
     return destination
 
 

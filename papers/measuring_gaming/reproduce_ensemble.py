@@ -12,7 +12,7 @@ def main():
     p.add_argument("--data-root",type=Path,default=Path("data"))
     p.add_argument("--output-dir",type=Path,default=Path("build/measuring_gaming"))
     p.add_argument("--release-config",type=Path,default=Path(__file__).resolve().parents[2]/"release_config.json")
-    p.add_argument("--refit",action="store_true")
+    p.add_argument("--refit",action="store_true",help="refit the ensemble first; needs measures/ensemble/requirements.txt, which adds PyTorch")
     p.add_argument("--threads",type=int,default=4)
     p.add_argument("--strict",action="store_true")
     a=p.parse_args();here=Path(__file__).resolve().parent

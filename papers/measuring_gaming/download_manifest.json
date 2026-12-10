@@ -2,6 +2,12 @@
   "repo_key": "hf_runs",
   "files": [
     {
+      "path": "measuring_gaming/SCHEMA.json",
+      "bytes": 728552,
+      "sha256": "9adca0af78dae7ad8dfb3f482095268606e740b635e7a21dfd70a85ba149684c",
+      "bulk": false
+    },
+    {
       "path": "measuring_gaming/agents.json",
       "bytes": 7485,
       "sha256": "f8d5b237cc3263e0585725de799554c76235fab908408463f24aee1a2aaadd7b",

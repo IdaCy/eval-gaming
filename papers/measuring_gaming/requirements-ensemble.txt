@@ -4,5 +4,4 @@ pyarrow==26.0.1
 scipy==1.18.1
 matplotlib==3.11.2
 scikit-learn==1.9.1
-torch==2.15.0
 threadpoolctl==3.8.0
