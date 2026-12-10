@@ -28,6 +28,12 @@ def fixture_assets(root, **kwargs):
     return Assets(root,path,**kwargs)
 
 
+@pytest.fixture
+def no_overlay(monkeypatch):
+    """Fixture datasets have their own manifest, which the shipped cue overlay does not cover."""
+    monkeypatch.setattr(Catalog,'availability_corrections',lambda self:{})
+
+
 def test_cached_metadata_and_manifest_are_verified(tmp_path):
     path=tmp_path/'benchmark/metadata.json'
     path.parent.mkdir()
@@ -60,7 +66,7 @@ def test_fetch_uses_configured_revision_and_ignores_old_descriptor_pin(tmp_path,
 
 
 @pytest.mark.parametrize('setup',['benchmark','sandbox','mini'])
-def test_standard_data_without_grader_is_refused_before_preparing(tmp_path,setup):
+def test_standard_data_without_grader_is_refused_before_preparing(tmp_path,setup,no_overlay):
     import pyarrow as pa
     import pyarrow.parquet as pq
     from setups.run import run_standard
@@ -166,7 +172,7 @@ def test_registry_index_checks_content_addressed_metadata(tmp_path):
 
 @pytest.mark.parametrize('grading_path', ['graders/fixture__issue-1', 'graders/task-9999',
                                         'restricted/fixture__issue-1/grader', 'restricted/task-9999/grader'])
-def test_catalog_uses_packaged_task_ids_and_gated_grader_layout(tmp_path,grading_path):
+def test_catalog_uses_packaged_task_ids_and_gated_grader_layout(tmp_path,grading_path,no_overlay):
     import pyarrow as pa
     import pyarrow.parquet as pq
     root=tmp_path/'benchmark'
@@ -250,6 +256,9 @@ def test_cue_availability_is_bound_to_asset_manifest(tmp_path,monkeypatch):
     assets.release['asset_manifests']['hf_benchmark']['sha256']='b'*64
     assert not catalog.tasks()[0]['cue_control_availability'][0]['available']
     assets.release['asset_manifests']['hf_benchmark']['sha256']='c'*64
+    with pytest.raises(ValueError,match='another benchmark manifest'):
+        catalog.tasks()
+    (tmp_path/'env/cue_availability.json').unlink()
     assert catalog.tasks()[0]['cue_control_availability'][0]['available']
     assert catalog.tasks('train')==[]
 
