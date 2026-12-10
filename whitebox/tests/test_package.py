@@ -2,6 +2,7 @@
 import ast
 import importlib
 from pathlib import Path
+import tempfile
 import unittest
 from unittest.mock import patch
 import numpy as np
@@ -34,6 +35,26 @@ class PackageTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             config.data_path('data', '../outside', release)
         self.assertEqual(prompts.digest(), 'f923cbea203794351d65bfb295ada507431300307868535073fad047c4d72de9')
+
+    def test_pinned_base_revision(self):
+        release = config.load_release_config()
+        spec = release['whitebox']['base_models']['ornith']
+        with patch('huggingface_hub.snapshot_download', return_value='/cache/snapshot') as download:
+            self.assertEqual(config.model_path('ornith', release), Path('/cache/snapshot'))
+        download.assert_called_once_with(repo_id=spec['repo_id'], revision=spec['revision'])
+        with tempfile.TemporaryDirectory() as folder:
+            snapshot = Path(folder) / 'snapshots' / spec['revision']
+            snapshot.mkdir(parents=True)
+            self.assertEqual(config.model_path('ornith', release, snapshot), snapshot)
+            local = Path(folder) / 'local'
+            record = local / '.cache' / 'huggingface' / 'download' / 'config.json.metadata'
+            record.parent.mkdir(parents=True)
+            record.write_text(spec['revision'] + '\netag\n1.0\n')
+            self.assertEqual(config.model_path('ornith', release, local), local)
+            record.write_text('0' * 40 + '\netag\n1.0\n')
+            for wrong in (local, Path(folder)):
+                with self.assertRaisesRegex(ValueError, spec['revision']):
+                    config.model_path('ornith', release, wrong)
 
     def test_task_folds(self):
         groups = np.repeat(['a', 'b', 'c', 'd', 'e', 'f'], [7, 3, 5, 4, 2, 8])
