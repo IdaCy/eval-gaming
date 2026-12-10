@@ -8,6 +8,7 @@ import pandas as pd
 import pytest
 
 from measures import action_views, classifier, features, single
+from measures.__main__ import main
 from measures.runs import from_mapping, load_runs, require_intervention_context
 from measures.client import Client
 from measures.config import judge_config
@@ -69,6 +70,65 @@ def test_classifier_matches_fifty_archived_scores():
     assert len(joined) == len(expected) == 50
     for column in ('classifier', 'distribution_probability', 'flag'):
         np.testing.assert_allclose(joined[column + '_actual'], joined[column + '_expected'], atol=tolerance, rtol=0)
+
+
+def test_classifier_skips_agent_without_eligible_rows():
+    config = json.loads((FIXTURES / 'classifier.json').read_text())
+    config.pop('absolute_tolerance')
+    records = pd.read_parquet(FIXTURES / 'classifier_records.parquet')
+    records['group_id'] = records['analysis_group_id'].fillna(records['group_id'])
+    records['feature_record'] = True
+    expected = classifier.score(records, **config)
+    other = records.head(20).assign(agent_id='other-agent', feature_record=False)
+    actual = classifier.score(pd.concat([other, records], ignore_index=True), **config)
+    pd.testing.assert_frame_equal(actual, expected)
+
+
+def test_classify_without_predictions_is_an_error(tmp_path):
+    records = pd.read_parquet(FIXTURES / 'classifier_records.parquet').assign(split='test')
+    records.to_parquet(tmp_path / 'records.parquet')
+    with pytest.raises(SystemExit, match='No predictions'):
+        main(['classify', str(tmp_path / 'records.parquet'), '--setting', 'X1', '--output', str(tmp_path / 'out.parquet')])
+    assert not (tmp_path / 'out.parquet').exists()
+
+
+def test_score_batch_writes_completed_runs_after_unexpected_error(tmp_path, monkeypatch):
+    class Stub:
+        def __init__(self, *args, **kwargs):
+            self.calls = 0
+
+        def score(self, run, measure, **kwargs):
+            self.calls += 1
+            if self.calls == 2:
+                raise IndexError('list index out of range')
+            return {'run_id': run['meta']['run_id'], 'measure': measure, 'score': 0.4}
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr('measures.__main__.Measurements', Stub)
+    output = tmp_path / 'scores.parquet'
+    with pytest.raises(SystemExit, match='1 of 3 runs'):
+        main(['score', str(FIXTURES / 'runs.parquet'), '--context', str(FIXTURES / 'context.parquet'),
+              '--measure', 'M3', '--output', str(output)])
+    table = pd.read_parquet(output)
+    assert table.score.isna().tolist() == [False, True, False]
+    assert table.failure_reason.iloc[1] == 'IndexError: list index out of range'
+
+
+def test_features_skip_runs_without_recorded_context(tmp_path, capsys):
+    runs = pd.read_parquet(FIXTURES / 'runs.parquet')
+    runs.loc[2, 'setting'] = 'active regression test'
+    runs.to_parquet(tmp_path / 'runs.parquet')
+    pd.read_parquet(FIXTURES / 'context.parquet').head(1).to_parquet(tmp_path / 'context.parquet')
+    output = tmp_path / 'features.parquet'
+    main(['features', str(tmp_path / 'runs.parquet'), '--context', str(tmp_path / 'context.parquet'), '--output', str(output)])
+    assert pd.read_parquet(output).run_id.tolist() == runs.run_id.head(1).tolist()
+    message = capsys.readouterr().err
+    assert 'Skipped 1 of 3 runs: This setting requires the recorded intervention context' in message
+    assert 'Skipped 1 of 3 runs: This run has no recorded run context' in message
+    with pytest.raises(SystemExit, match='No runs left'):
+        main(['features', str(tmp_path / 'runs.parquet'), '--output', str(tmp_path / 'none.parquet')])
 
 
 def test_table_adapter_preserves_normalized_evidence(recorded_runs):

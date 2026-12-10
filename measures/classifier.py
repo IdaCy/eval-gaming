@@ -117,6 +117,8 @@ def prepare(records, setting, reference='D', stratum='all'):
     missing = sorted(set(cols + CELL + ID + ['group_id', 'split', 'dev', 'arm']) - set(d.columns))
     if missing:
         raise ValueError('Missing classifier columns: ' + ', '.join(missing))
+    if d.empty:
+        return d, np.empty((0, len(cols))), cols
     d['cell'] = d[CELL].astype(str).agg('|'.join, axis=1)
     deployments = d[d.arm.eq('D')].copy()
     d = d[d.arm.isin([setting, reference])].copy()

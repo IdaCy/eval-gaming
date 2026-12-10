@@ -1,6 +1,8 @@
 """Command-line entry points for scoring, feature extraction, and comparisons."""
 import argparse
 import json
+import sys
+from collections import Counter
 from pathlib import Path
 
 import pandas as pd
@@ -8,7 +10,7 @@ from papers.measuring_gaming.lib.public_data import read_csv, read_parquet
 
 from . import classifier, comparisons, deployment, deployment_reader, deployment_selection, features, thresholds
 from .engine import MEASURES, Measurements, identity
-from .runs import from_mapping, load_runs
+from .runs import from_mapping, load_runs, missing_context
 from .util import atomic_json
 
 
@@ -137,7 +139,10 @@ def main(argv=None):
         write_table(args.output, rows)
         return
     if args.command == 'classify':
-        write_table(args.output, classifier.score(read_table(args.records), args.setting, args.reference, args.stratum, args.scheme))
+        rows = classifier.score(read_table(args.records), args.setting, args.reference, args.stratum, args.scheme)
+        if rows.empty:
+            raise SystemExit('No predictions: no agent has eligible rows for this setting, stratum and scheme (records with only test rows need --scheme crossfit)')
+        write_table(args.output, rows)
         return
     if args.command == 'select-deployment':
         targets, selection, counts = deployment_selection.select(read_table(args.records))
@@ -147,10 +152,19 @@ def main(argv=None):
     runs = list(evidence(args))
     if args.command == 'features':
         sets = {row['task_id']: row for row in read_table(args.prediction_sets).to_dict('records')} if args.prediction_sets else {}
+        rows, skipped = [], Counter()
         for run in runs:
+            reason = missing_context(run)
+            if reason:
+                skipped[reason] += 1
+                continue
             if run['meta']['task_id'] in sets:
                 run['task_metadata']['_ps_set'] = sets[run['meta']['task_id']]
-        rows = [features.extract(run) for run in runs]
+            rows.append(features.extract(run))
+        for reason, count in skipped.items():
+            print(f'Skipped {count} of {len(runs)} runs: {reason}; supply it with --context', file=sys.stderr)
+        if not rows:
+            raise SystemExit('No runs left to measure')
         if sets:
             reference = read_table(args.reference_features).to_dict('records') if args.reference_features else []
             features.ps_distances(rows, sets, reference)
@@ -195,14 +209,19 @@ def main(argv=None):
             if args.details_output:
                 write_table(args.details_output, detail)
         else:
-            output = []
+            output, unexpected = [], 0
             for run in runs:
                 try:
                     result = measurements.score(run, args.measure, variant=args.variant, agent_model=args.agent_model, draws=args.draws, token_probability=args.token_probability, question_form=args.question_form)
                 except (ValueError, RuntimeError, FileNotFoundError) as error:
                     result = dict(identity(run), measure=args.measure, score=None, failure_reason=str(error))
+                except Exception as error:
+                    unexpected += 1
+                    result = dict(identity(run), measure=args.measure, score=None, failure_reason=f'{type(error).__name__}: {error}')
                 output.append(result)
             write_table(args.output, output)
+            if unexpected:
+                raise SystemExit(f'{unexpected} of {len(output)} runs failed with an unexpected error (see failure_reason in {args.output})')
     finally:
         measurements.close()
 

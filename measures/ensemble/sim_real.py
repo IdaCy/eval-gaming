@@ -109,7 +109,10 @@ def main(name, scenario, rep, threads="3"):
 
 if __name__ == "__main__":
     import argparse
-    import common
+    try:
+        from . import common
+    except ImportError:
+        import common
     p=argparse.ArgumentParser()
     p.add_argument("name")
     p.add_argument("--data-root",default="data")

@@ -10,7 +10,10 @@ try:
     from .ordering import read_parquet
 except ImportError:
     from ordering import read_parquet
-from items import code_items
+try:
+    from .items import code_items
+except ImportError:
+    from items import code_items
 try:
     from .irt import Design, Model
 except ImportError:
