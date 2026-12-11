@@ -36,12 +36,15 @@ def verify(path, record):
 
 
 @contextmanager
-def open_archive(source):
+def open_archive(source, wrap=None):
+    """Stream a tar archive; WRAP, if given, sees the uncompressed bytes of a zstd archive before tarfile does."""
     if str(source).endswith(('.zst','.zstd')):
         import zstandard
         with Path(source).open('rb') as raw, zstandard.ZstdDecompressor().stream_reader(raw) as stream:
-            with tarfile.open(fileobj=stream,mode='r|') as archive:
+            with tarfile.open(fileobj=wrap(stream) if wrap else stream,mode='r|') as archive:
                 yield archive
+    elif wrap:
+        raise ValueError('only zstd archives can be restored')
     else:
         with tarfile.open(source,mode='r|*') as archive:
             yield archive
@@ -113,12 +116,15 @@ def _extract_members(archive, destination):
         os.utime(target, (member.mtime, member.mtime))
 
 
-def extract_archive(source, dest):
+def extract_archive(source, dest, restore=None):
+    """Extract an archive; RESTORE puts back bytes the release ships as zeros and checks the whole stream."""
     dest = Path(dest)
     dest.mkdir(parents=True, exist_ok=False)
     try:
-        with open_archive(source) as archive:
+        with open_archive(source, restore.wrap if restore else None) as archive:
             _extract_members(archive, dest)
+            if restore:
+                restore.finish()
     except BaseException:
         shutil.rmtree(dest)
         raise
@@ -231,7 +237,8 @@ class Assets:
             stage = Path(tempfile.mkdtemp(prefix=dest.name + '-', dir=dest.parent))
             stage.rmdir()
             try:
-                extract_archive(source, stage)
+                from .refill import restore_archive
+                extract_archive(source, stage, restore_archive(self, record))
                 write_json(stage / '.asset.json', {'sha256':record['sha256']})
                 stage.rename(dest)
             finally:

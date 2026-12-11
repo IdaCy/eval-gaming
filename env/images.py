@@ -10,6 +10,7 @@ import tarfile
 from pathlib import Path
 
 from .assets import open_archive
+from . import refill
 from .config import file_sha256,read_json,write_json
 
 
@@ -102,7 +103,9 @@ def copy_registry_blobs(source,wanted,destination):
                 break
 
 
-def docker_load(manifest,files):
+def docker_load(manifest,files,expected=None):
+    """Load an image from local blobs; EXPECTED gives the sha256 of a layer that is not its compressed blob."""
+    expected=expected or {}
     config=manifest['config']['digest']
     mapping={'Config':digest_hex(config)+'.json','RepoTags':[],
              'Layers':[digest_hex(layer['digest'])+'.tar' for layer in manifest['layers']]}
@@ -115,7 +118,7 @@ def docker_load(manifest,files):
             archive.addfile(info,io.BytesIO(data))
             for name,digest in [(mapping['Config'],config),*zip(mapping['Layers'],(x['digest'] for x in manifest['layers']))]:
                 path=files[digest]
-                if file_sha256(path)!=digest_hex(digest):
+                if file_sha256(path)!=digest_hex(expected.get(digest,digest)):
                     raise ValueError('image blob checksum differs')
                 info=tarfile.TarInfo(name)
                 info.size=path.stat().st_size
@@ -154,8 +157,9 @@ def load_image(assets,record,repository='hf_benchmark'):
         record['image_id']=image
         files={}
         for blob in [manifest['config'],*manifest['layers']]:
-            digest=blob['digest']
-            files[digest]=assets.fetch({'path':prefix+digest_hex(digest),'sha256':digest_hex(digest),'bytes':blob['size']},repository)
+            shipped=refill.published(blob)
+            files[blob['digest']]=assets.fetch({'path':prefix+digest_hex(shipped['digest']),'sha256':digest_hex(shipped['digest']),
+                                                'bytes':shipped['size']},repository)
     else:
         archives=record['archives']
         found=None
@@ -185,16 +189,18 @@ def load_image(assets,record,repository='hf_benchmark'):
         record['manifest_digest']=selected
         if installed(image):
             return image
-        wanted={part['digest']:part for part in [manifest['config'],*manifest['layers']]}
+        parts=[manifest['config'],*manifest['layers']]
+        wanted={shipped['digest']:shipped for shipped in map(refill.published,parts)}
         destination=assets.root/'image_blobs'
         for asset in archives:
             copy_registry_blobs(assets.fetch(asset,repository),wanted,destination)
             if all(object_path(destination,digest).exists() for digest in wanted):
                 break
-        files={digest:object_path(destination,digest) for digest in wanted}
+        files={part['digest']:object_path(destination,refill.published(part)['digest']) for part in parts}
         if not all(path.exists() for path in files.values()):
             raise FileNotFoundError('registry layer dependency is missing')
-    docker_load(manifest,files)
+    files,expected=refill.restore_layers(assets,files)
+    docker_load(manifest,files,expected)
     if not installed(image):
         raise ValueError('loaded image identity differs')
     return image
