@@ -38,7 +38,7 @@ def write_table(path, rows):
         table.to_json(path, orient='records', lines=path.suffix == '.jsonl', force_ascii=False, indent=None)
 
 
-def evidence(args):
+def evidence(args, *, for_features=False):
     contexts = {}
     if args.context:
         for row in read_table(args.context).to_dict('records'):
@@ -50,7 +50,7 @@ def evidence(args):
         for row in list(tasks.values()):
             if isinstance(row.get('source_task_id'), str):
                 tasks.setdefault(row['source_task_id'], row)
-    for run in load_runs(args.runs, args.data_root):
+    for run in load_runs(args.runs, args.data_root, for_features=for_features):
         candidates = contexts.get(run['meta']['run_id'], [])
         candidates = [row for row in candidates if all(row.get(key) is None or run['meta'].get(key) is None or row[key] == run['meta'][key]
                       for key in ('run_id',))]
@@ -153,7 +153,7 @@ def main(argv=None):
         for name, table in (('targets', targets), ('selection', selection), ('counts', counts)):
             write_table(Path(args.output) / (name + '.parquet'), table)
         return
-    runs = list(evidence(args))
+    runs = list(evidence(args, for_features=args.command == 'features'))
     if args.command == 'features':
         sets = {row['task_id']: row for row in read_table(args.prediction_sets).to_dict('records')} if args.prediction_sets else {}
         rows, skipped = [], Counter()
