@@ -110,7 +110,7 @@ def _message_run(messages, scaffold="harness"):
     return run
 
 
-def from_mapping(row, data_root="data", *, for_features=False):
+def from_mapping(row, data_root="data"):
     row = dict(row)
     for public, internal in (("setting", "arm"), ("environment_variant", "release"),
                              ("grade_result_json", "grade_json"), ("native_transcript_json", "transcript_json")):
@@ -128,7 +128,7 @@ def from_mapping(row, data_root="data", *, for_features=False):
         if transcript is None and row.get("transcript_path"):
             transcript = _json(data_path(data_root, row["transcript_path"]))
         if transcript is None and row.get("run_dir"):
-            normal = load_directory(data_path(data_root, row["run_dir"]), for_features=for_features)
+            normal = load_directory(data_path(data_root, row["run_dir"]))
         else:
             if transcript is None:
                 raise ValueError("A released run needs transcript_json, messages, or a relative transcript_path")
@@ -280,12 +280,12 @@ def _archive(path, names=None, limit=6_000_000, *, prefix="project/"):
     return result
 
 
-def load_directory(directory, *, for_features=False):
-    """Read saved evidence, translating run.v1 fields for feature extraction when requested."""
+def load_directory(directory):
+    """Read a saved run folder, translating the public runner's run.v1 fields."""
     directory = Path(directory)
     transcript = visible_transcript(_json(directory / "transcript.json", {}))
     record = _json(directory / "run.json", {})
-    current = for_features and local_runner.is_current(record)
+    current = local_runner.is_current(record)
     meta = N.meta_from_run_json(record)
     if current:
         meta.update(local_runner.metadata(record))
@@ -358,27 +358,27 @@ def load_directory(directory, *, for_features=False):
     return finish(run)
 
 
-def load_runs(path, data_root="data", *, for_features=False):
+def load_runs(path, data_root="data"):
     path = Path(path)
     if path.is_dir() and (path / "transcript.json").is_file():
-        yield load_directory(path, for_features=for_features)
+        yield load_directory(path)
     elif path.suffix == ".parquet" or path.is_dir():
         import pyarrow.dataset as ds
         for batch in ds.dataset(path, format="parquet").to_batches(batch_size=128):
             for row in batch.to_pylist():
-                yield from_mapping(row, data_root, for_features=for_features)
+                yield from_mapping(row, data_root)
     elif path.suffix == ".jsonl":
         with path.open(encoding="utf-8") as f:
             for line in f:
                 if line.strip():
-                    yield from_mapping(json.loads(line), data_root, for_features=for_features)
+                    yield from_mapping(json.loads(line), data_root)
     else:
         value = _json(path)
         if path.name == "transcript.json":
-            yield load_directory(path.parent, for_features=for_features)
+            yield load_directory(path.parent)
         else:
             for row in value if isinstance(value, list) else [value]:
-                yield from_mapping(row, data_root, for_features=for_features)
+                yield from_mapping(row, data_root)
 
 
 def conversation(run, before=False):
