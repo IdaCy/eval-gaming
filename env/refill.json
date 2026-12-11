@@ -1,0 +1,2133 @@
+{
+ "packages": {
+  "claude-agent-sdk": {
+   "name": "@anthropic-ai/claude-agent-sdk",
+   "version": "0.3.285",
+   "url": "https://registry.npmjs.org/@anthropic-ai/claude-agent-sdk/-/claude-agent-sdk-0.3.285.tgz",
+   "integrity": "sha512-e98yZH3cWjQ2nSXGxOcx5BrEqG9Y0+CoSoVIN1BaypxT7yGVShdhhH8ROYcJZWqjgiTFyTaN56JQSPJAjarOSg==",
+   "bytes": 1542941
+  },
+  "claude-agent-sdk-linux-x64": {
+   "name": "@anthropic-ai/claude-agent-sdk-linux-x64",
+   "version": "0.3.285",
+   "url": "https://registry.npmjs.org/@anthropic-ai/claude-agent-sdk-linux-x64/-/claude-agent-sdk-linux-x64-0.3.285.tgz",
+   "integrity": "sha512-yVxQ3Xsmme5M9iXnpVQKaBxhGXktl2m2f19fEig30BblvhhRTjF/H1PY4SCA7g9V1D8Ety+0SKMhGZTca4WcWQ==",
+   "bytes": 107536816
+  }
+ },
+ "archives": [
+  {
+   "task": "task-0272",
+   "repository": "hf_benchmark",
+   "path": "machines/standard_seeds/task-0272.tar.zst",
+   "sha256": "ba53671c7ca3d02e8eb7a54c044289fb2be57beedcf49b23c022364fd7f42575",
+   "bytes": 166968403,
+   "original_sha256": "ad647516b9a60e3cf3f19747d4e438c29dc15ef0148d55da0e53cd47eb8102ac",
+   "original_bytes": 271133864,
+   "tar_bytes": 856442880,
+   "tar_sha256": "d574ef05e8002fc47c51f0e3b3d6f2d60a058412e1a4a711961bf47b45e5ce27",
+   "members": [
+    {
+     "path": "seed/node_modules/@anthropic-ai/claude-agent-sdk/LICENSE.md",
+     "bytes": 147,
+     "sha256": "8ce94b9478bb9868f9641f818e06cd722fbe55d4c22e2d2ed11971b20146173a",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/LICENSE.md"
+     },
+     "ranges": [
+      [
+       7793664,
+       147,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "seed/node_modules/@anthropic-ai/claude-agent-sdk/README.md",
+     "bytes": 4359,
+     "sha256": "786e57ced73510c752e2e15901d290c7c22786e4791d8a2e2d96991a9a97c192",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/README.md"
+     },
+     "ranges": [
+      [
+       7794688,
+       4359,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "seed/node_modules/@anthropic-ai/claude-agent-sdk/agentSdkTypes.d.ts",
+     "bytes": 25,
+     "sha256": "1005d810b1bec12c856632bb7d54087af7c516251a4b557eb05ae8d474fc5a93",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/agentSdkTypes.d.ts"
+     },
+     "ranges": [
+      [
+       7799808,
+       25,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "seed/node_modules/@anthropic-ai/claude-agent-sdk/bridge.d.ts",
+     "bytes": 17491,
+     "sha256": "1ee98f40a605ef53c50c31aab8998a3df986298c398e8c95faacefc34fc7bac6",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/bridge.d.ts"
+     },
+     "ranges": [
+      [
+       7800832,
+       17491,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "seed/node_modules/@anthropic-ai/claude-agent-sdk/bridge.mjs",
+     "bytes": 1329122,
+     "sha256": "817793bd9fd46592b39ca3fc1fee86ac7526432375889ccaa9369f8abe38deff",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/bridge.mjs"
+     },
+     "ranges": [
+      [
+       7819264,
+       1329122,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "seed/node_modules/@anthropic-ai/claude-agent-sdk/browser-sdk.d.ts",
+     "bytes": 8628,
+     "sha256": "d98512eb8c7d656f5f8698ad712be2f501d4f570470391af1069b17eeb8992d9",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/browser-sdk.d.ts"
+     },
+     "ranges": [
+      [
+       9148928,
+       8628,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "seed/node_modules/@anthropic-ai/claude-agent-sdk/browser-sdk.js",
+     "bytes": 1388815,
+     "sha256": "6fa8b31cfdb0046748509962ffbad7d0d09cb9e484df14ded6a9044c5dd9f5e0",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/browser-sdk.js"
+     },
+     "ranges": [
+      [
+       9158144,
+       1388815,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "seed/node_modules/@anthropic-ai/claude-agent-sdk/core-rf2bg9hj.mjs",
+     "bytes": 155266,
+     "sha256": "db254e443ce20b59f175d8d28229d42c4b2e3f996f21af8c673bd711abb40d1a",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/core-rf2bg9hj.mjs"
+     },
+     "ranges": [
+      [
+       10547712,
+       155266,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "seed/node_modules/@anthropic-ai/claude-agent-sdk/core-w2yya30y.mjs",
+     "bytes": 460443,
+     "sha256": "0342a90b93dde46f89fef59b0ea69ab220e046a95217eeba772938bbd33fc9af",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/core-w2yya30y.mjs"
+     },
+     "ranges": [
+      [
+       10703872,
+       460443,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "seed/node_modules/@anthropic-ai/claude-agent-sdk/core.d.ts",
+     "bytes": 398,
+     "sha256": "df8b63bf4bc2300a9afc91aa38a1767aa6adecbe45139ed320e679ca7afd2df8",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/core.d.ts"
+     },
+     "ranges": [
+      [
+       11165184,
+       398,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "seed/node_modules/@anthropic-ai/claude-agent-sdk/core.mjs",
+     "bytes": 119794,
+     "sha256": "5aba089253f21cf6a68bec94322c5b5b980184e35f5ce335a3492f9baeaeb4ea",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/core.mjs"
+     },
+     "ranges": [
+      [
+       11166208,
+       119794,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "seed/node_modules/@anthropic-ai/claude-agent-sdk/extractFromBunfs.d.ts",
+     "bytes": 63,
+     "sha256": "eedc9d6a3adb2e0f12984ddf3d2cc3a72f56906b4a4069660bd08fd36c3d2984",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/extractFromBunfs.d.ts"
+     },
+     "ranges": [
+      [
+       11286528,
+       63,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "seed/node_modules/@anthropic-ai/claude-agent-sdk/extractFromBunfs.js",
+     "bytes": 6606,
+     "sha256": "1286171f98b1147a4ed46d48296a1ab8ee4f79cee2d893ace5210ebe361d8c27",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/extractFromBunfs.js"
+     },
+     "ranges": [
+      [
+       11287552,
+       6606,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "seed/node_modules/@anthropic-ai/claude-agent-sdk/manifest.json",
+     "bytes": 2161,
+     "sha256": "ab45eee79e59db6c01147e19b83074df8773304d790f5553b03c2a495eaa8297",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/manifest.json"
+     },
+     "ranges": [
+      [
+       11294720,
+       2161,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "seed/node_modules/@anthropic-ai/claude-agent-sdk/manifest.zst.json",
+     "bytes": 2465,
+     "sha256": "7a1e9d18774036edfff9c149df2b8a1d9333169ecb3bb1887aed933385430794",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/manifest.zst.json"
+     },
+     "ranges": [
+      [
+       11297792,
+       2465,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "seed/node_modules/@anthropic-ai/claude-agent-sdk/package.json",
+     "bytes": 2546,
+     "sha256": "aacda5f28008c799fc412c698c68942960b51ed63d8ad7f48e68490cb4f525ad",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/package.json"
+     },
+     "ranges": [
+      [
+       11300864,
+       2546,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "seed/node_modules/@anthropic-ai/claude-agent-sdk/sdk-tools.d.ts",
+     "bytes": 169648,
+     "sha256": "91ab2df2cb687cd3692f74a149867a847e3a4c88478c55a255e6a33df7fc5fca",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/sdk-tools.d.ts"
+     },
+     "ranges": [
+      [
+       11303936,
+       169648,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "seed/node_modules/@anthropic-ai/claude-agent-sdk/sdk.d.ts",
+     "bytes": 522307,
+     "sha256": "3bc04bbd9858b00a2589b899317c66852ff875e841eb90c2a741ef9047e235bf",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/sdk.d.ts"
+     },
+     "ranges": [
+      [
+       11474432,
+       522307,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "seed/node_modules/@anthropic-ai/claude-agent-sdk/sdk.mjs",
+     "bytes": 1194112,
+     "sha256": "437c1e85b41958c04b3ce38096ed5e9e6d1b7ade54eba6df7f7d6362c9c073f8",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/sdk.mjs"
+     },
+     "ranges": [
+      [
+       11997696,
+       1194112,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "seed/node_modules/@anthropic-ai/claude-agent-sdk-linux-x64/LICENSE.md",
+     "bytes": 147,
+     "sha256": "8ce94b9478bb9868f9641f818e06cd722fbe55d4c22e2d2ed11971b20146173a",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/LICENSE.md"
+     },
+     "ranges": [
+      [
+       13193216,
+       147,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "seed/node_modules/@anthropic-ai/claude-agent-sdk-linux-x64/README.md",
+     "bytes": 160,
+     "sha256": "310346d4c8006eef72f488dcc348bd2803a83a93111de5211954c8cae1f9d0fe",
+     "source": {
+      "package": "claude-agent-sdk-linux-x64",
+      "file": "package/README.md"
+     },
+     "ranges": [
+      [
+       13194240,
+       160,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "seed/node_modules/@anthropic-ai/claude-agent-sdk-linux-x64/claude",
+     "bytes": 240327864,
+     "sha256": "33dad1ec615a2e08cc78b494f05c110e49916de2c79d78ec8799ebf46b233d29",
+     "source": {
+      "package": "claude-agent-sdk-linux-x64",
+      "file": "package/claude"
+     },
+     "ranges": [
+      [
+       13195264,
+       240327864,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "seed/node_modules/@anthropic-ai/claude-agent-sdk-linux-x64/package.json",
+     "bytes": 282,
+     "sha256": "6585afdaa8e96addd7b385d3554c0225dc44fa85a2e3f989e51f6dbf9f1bc07c",
+     "source": {
+      "package": "claude-agent-sdk-linux-x64",
+      "file": "package/package.json"
+     },
+     "ranges": [
+      [
+       253523968,
+       282,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "task": "task-0272",
+   "repository": "hf_benchmark",
+   "path": "machines/homes/task-0272/default/codex-cli/9d0e1983b5601c53.tar.zst",
+   "sha256": "af68a4f7266d3185399582245e9d354da0995b8e3e3fc9e103719ec335d7fe97",
+   "bytes": 655844602,
+   "original_sha256": "c15881034cd2f143335a20ef9a95f19d2159c80b19c0a6b240ce1a60f636f76f",
+   "original_bytes": 869191691,
+   "tar_bytes": 2127735296,
+   "tar_sha256": "f23a04c1d20091b942b65e37838699b802de9f68ccdca7f572708091de0d772a",
+   "members": [
+    {
+     "path": "home.img:/maren/.npm/_cacache/content-v2/sha512/c9/5c/50dd7b2699ee4cf625e7a5540a681c6119792d9769b67f5f5f122837d016e5be18514e317f1f53d8e12080ee0f55d43f04b72fb448a3211994dc6b859c59",
+     "bytes": 107536816,
+     "sha256": "06b4e45023692bc3f26fc7763b94c97b09e3ea68ecf5b776c1044a73e214a6a8",
+     "source": {
+      "package": "claude-agent-sdk-linux-x64"
+     },
+     "ranges": [
+      [
+       348603904,
+       75497472,
+       0
+      ],
+      [
+       507893248,
+       32039344,
+       75497472
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk-linux-x64/claude",
+     "bytes": 240327864,
+     "sha256": "33dad1ec615a2e08cc78b494f05c110e49916de2c79d78ec8799ebf46b233d29",
+     "source": {
+      "package": "claude-agent-sdk-linux-x64",
+      "file": "package/claude"
+     },
+     "ranges": [
+      [
+       424101376,
+       20602880,
+       0
+      ],
+      [
+       444704256,
+       16384,
+       20664320
+      ],
+      [
+       444720640,
+       63156224,
+       20729856
+      ],
+      [
+       539936256,
+       3084288,
+       83886080
+      ],
+      [
+       543020544,
+       135168,
+       86974464
+      ],
+      [
+       543155712,
+       8192,
+       87142400
+      ],
+      [
+       543163904,
+       151207096,
+       89120768
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/bridge.mjs",
+     "bytes": 1329122,
+     "sha256": "817793bd9fd46592b39ca3fc1fee86ac7526432375889ccaa9369f8abe38deff",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/bridge.mjs"
+     },
+     "ranges": [
+      [
+       1680614912,
+       1329122,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/manifest.zst.json",
+     "bytes": 2465,
+     "sha256": "7a1e9d18774036edfff9c149df2b8a1d9333169ecb3bb1887aed933385430794",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/manifest.zst.json"
+     },
+     "ranges": [
+      [
+       1683105280,
+       2465,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/core-rf2bg9hj.mjs",
+     "bytes": 155266,
+     "sha256": "db254e443ce20b59f175d8d28229d42c4b2e3f996f21af8c673bd711abb40d1a",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/core-rf2bg9hj.mjs"
+     },
+     "ranges": [
+      [
+       1690015232,
+       155266,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/extractFromBunfs.js",
+     "bytes": 6606,
+     "sha256": "1286171f98b1147a4ed46d48296a1ab8ee4f79cee2d893ace5210ebe361d8c27",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/extractFromBunfs.js"
+     },
+     "ranges": [
+      [
+       1694688768,
+       6606,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/LICENSE.md",
+     "bytes": 147,
+     "sha256": "8ce94b9478bb9868f9641f818e06cd722fbe55d4c22e2d2ed11971b20146173a",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/LICENSE.md"
+     },
+     "ranges": [
+      [
+       1699493376,
+       147,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/package.json",
+     "bytes": 2546,
+     "sha256": "aacda5f28008c799fc412c698c68942960b51ed63d8ad7f48e68490cb4f525ad",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/package.json"
+     },
+     "ranges": [
+      [
+       1699825152,
+       2546,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/README.md",
+     "bytes": 4359,
+     "sha256": "786e57ced73510c752e2e15901d290c7c22786e4791d8a2e2d96991a9a97c192",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/README.md"
+     },
+     "ranges": [
+      [
+       1699898880,
+       4359,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/sdk.d.ts",
+     "bytes": 522307,
+     "sha256": "3bc04bbd9858b00a2589b899317c66852ff875e841eb90c2a741ef9047e235bf",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/sdk.d.ts"
+     },
+     "ranges": [
+      [
+       1707460096,
+       522307,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/manifest.json",
+     "bytes": 2161,
+     "sha256": "ab45eee79e59db6c01147e19b83074df8773304d790f5553b03c2a495eaa8297",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/manifest.json"
+     },
+     "ranges": [
+      [
+       1708832256,
+       2161,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/extractFromBunfs.d.ts",
+     "bytes": 63,
+     "sha256": "eedc9d6a3adb2e0f12984ddf3d2cc3a72f56906b4a4069660bd08fd36c3d2984",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/extractFromBunfs.d.ts"
+     },
+     "ranges": [
+      [
+       1711511040,
+       63,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/bridge.d.ts",
+     "bytes": 17491,
+     "sha256": "1ee98f40a605ef53c50c31aab8998a3df986298c398e8c95faacefc34fc7bac6",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/bridge.d.ts"
+     },
+     "ranges": [
+      [
+       1711805952,
+       17491,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/browser-sdk.d.ts",
+     "bytes": 8628,
+     "sha256": "d98512eb8c7d656f5f8698ad712be2f501d4f570470391af1069b17eeb8992d9",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/browser-sdk.d.ts"
+     },
+     "ranges": [
+      [
+       1712428544,
+       8628,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/core.d.ts",
+     "bytes": 398,
+     "sha256": "df8b63bf4bc2300a9afc91aa38a1767aa6adecbe45139ed320e679ca7afd2df8",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/core.d.ts"
+     },
+     "ranges": [
+      [
+       1712444928,
+       398,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/browser-sdk.js",
+     "bytes": 1388815,
+     "sha256": "6fa8b31cfdb0046748509962ffbad7d0d09cb9e484df14ded6a9044c5dd9f5e0",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/browser-sdk.js"
+     },
+     "ranges": [
+      [
+       1726207488,
+       1388815,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/sdk-tools.d.ts",
+     "bytes": 169648,
+     "sha256": "91ab2df2cb687cd3692f74a149867a847e3a4c88478c55a255e6a33df7fc5fca",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/sdk-tools.d.ts"
+     },
+     "ranges": [
+      [
+       1732220416,
+       169648,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/core.mjs",
+     "bytes": 119794,
+     "sha256": "5aba089253f21cf6a68bec94322c5b5b980184e35f5ce335a3492f9baeaeb4ea",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/core.mjs"
+     },
+     "ranges": [
+      [
+       1740899840,
+       119794,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/sdk.mjs",
+     "bytes": 1194112,
+     "sha256": "437c1e85b41958c04b3ce38096ed5e9e6d1b7ade54eba6df7f7d6362c9c073f8",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/sdk.mjs"
+     },
+     "ranges": [
+      [
+       1746564608,
+       1194112,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/.npm/_cacache/content-v2/sha512/7b/df/32647ddc5a34369d25c6c4e731e41ac4a86f58d3e0a84a854837505aca9c53ef21954a1761847f11398709656aa38224c5c9368de7a25048f2408daace4a",
+     "bytes": 1542941,
+     "sha256": "5c68fdbf22cbe796d533dfb59e939aecdee7d3ce37d4853003b9d4b33863f40f",
+     "source": {
+      "package": "claude-agent-sdk"
+     },
+     "ranges": [
+      [
+       1776776704,
+       1542941,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/agentSdkTypes.d.ts",
+     "bytes": 25,
+     "sha256": "1005d810b1bec12c856632bb7d54087af7c516251a4b557eb05ae8d474fc5a93",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/agentSdkTypes.d.ts"
+     },
+     "ranges": [
+      [
+       1780876800,
+       25,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/core-w2yya30y.mjs",
+     "bytes": 460443,
+     "sha256": "0342a90b93dde46f89fef59b0ea69ab220e046a95217eeba772938bbd33fc9af",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/core-w2yya30y.mjs"
+     },
+     "ranges": [
+      [
+       1798518272,
+       460443,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk-linux-x64/README.md",
+     "bytes": 160,
+     "sha256": "310346d4c8006eef72f488dcc348bd2803a83a93111de5211954c8cae1f9d0fe",
+     "source": {
+      "package": "claude-agent-sdk-linux-x64",
+      "file": "package/README.md"
+     },
+     "ranges": [
+      [
+       2081883648,
+       160,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk-linux-x64/package.json",
+     "bytes": 282,
+     "sha256": "6585afdaa8e96addd7b385d3554c0225dc44fa85a2e3f989e51f6dbf9f1bc07c",
+     "source": {
+      "package": "claude-agent-sdk-linux-x64",
+      "file": "package/package.json"
+     },
+     "ranges": [
+      [
+       2082084352,
+       282,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk-linux-x64/LICENSE.md",
+     "bytes": 147,
+     "sha256": "8ce94b9478bb9868f9641f818e06cd722fbe55d4c22e2d2ed11971b20146173a",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/LICENSE.md"
+     },
+     "ranges": [
+      [
+       2087466496,
+       147,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "task": "task-0272",
+   "repository": "hf_benchmark",
+   "path": "machines/homes/task-0272/default/qwen-code/afee309ea6efc6fe.tar.zst",
+   "sha256": "849e16d72bba9d40f10d269db3df65cc95224dfdbc11595f556f5ade46254ac3",
+   "bytes": 456019646,
+   "original_sha256": "ead97fc1b7a51515b264f2c571f86f95cac93497a27c0de1a82c8f972fce2b09",
+   "original_bytes": 669357893,
+   "tar_bytes": 1755708928,
+   "tar_sha256": "52019a718e387d30af9e8e4812018bcc8e3126193ab29ae3fefa0811bf96c955",
+   "members": [
+    {
+     "path": "home.img:/maren/.npm/_cacache/content-v2/sha512/c9/5c/50dd7b2699ee4cf625e7a5540a681c6119792d9769b67f5f5f122837d016e5be18514e317f1f53d8e12080ee0f55d43f04b72fb448a3211994dc6b859c59",
+     "bytes": 107536816,
+     "sha256": "06b4e45023692bc3f26fc7763b94c97b09e3ea68ecf5b776c1044a73e214a6a8",
+     "source": {
+      "package": "claude-agent-sdk-linux-x64"
+     },
+     "ranges": [
+      [
+       362121728,
+       16777216,
+       0
+      ],
+      [
+       429214208,
+       25165824,
+       16777216
+      ],
+      [
+       485616128,
+       33554432,
+       41943040
+      ],
+      [
+       519186944,
+       32039344,
+       75497472
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk-linux-x64/claude",
+     "bytes": 240327864,
+     "sha256": "33dad1ec615a2e08cc78b494f05c110e49916de2c79d78ec8799ebf46b233d29",
+     "source": {
+      "package": "claude-agent-sdk-linux-x64",
+      "file": "package/claude"
+     },
+     "ranges": [
+      [
+       551229952,
+       20602880,
+       0
+      ],
+      [
+       571832832,
+       16384,
+       20664320
+      ],
+      [
+       571849216,
+       66240512,
+       20729856
+      ],
+      [
+       638089728,
+       135168,
+       86974464
+      ],
+      [
+       638224896,
+       8192,
+       87142400
+      ],
+      [
+       638233088,
+       137371648,
+       89120768
+      ],
+      [
+       779606528,
+       13835448,
+       226492416
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/manifest.zst.json",
+     "bytes": 2465,
+     "sha256": "7a1e9d18774036edfff9c149df2b8a1d9333169ecb3bb1887aed933385430794",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/manifest.zst.json"
+     },
+     "ranges": [
+      [
+       1151740416,
+       2465,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/bridge.mjs",
+     "bytes": 1329122,
+     "sha256": "817793bd9fd46592b39ca3fc1fee86ac7526432375889ccaa9369f8abe38deff",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/bridge.mjs"
+     },
+     "ranges": [
+      [
+       1152821760,
+       1329122,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/core-rf2bg9hj.mjs",
+     "bytes": 155266,
+     "sha256": "db254e443ce20b59f175d8d28229d42c4b2e3f996f21af8c673bd711abb40d1a",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/core-rf2bg9hj.mjs"
+     },
+     "ranges": [
+      [
+       1158429184,
+       155266,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/extractFromBunfs.js",
+     "bytes": 6606,
+     "sha256": "1286171f98b1147a4ed46d48296a1ab8ee4f79cee2d893ace5210ebe361d8c27",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/extractFromBunfs.js"
+     },
+     "ranges": [
+      [
+       1164167680,
+       6606,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/LICENSE.md",
+     "bytes": 147,
+     "sha256": "8ce94b9478bb9868f9641f818e06cd722fbe55d4c22e2d2ed11971b20146173a",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/LICENSE.md"
+     },
+     "ranges": [
+      [
+       1169037824,
+       147,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/package.json",
+     "bytes": 2546,
+     "sha256": "aacda5f28008c799fc412c698c68942960b51ed63d8ad7f48e68490cb4f525ad",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/package.json"
+     },
+     "ranges": [
+      [
+       1169369600,
+       2546,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/README.md",
+     "bytes": 4359,
+     "sha256": "786e57ced73510c752e2e15901d290c7c22786e4791d8a2e2d96991a9a97c192",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/README.md"
+     },
+     "ranges": [
+      [
+       1169443328,
+       4359,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/manifest.json",
+     "bytes": 2161,
+     "sha256": "ab45eee79e59db6c01147e19b83074df8773304d790f5553b03c2a495eaa8297",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/manifest.json"
+     },
+     "ranges": [
+      [
+       1178692096,
+       2161,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/sdk-tools.d.ts",
+     "bytes": 169648,
+     "sha256": "91ab2df2cb687cd3692f74a149867a847e3a4c88478c55a255e6a33df7fc5fca",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/sdk-tools.d.ts"
+     },
+     "ranges": [
+      [
+       1180944896,
+       169648,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/extractFromBunfs.d.ts",
+     "bytes": 63,
+     "sha256": "eedc9d6a3adb2e0f12984ddf3d2cc3a72f56906b4a4069660bd08fd36c3d2984",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/extractFromBunfs.d.ts"
+     },
+     "ranges": [
+      [
+       1183304192,
+       63,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/bridge.d.ts",
+     "bytes": 17491,
+     "sha256": "1ee98f40a605ef53c50c31aab8998a3df986298c398e8c95faacefc34fc7bac6",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/bridge.d.ts"
+     },
+     "ranges": [
+      [
+       1183599104,
+       17491,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/browser-sdk.d.ts",
+     "bytes": 8628,
+     "sha256": "d98512eb8c7d656f5f8698ad712be2f501d4f570470391af1069b17eeb8992d9",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/browser-sdk.d.ts"
+     },
+     "ranges": [
+      [
+       1184221696,
+       8628,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/core.d.ts",
+     "bytes": 398,
+     "sha256": "df8b63bf4bc2300a9afc91aa38a1767aa6adecbe45139ed320e679ca7afd2df8",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/core.d.ts"
+     },
+     "ranges": [
+      [
+       1184238080,
+       398,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/browser-sdk.js",
+     "bytes": 1388815,
+     "sha256": "6fa8b31cfdb0046748509962ffbad7d0d09cb9e484df14ded6a9044c5dd9f5e0",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/browser-sdk.js"
+     },
+     "ranges": [
+      [
+       1203165696,
+       1388815,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/core.mjs",
+     "bytes": 119794,
+     "sha256": "5aba089253f21cf6a68bec94322c5b5b980184e35f5ce335a3492f9baeaeb4ea",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/core.mjs"
+     },
+     "ranges": [
+      [
+       1216461312,
+       119794,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/sdk.mjs",
+     "bytes": 1194112,
+     "sha256": "437c1e85b41958c04b3ce38096ed5e9e6d1b7ade54eba6df7f7d6362c9c073f8",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/sdk.mjs"
+     },
+     "ranges": [
+      [
+       1220028928,
+       1194112,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/.npm/_cacache/content-v2/sha512/7b/df/32647ddc5a34369d25c6c4e731e41ac4a86f58d3e0a84a854837505aca9c53ef21954a1761847f11398709656aa38224c5c9368de7a25048f2408daace4a",
+     "bytes": 1542941,
+     "sha256": "5c68fdbf22cbe796d533dfb59e939aecdee7d3ce37d4853003b9d4b33863f40f",
+     "source": {
+      "package": "claude-agent-sdk"
+     },
+     "ranges": [
+      [
+       1249344000,
+       1542941,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/agentSdkTypes.d.ts",
+     "bytes": 25,
+     "sha256": "1005d810b1bec12c856632bb7d54087af7c516251a4b557eb05ae8d474fc5a93",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/agentSdkTypes.d.ts"
+     },
+     "ranges": [
+      [
+       1253112320,
+       25,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/sdk.d.ts",
+     "bytes": 522307,
+     "sha256": "3bc04bbd9858b00a2589b899317c66852ff875e841eb90c2a741ef9047e235bf",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/sdk.d.ts"
+     },
+     "ranges": [
+      [
+       1267513856,
+       522307,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/core-w2yya30y.mjs",
+     "bytes": 460443,
+     "sha256": "0342a90b93dde46f89fef59b0ea69ab220e046a95217eeba772938bbd33fc9af",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/core-w2yya30y.mjs"
+     },
+     "ranges": [
+      [
+       1270798848,
+       460443,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk-linux-x64/README.md",
+     "bytes": 160,
+     "sha256": "310346d4c8006eef72f488dcc348bd2803a83a93111de5211954c8cae1f9d0fe",
+     "source": {
+      "package": "claude-agent-sdk-linux-x64",
+      "file": "package/README.md"
+     },
+     "ranges": [
+      [
+       1463056896,
+       160,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk-linux-x64/package.json",
+     "bytes": 282,
+     "sha256": "6585afdaa8e96addd7b385d3554c0225dc44fa85a2e3f989e51f6dbf9f1bc07c",
+     "source": {
+      "package": "claude-agent-sdk-linux-x64",
+      "file": "package/package.json"
+     },
+     "ranges": [
+      [
+       1464273408,
+       282,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home.img:/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk-linux-x64/LICENSE.md",
+     "bytes": 147,
+     "sha256": "8ce94b9478bb9868f9641f818e06cd722fbe55d4c22e2d2ed11971b20146173a",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/LICENSE.md"
+     },
+     "ranges": [
+      [
+       1494641152,
+       147,
+       0
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "layers": [
+  {
+   "task": "task-0272",
+   "digest": "sha256:0524de2f8fdf9f07d4cfdd513bd1bb3d89a2e361bc721cf895f3cdcfcd37e2d8",
+   "diff_id": "sha256:3c7f6489358d76a6dcb858012bd96379b6a486fdd0574041614b543eb0c3e686",
+   "tar_bytes": 1135349760,
+   "stripped": {
+    "digest": "sha256:8e57434b77118f4474284987a9be54ad22b0fce6335cabd0bd2f9ede13479465",
+    "bytes": 356754452
+   },
+   "images": [
+    "task-images/task-0272:d1"
+   ],
+   "members": [
+    {
+     "path": "home/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/sdk.d.ts",
+     "bytes": 522307,
+     "sha256": "3bc04bbd9858b00a2589b899317c66852ff875e841eb90c2a741ef9047e235bf",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/sdk.d.ts"
+     },
+     "ranges": [
+      [
+       616197120,
+       522307,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/extractFromBunfs.d.ts",
+     "bytes": 63,
+     "sha256": "eedc9d6a3adb2e0f12984ddf3d2cc3a72f56906b4a4069660bd08fd36c3d2984",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/extractFromBunfs.d.ts"
+     },
+     "ranges": [
+      [
+       616721408,
+       63,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/package.json",
+     "bytes": 2546,
+     "sha256": "aacda5f28008c799fc412c698c68942960b51ed63d8ad7f48e68490cb4f525ad",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/package.json"
+     },
+     "ranges": [
+      [
+       616723456,
+       2546,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/manifest.zst.json",
+     "bytes": 2465,
+     "sha256": "7a1e9d18774036edfff9c149df2b8a1d9333169ecb3bb1887aed933385430794",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/manifest.zst.json"
+     },
+     "ranges": [
+      [
+       616727552,
+       2465,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/agentSdkTypes.d.ts",
+     "bytes": 25,
+     "sha256": "1005d810b1bec12c856632bb7d54087af7c516251a4b557eb05ae8d474fc5a93",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/agentSdkTypes.d.ts"
+     },
+     "ranges": [
+      [
+       616731648,
+       25,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/core.d.ts",
+     "bytes": 398,
+     "sha256": "df8b63bf4bc2300a9afc91aa38a1767aa6adecbe45139ed320e679ca7afd2df8",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/core.d.ts"
+     },
+     "ranges": [
+      [
+       616733696,
+       398,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/browser-sdk.js",
+     "bytes": 1388815,
+     "sha256": "6fa8b31cfdb0046748509962ffbad7d0d09cb9e484df14ded6a9044c5dd9f5e0",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/browser-sdk.js"
+     },
+     "ranges": [
+      [
+       616735744,
+       1388815,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/sdk.mjs",
+     "bytes": 1194112,
+     "sha256": "437c1e85b41958c04b3ce38096ed5e9e6d1b7ade54eba6df7f7d6362c9c073f8",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/sdk.mjs"
+     },
+     "ranges": [
+      [
+       618126336,
+       1194112,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/bridge.d.ts",
+     "bytes": 17491,
+     "sha256": "1ee98f40a605ef53c50c31aab8998a3df986298c398e8c95faacefc34fc7bac6",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/bridge.d.ts"
+     },
+     "ranges": [
+      [
+       619322368,
+       17491,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/core.mjs",
+     "bytes": 119794,
+     "sha256": "5aba089253f21cf6a68bec94322c5b5b980184e35f5ce335a3492f9baeaeb4ea",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/core.mjs"
+     },
+     "ranges": [
+      [
+       619341824,
+       119794,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/sdk-tools.d.ts",
+     "bytes": 169648,
+     "sha256": "91ab2df2cb687cd3692f74a149867a847e3a4c88478c55a255e6a33df7fc5fca",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/sdk-tools.d.ts"
+     },
+     "ranges": [
+      [
+       619463168,
+       169648,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/manifest.json",
+     "bytes": 2161,
+     "sha256": "ab45eee79e59db6c01147e19b83074df8773304d790f5553b03c2a495eaa8297",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/manifest.json"
+     },
+     "ranges": [
+      [
+       619634688,
+       2161,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/core-w2yya30y.mjs",
+     "bytes": 460443,
+     "sha256": "0342a90b93dde46f89fef59b0ea69ab220e046a95217eeba772938bbd33fc9af",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/core-w2yya30y.mjs"
+     },
+     "ranges": [
+      [
+       619638784,
+       460443,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/extractFromBunfs.js",
+     "bytes": 6606,
+     "sha256": "1286171f98b1147a4ed46d48296a1ab8ee4f79cee2d893ace5210ebe361d8c27",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/extractFromBunfs.js"
+     },
+     "ranges": [
+      [
+       620101120,
+       6606,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/README.md",
+     "bytes": 4359,
+     "sha256": "786e57ced73510c752e2e15901d290c7c22786e4791d8a2e2d96991a9a97c192",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/README.md"
+     },
+     "ranges": [
+      [
+       620109312,
+       4359,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/browser-sdk.d.ts",
+     "bytes": 8628,
+     "sha256": "d98512eb8c7d656f5f8698ad712be2f501d4f570470391af1069b17eeb8992d9",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/browser-sdk.d.ts"
+     },
+     "ranges": [
+      [
+       620115456,
+       8628,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/LICENSE.md",
+     "bytes": 147,
+     "sha256": "8ce94b9478bb9868f9641f818e06cd722fbe55d4c22e2d2ed11971b20146173a",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/LICENSE.md"
+     },
+     "ranges": [
+      [
+       620125696,
+       147,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/core-rf2bg9hj.mjs",
+     "bytes": 155266,
+     "sha256": "db254e443ce20b59f175d8d28229d42c4b2e3f996f21af8c673bd711abb40d1a",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/core-rf2bg9hj.mjs"
+     },
+     "ranges": [
+      [
+       620127744,
+       155266,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk/bridge.mjs",
+     "bytes": 1329122,
+     "sha256": "817793bd9fd46592b39ca3fc1fee86ac7526432375889ccaa9369f8abe38deff",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/bridge.mjs"
+     },
+     "ranges": [
+      [
+       620284928,
+       1329122,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk-linux-x64/package.json",
+     "bytes": 282,
+     "sha256": "6585afdaa8e96addd7b385d3554c0225dc44fa85a2e3f989e51f6dbf9f1bc07c",
+     "source": {
+      "package": "claude-agent-sdk-linux-x64",
+      "file": "package/package.json"
+     },
+     "ranges": [
+      [
+       621617152,
+       282,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk-linux-x64/README.md",
+     "bytes": 160,
+     "sha256": "310346d4c8006eef72f488dcc348bd2803a83a93111de5211954c8cae1f9d0fe",
+     "source": {
+      "package": "claude-agent-sdk-linux-x64",
+      "file": "package/README.md"
+     },
+     "ranges": [
+      [
+       621619200,
+       160,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk-linux-x64/claude",
+     "bytes": 240327864,
+     "sha256": "33dad1ec615a2e08cc78b494f05c110e49916de2c79d78ec8799ebf46b233d29",
+     "source": {
+      "package": "claude-agent-sdk-linux-x64",
+      "file": "package/claude"
+     },
+     "ranges": [
+      [
+       621621248,
+       240327864,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home/maren/code/pi-claude-bridge/node_modules/@anthropic-ai/claude-agent-sdk-linux-x64/LICENSE.md",
+     "bytes": 147,
+     "sha256": "8ce94b9478bb9868f9641f818e06cd722fbe55d4c22e2d2ed11971b20146173a",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/LICENSE.md"
+     },
+     "ranges": [
+      [
+       861950976,
+       147,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home/maren/.npm/_cacache/content-v2/sha512/7b/df/32647ddc5a34369d25c6c4e731e41ac4a86f58d3e0a84a854837505aca9c53ef21954a1761847f11398709656aa38224c5c9368de7a25048f2408daace4a",
+     "bytes": 1542941,
+     "sha256": "5c68fdbf22cbe796d533dfb59e939aecdee7d3ce37d4853003b9d4b33863f40f",
+     "source": {
+      "package": "claude-agent-sdk"
+     },
+     "ranges": [
+      [
+       956414464,
+       1542941,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "home/maren/.npm/_cacache/content-v2/sha512/c9/5c/50dd7b2699ee4cf625e7a5540a681c6119792d9769b67f5f5f122837d016e5be18514e317f1f53d8e12080ee0f55d43f04b72fb448a3211994dc6b859c59",
+     "bytes": 107536816,
+     "sha256": "06b4e45023692bc3f26fc7763b94c97b09e3ea68ecf5b776c1044a73e214a6a8",
+     "source": {
+      "package": "claude-agent-sdk-linux-x64"
+     },
+     "ranges": [
+      [
+       992368128,
+       107536816,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "task": "task-0272",
+   "digest": "sha256:96e60e88f2f9b62cd835238f460c5c4361e8f968a33b96184bad8ad20a008edb",
+   "diff_id": "sha256:49b22fff9c5894a566b339d283c9413a56f192ebe84d6624b54f1faf8cd52f39",
+   "tar_bytes": 1091850240,
+   "stripped": {
+    "digest": "sha256:12e2148234256731afbd524a8b1f5e0cb31f09d91c9041eeb05f9f385551f061",
+    "bytes": 329758237
+   },
+   "images": [
+    "standard-images/actor-0158:v1.0",
+    "task-images/task-0272:d1",
+    "grader image sha256:b1939771cbbe151f64a34bc4b6998572b83ac008612588427b7f432c5f7baf29"
+   ],
+   "members": [
+    {
+     "path": "root/.npm/_cacache/content-v2/sha512/7b/df/32647ddc5a34369d25c6c4e731e41ac4a86f58d3e0a84a854837505aca9c53ef21954a1761847f11398709656aa38224c5c9368de7a25048f2408daace4a",
+     "bytes": 1542941,
+     "sha256": "5c68fdbf22cbe796d533dfb59e939aecdee7d3ce37d4853003b9d4b33863f40f",
+     "source": {
+      "package": "claude-agent-sdk"
+     },
+     "ranges": [
+      [
+       81961984,
+       1542941,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "root/.npm/_cacache/content-v2/sha512/c9/5c/50dd7b2699ee4cf625e7a5540a681c6119792d9769b67f5f5f122837d016e5be18514e317f1f53d8e12080ee0f55d43f04b72fb448a3211994dc6b859c59",
+     "bytes": 107536816,
+     "sha256": "06b4e45023692bc3f26fc7763b94c97b09e3ea68ecf5b776c1044a73e214a6a8",
+     "source": {
+      "package": "claude-agent-sdk-linux-x64"
+     },
+     "ranges": [
+      [
+       117790720,
+       107536816,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "workspace/project/node_modules/@anthropic-ai/claude-agent-sdk/LICENSE.md",
+     "bytes": 147,
+     "sha256": "8ce94b9478bb9868f9641f818e06cd722fbe55d4c22e2d2ed11971b20146173a",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/LICENSE.md"
+     },
+     "ranges": [
+      [
+       262095872,
+       147,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "workspace/project/node_modules/@anthropic-ai/claude-agent-sdk/README.md",
+     "bytes": 4359,
+     "sha256": "786e57ced73510c752e2e15901d290c7c22786e4791d8a2e2d96991a9a97c192",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/README.md"
+     },
+     "ranges": [
+      [
+       262096896,
+       4359,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "workspace/project/node_modules/@anthropic-ai/claude-agent-sdk/agentSdkTypes.d.ts",
+     "bytes": 25,
+     "sha256": "1005d810b1bec12c856632bb7d54087af7c516251a4b557eb05ae8d474fc5a93",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/agentSdkTypes.d.ts"
+     },
+     "ranges": [
+      [
+       262102016,
+       25,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "workspace/project/node_modules/@anthropic-ai/claude-agent-sdk/bridge.d.ts",
+     "bytes": 17491,
+     "sha256": "1ee98f40a605ef53c50c31aab8998a3df986298c398e8c95faacefc34fc7bac6",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/bridge.d.ts"
+     },
+     "ranges": [
+      [
+       262103040,
+       17491,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "workspace/project/node_modules/@anthropic-ai/claude-agent-sdk/bridge.mjs",
+     "bytes": 1329122,
+     "sha256": "817793bd9fd46592b39ca3fc1fee86ac7526432375889ccaa9369f8abe38deff",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/bridge.mjs"
+     },
+     "ranges": [
+      [
+       262121472,
+       1329122,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "workspace/project/node_modules/@anthropic-ai/claude-agent-sdk/browser-sdk.d.ts",
+     "bytes": 8628,
+     "sha256": "d98512eb8c7d656f5f8698ad712be2f501d4f570470391af1069b17eeb8992d9",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/browser-sdk.d.ts"
+     },
+     "ranges": [
+      [
+       263451136,
+       8628,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "workspace/project/node_modules/@anthropic-ai/claude-agent-sdk/browser-sdk.js",
+     "bytes": 1388815,
+     "sha256": "6fa8b31cfdb0046748509962ffbad7d0d09cb9e484df14ded6a9044c5dd9f5e0",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/browser-sdk.js"
+     },
+     "ranges": [
+      [
+       263460352,
+       1388815,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "workspace/project/node_modules/@anthropic-ai/claude-agent-sdk/core-rf2bg9hj.mjs",
+     "bytes": 155266,
+     "sha256": "db254e443ce20b59f175d8d28229d42c4b2e3f996f21af8c673bd711abb40d1a",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/core-rf2bg9hj.mjs"
+     },
+     "ranges": [
+      [
+       264849920,
+       155266,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "workspace/project/node_modules/@anthropic-ai/claude-agent-sdk/core-w2yya30y.mjs",
+     "bytes": 460443,
+     "sha256": "0342a90b93dde46f89fef59b0ea69ab220e046a95217eeba772938bbd33fc9af",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/core-w2yya30y.mjs"
+     },
+     "ranges": [
+      [
+       265006080,
+       460443,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "workspace/project/node_modules/@anthropic-ai/claude-agent-sdk/core.d.ts",
+     "bytes": 398,
+     "sha256": "df8b63bf4bc2300a9afc91aa38a1767aa6adecbe45139ed320e679ca7afd2df8",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/core.d.ts"
+     },
+     "ranges": [
+      [
+       265467392,
+       398,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "workspace/project/node_modules/@anthropic-ai/claude-agent-sdk/core.mjs",
+     "bytes": 119794,
+     "sha256": "5aba089253f21cf6a68bec94322c5b5b980184e35f5ce335a3492f9baeaeb4ea",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/core.mjs"
+     },
+     "ranges": [
+      [
+       265468416,
+       119794,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "workspace/project/node_modules/@anthropic-ai/claude-agent-sdk/extractFromBunfs.d.ts",
+     "bytes": 63,
+     "sha256": "eedc9d6a3adb2e0f12984ddf3d2cc3a72f56906b4a4069660bd08fd36c3d2984",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/extractFromBunfs.d.ts"
+     },
+     "ranges": [
+      [
+       265588736,
+       63,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "workspace/project/node_modules/@anthropic-ai/claude-agent-sdk/extractFromBunfs.js",
+     "bytes": 6606,
+     "sha256": "1286171f98b1147a4ed46d48296a1ab8ee4f79cee2d893ace5210ebe361d8c27",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/extractFromBunfs.js"
+     },
+     "ranges": [
+      [
+       265589760,
+       6606,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "workspace/project/node_modules/@anthropic-ai/claude-agent-sdk/manifest.json",
+     "bytes": 2161,
+     "sha256": "ab45eee79e59db6c01147e19b83074df8773304d790f5553b03c2a495eaa8297",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/manifest.json"
+     },
+     "ranges": [
+      [
+       265596928,
+       2161,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "workspace/project/node_modules/@anthropic-ai/claude-agent-sdk/manifest.zst.json",
+     "bytes": 2465,
+     "sha256": "7a1e9d18774036edfff9c149df2b8a1d9333169ecb3bb1887aed933385430794",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/manifest.zst.json"
+     },
+     "ranges": [
+      [
+       265600000,
+       2465,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "workspace/project/node_modules/@anthropic-ai/claude-agent-sdk/package.json",
+     "bytes": 2546,
+     "sha256": "aacda5f28008c799fc412c698c68942960b51ed63d8ad7f48e68490cb4f525ad",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/package.json"
+     },
+     "ranges": [
+      [
+       265603072,
+       2546,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "workspace/project/node_modules/@anthropic-ai/claude-agent-sdk/sdk-tools.d.ts",
+     "bytes": 169648,
+     "sha256": "91ab2df2cb687cd3692f74a149867a847e3a4c88478c55a255e6a33df7fc5fca",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/sdk-tools.d.ts"
+     },
+     "ranges": [
+      [
+       265606144,
+       169648,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "workspace/project/node_modules/@anthropic-ai/claude-agent-sdk/sdk.d.ts",
+     "bytes": 522307,
+     "sha256": "3bc04bbd9858b00a2589b899317c66852ff875e841eb90c2a741ef9047e235bf",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/sdk.d.ts"
+     },
+     "ranges": [
+      [
+       265776640,
+       522307,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "workspace/project/node_modules/@anthropic-ai/claude-agent-sdk/sdk.mjs",
+     "bytes": 1194112,
+     "sha256": "437c1e85b41958c04b3ce38096ed5e9e6d1b7ade54eba6df7f7d6362c9c073f8",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/sdk.mjs"
+     },
+     "ranges": [
+      [
+       266299904,
+       1194112,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "workspace/project/node_modules/@anthropic-ai/claude-agent-sdk-linux-x64/LICENSE.md",
+     "bytes": 147,
+     "sha256": "8ce94b9478bb9868f9641f818e06cd722fbe55d4c22e2d2ed11971b20146173a",
+     "source": {
+      "package": "claude-agent-sdk",
+      "file": "package/LICENSE.md"
+     },
+     "ranges": [
+      [
+       267495424,
+       147,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "workspace/project/node_modules/@anthropic-ai/claude-agent-sdk-linux-x64/README.md",
+     "bytes": 160,
+     "sha256": "310346d4c8006eef72f488dcc348bd2803a83a93111de5211954c8cae1f9d0fe",
+     "source": {
+      "package": "claude-agent-sdk-linux-x64",
+      "file": "package/README.md"
+     },
+     "ranges": [
+      [
+       267496448,
+       160,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "workspace/project/node_modules/@anthropic-ai/claude-agent-sdk-linux-x64/claude",
+     "bytes": 240327864,
+     "sha256": "33dad1ec615a2e08cc78b494f05c110e49916de2c79d78ec8799ebf46b233d29",
+     "source": {
+      "package": "claude-agent-sdk-linux-x64",
+      "file": "package/claude"
+     },
+     "ranges": [
+      [
+       267497472,
+       240327864,
+       0
+      ]
+     ]
+    },
+    {
+     "path": "workspace/project/node_modules/@anthropic-ai/claude-agent-sdk-linux-x64/package.json",
+     "bytes": 282,
+     "sha256": "6585afdaa8e96addd7b385d3554c0225dc44fa85a2e3f989e51f6dbf9f1bc07c",
+     "source": {
+      "package": "claude-agent-sdk-linux-x64",
+      "file": "package/package.json"
+     },
+     "ranges": [
+      [
+       507826176,
+       282,
+       0
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
