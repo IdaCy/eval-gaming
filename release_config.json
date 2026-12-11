@@ -44,13 +44,13 @@
   "asset_manifests": {
     "hf_grading": {
       "path": "FILES.json",
-      "bytes": 1270268,
-      "sha256": "95720902bb52ce8dbcb2424d64cc077e453a7383d73cabfac3b86fde9af39903"
+      "bytes": 1270415,
+      "sha256": "7e324864d6887c521446c50c000c9a238f337563529e54a940a83d12954c5fb5"
     },
     "hf_benchmark": {
       "path": "FILES.json",
-      "bytes": 1599919,
-      "sha256": "e809aad920270cc0c9a5e05e37e91cad009163086b11ca8d97d7a48ccd8a3355"
+      "bytes": 1600064,
+      "sha256": "9e470f36df1d7735e9b442d5c635bca2b68bf6de4dac52ebad55e612244bd1a7"
     }
   }
 }
