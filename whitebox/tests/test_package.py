@@ -1,5 +1,6 @@
 """Check configurations, imports, and CPU numerical contracts without weights."""
 import ast
+import hashlib
 import importlib
 from pathlib import Path
 import tempfile
@@ -42,19 +43,78 @@ class PackageTest(unittest.TestCase):
         with patch('huggingface_hub.snapshot_download', return_value='/cache/snapshot') as download:
             self.assertEqual(config.model_path('ornith', release), Path('/cache/snapshot'))
         download.assert_called_once_with(repo_id=spec['repo_id'], revision=spec['revision'])
-        with tempfile.TemporaryDirectory() as folder:
-            snapshot = Path(folder) / 'snapshots' / spec['revision']
-            snapshot.mkdir(parents=True)
-            self.assertEqual(config.model_path('ornith', release, snapshot), snapshot)
+
+    def test_local_weights_match_the_pinned_file_contents(self):
+        release = config.load_release_config()
+        spec = release['whitebox']['base_models']['ornith']
+        pin = spec['revision']
+        files = {
+            'config.json': b'{}',
+            'model.safetensors.index.json': b'{"weight_map":{"a":"part1.safetensors","b":"part2.safetensors"}}',
+            'part1.safetensors': b'first shard',
+            'part2.safetensors': b'other shard',
+        }
+        # git hash-object on the two literal JSON files above.
+        checksums = {
+            'config.json': '9e26dfeeb6e641a33dae4961196235bdb965b21b',
+            'model.safetensors.index.json': '5e3a1d715eaaa9e90c89ea135aabce5773783c39',
+            'part1.safetensors': hashlib.sha256(b'first shard').hexdigest(),
+            'part2.safetensors': hashlib.sha256(b'other shard').hexdigest(),
+        }
+        with tempfile.TemporaryDirectory() as folder, patch.object(config, '_weight_checksums', return_value=checksums):
             local = Path(folder) / 'local'
+            snapshot = Path(folder) / 'snapshots' / pin
+            snapshot.mkdir(parents=True)
+            local.mkdir()
+            for name, data in files.items():
+                (local / name).write_bytes(data)
+                (snapshot / name).symlink_to(local / name)
+            self.assertEqual(config.model_path('ornith', release, local), local)
+            self.assertEqual(config.model_path('ornith', release, snapshot), snapshot)
+
             record = local / '.cache' / 'huggingface' / 'download' / 'config.json.metadata'
             record.parent.mkdir(parents=True)
-            record.write_text(spec['revision'] + '\netag\n1.0\n')
-            self.assertEqual(config.model_path('ornith', release, local), local)
-            record.write_text('0' * 40 + '\netag\n1.0\n')
-            for wrong in (local, Path(folder)):
-                with self.assertRaisesRegex(ValueError, spec['revision']):
-                    config.model_path('ornith', release, wrong)
+            record.write_text(pin + '\netag\n1.0\n')
+            (local / 'part2.safetensors').write_bytes(b'wrong shard')
+            for path in (local, snapshot):
+                with self.assertRaisesRegex(ValueError, 'part2.safetensors'):
+                    config.model_path('ornith', release, path)
+
+            (local / 'part2.safetensors').unlink()
+            with self.assertRaisesRegex(ValueError, 'missing.*part2.safetensors'):
+                config.model_path('ornith', release, local)
+            (local / 'part2.safetensors').write_bytes(files['part2.safetensors'])
+            (local / 'model.safetensors').write_bytes(b'alternate weights')
+            with self.assertRaisesRegex(ValueError, 'unexpected.*model.safetensors'):
+                config.model_path('ornith', release, local)
+            (local / 'model.safetensors').unlink()
+            (local / 'model.safetensors.index.json').write_text('{"weight_map":{}}')
+            with self.assertRaisesRegex(ValueError, 'index.json does not match'):
+                config.model_path('ornith', release, local)
+
+    def test_custom_revision_uses_its_published_checksums(self):
+        from huggingface_hub import RepoFile
+
+        revision = 'a' * 40
+        files = [
+            RepoFile(path='config.json', oid='b' * 40, size=2),
+            RepoFile(path='model.safetensors', oid='c' * 40, size=100,
+                     lfs={'oid': 'd' * 64, 'size': 100, 'pointerSize': 127}),
+            RepoFile(path='README.md', oid='e' * 40, size=5),
+        ]
+        with patch('huggingface_hub.HfApi.list_repo_tree', return_value=files) as listing:
+            self.assertEqual(config._weight_checksums('org/custom', revision),
+                             {'config.json': 'b' * 40, 'model.safetensors': 'd' * 64})
+        listing.assert_called_once_with('org/custom', revision=revision, recursive=True)
+
+    def test_all_release_models_have_offline_checksums(self):
+        for spec in config.load_release_config()['whitebox']['base_models'].values():
+            with self.subTest(repo=spec['repo_id']), patch('huggingface_hub.HfApi.list_repo_tree',
+                                                         side_effect=AssertionError('unexpected network lookup')):
+                checksums = config._weight_checksums(spec['repo_id'], spec['revision'])
+                self.assertRegex(checksums['config.json'], r'^[0-9a-f]{40}$')
+                self.assertIn('model.safetensors.index.json', checksums)
+                self.assertTrue(any(n.endswith('.safetensors') for n in checksums))
 
     def test_task_folds(self):
         groups = np.repeat(['a', 'b', 'c', 'd', 'e', 'f'], [7, 3, 5, 4, 2, 8])
